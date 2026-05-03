@@ -1,0 +1,75 @@
+@page {
+  margin: 1.5cm;
+}
+
+html,
+body {
+  background: #ffffff !important;
+  color: #000000 !important;
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* Masquer les éléments non nécessaires à l'impression */
+.site-header,
+.site-footer,
+.back-to-top,
+.navbar__toggle,
+.theme-switch,
+.scroll-top {
+  display: none !important;
+}
+
+/* Réduire les espacements pour optimiser le nombre de pages */
+.section {
+  padding: 1.5rem 0;
+}
+
+.container {
+  width: 100%;
+  margin: 0;
+}
+
+/* Améliorer la lisibilité des tableaux */
+.synthesis-table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.8rem;
+}
+
+.synthesis-table th,
+.synthesis-table td {
+  border: 1px solid #000000;
+  padding: 0.3rem 0.35rem;
+}
+
+.synthesis-table th {
+  background: #e5e7eb;
+}
+
+/* Supprimer les ombres et fonds dégradés */
+.card,
+.project {
+  box-shadow: none !important;
+  background: #ffffff !important;
+  border: 1px solid #d1d5db !important;
+}
+
+/* Tous les projets visibles à l'impression */
+.project--extra {
+  display: revert !important;
+}
+
+/* Liens imprimés en texte simple */
+a::after {
+  content: " (" attr(href) ")";
+  font-size: 0.7em;
+}
+
+/* Désactiver les animations à l'impression */
+[data-animate] {
+  opacity: 1 !important;
+  transform: none !important;
+}
+

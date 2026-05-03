@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Présentation RadarPF — carte Leaflet, API Express, SQLite, harmonie avec le portfolio Samuel Ikenge, BTS SIO SLAM."
+    />
+    <title>RadarPF — Présentation — Samuel Ikenge</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="stylesheet" href="../../css/styles.css" media="screen" />
+    <link rel="stylesheet" href="../../css/project-presentation.css" media="screen" />
+  </head>
+  <body class="project-pres-body">
+    <header class="site-header" id="top">
+      <nav class="navbar" aria-label="Navigation principale">
+        <a href="../../index.html#accueil" class="navbar__brand">
+          <span class="navbar__logo navbar__logo--photo" aria-hidden="true">
+            <img
+              class="navbar__avatar-img"
+              src="../../assets/navbar-portrait.jpg"
+              alt=""
+              width="36"
+              height="36"
+              decoding="async"
+            />
+          </span>
+          <span class="navbar__title">
+            Samuel Ikenge
+            <span class="navbar__subtitle">BTS SIO SLAM</span>
+          </span>
+        </a>
+        <button
+          class="navbar__toggle"
+          aria-label="Ouvrir le menu"
+          aria-expanded="false"
+          aria-controls="navbar-menu"
+        >
+          <span></span><span></span><span></span>
+        </button>
+        <ul class="navbar__menu" id="navbar-menu">
+          <li><a href="../../index.html#accueil">Accueil</a></li>
+          <li><a href="../../index.html#parcours">Parcours</a></li>
+          <li><a href="../../index.html#competences">Compétences</a></li>
+          <li><a href="../../index.html#veille">Veille technologique</a></li>
+          <li><a href="../../index.html#certification">Épreuve E5</a></li>
+          <li><a href="../../index.html#projets">Projets</a></li>
+          <li><a href="../../index.html#contact">Contact</a></li>
+        </ul>
+        <button
+          class="theme-switch"
+          type="button"
+          aria-label="Changer de thème (clair / sombre)"
+        >
+          <span class="theme-switch__icon" aria-hidden="true">
+            <i class="fa-solid fa-moon theme-switch__icon--moon"></i>
+            <i class="fa-solid fa-sun theme-switch__icon--sun"></i>
+          </span>
+        </button>
+      </nav>
+    </header>
+
+    <main class="project-pres project-pres--radar-page" data-project-pres="radar">
+      <section class="project-pres__hero project-pres__hero--radar" aria-labelledby="pres-radar-title">
+        <div class="project-pres__hero-bg" aria-hidden="true"></div>
+        <div class="project-pres__hero-scan--radar" aria-hidden="true"></div>
+        <div class="project-pres__hero-decor" aria-hidden="true">
+          <span class="project-pres__blob project-pres__blob--1"></span>
+          <span class="project-pres__blob project-pres__blob--2"></span>
+        </div>
+        <div class="container project-pres__hero-layout">
+          <div class="project-pres__hero-copy" data-reveal>
+            <p class="project-pres__badge">
+              <span class="project-pres__badge-dot" aria-hidden="true"></span>
+              Node.js · Express · SQLite · Leaflet · Bootstrap · OSM
+            </p>
+            <h1 id="pres-radar-title" class="project-pres__title">RadarPF — carte des radars</h1>
+            <p class="project-pres__lead">
+              <strong>RadarPF</strong> affiche sur une carte de France les radars (fixes, mobiles,
+              tunnels…) issus d’une base locale. Cette page de présentation reprend les mêmes
+              repères visuels que le <strong>portfolio</strong> : fond
+              <strong>bleu institutionnel</strong> (<code>#2563eb</code>), accents
+              <strong>cyan</strong> (<code>#38bdf8</code>) et touches <strong>turquoise / vert
+              émeraude</strong> pour la carte — comme une extension naturelle du site, pas un
+              module isolé.
+            </p>
+            <div class="project-pres__actions">
+              <a href="public/index.html" class="btn btn--primary">
+                <i class="fa-solid fa-map-location-dot"></i>
+                Ouvrir la démo carte
+              </a>
+              <a href="../../index.html#projets" class="btn btn--ghost">
+                <i class="fa-solid fa-arrow-left"></i>
+                Retour aux projets
+              </a>
+            </div>
+            <p class="project-note project-pres__note-tight">
+              La démo nécessite le serveur Node du dépôt : <code>npm install</code> puis
+              <code>npm start</code> depuis ce dossier (voir le <code>README.md</code> pour l’URL
+              affichée dans le terminal).
+            </p>
+            <div class="project-chip-row" aria-label="Stack">
+              <span class="project-chip">Express</span>
+              <span class="project-chip">SQLite</span>
+              <span class="project-chip">Leaflet</span>
+              <span class="project-chip">Bootstrap 5</span>
+              <span class="project-chip">OpenStreetMap</span>
+            </div>
+          </div>
+          <div class="project-pres__hero-aside" data-reveal data-reveal-delay="100">
+            <div class="project-pres__viz-radar" aria-hidden="true">
+              <div class="project-pres__radar-plate"></div>
+              <div class="project-pres__radar-sweep"></div>
+              <div class="project-pres__radar-blips">
+                <span></span><span></span><span></span>
+              </div>
+            </div>
+            <p class="project-pres__viz-caption">Scénario radar — même filtre visuel que la section Projets</p>
+          </div>
+        </div>
+
+        <p class="project-pres__radar-kicker">
+          <i class="fa-solid fa-road" aria-hidden="true"></i>
+          Données géolocalisées · API REST · palette alignée sur le portfolio
+        </p>
+      </section>
+
+      <div class="project-pres__stats" data-reveal data-reveal-delay="40">
+        <div class="project-pres__stat">
+          <span class="project-pres__stat-num" data-count-to="3">0</span>
+          <span class="project-pres__stat-label">Couches : serveur Express · SQLite · carte Leaflet</span>
+        </div>
+        <div class="project-pres__stat">
+          <span class="project-pres__stat-num" data-count-to="3000">0</span>
+          <span class="project-pres__stat-label">Radars environ (base importée — ordre de grandeur)</span>
+        </div>
+        <div class="project-pres__stat">
+          <span class="project-pres__stat-num" data-count-to="1">0</span>
+          <span class="project-pres__stat-label">Fichier SQLite embarqué (radars.db)</span>
+        </div>
+        <div class="project-pres__stat">
+          <span class="project-pres__stat-num" data-count-to="15">0</span>
+          <span class="project-pres__stat-label">Objectif latence API locale (ms, ordre de grandeur)</span>
+        </div>
+      </div>
+
+      <nav class="project-pres__toc-wrap" aria-label="Sous-navigation de la page">
+        <div class="project-pres__toc project-pres__toc--radar">
+          <span class="project-pres__toc-label">Parcourir</span>
+          <a href="#vue"><i class="fa-solid fa-eye" aria-hidden="true"></i> Vue d’ensemble</a>
+          <a href="#architecture"><i class="fa-solid fa-sitemap" aria-hidden="true"></i> Architecture</a>
+          <a href="#carte"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i> Carte</a>
+          <a href="#code"><i class="fa-solid fa-chalkboard-user" aria-hidden="true"></i> Oral</a>
+          <a href="#lancement"><i class="fa-solid fa-rocket" aria-hidden="true"></i> Lancement</a>
+        </div>
+      </nav>
+
+      <section id="vue" class="project-pres__section project-pres__section--alt project-pres__section--rich">
+        <div class="container" data-reveal>
+          <div class="project-pres__section-head">
+            <div class="project-pres__section-line" aria-hidden="true"></div>
+            <h2>Vue d’ensemble</h2>
+          </div>
+          <p>
+            <strong>RadarPF</strong> combine ce que le portfolio met déjà en avant : une interface
+            claire, des couleurs cohérentes, et un <strong>back-end</strong> qui expose des données
+            propres — ici une base <strong>SQLite</strong> légère, un serveur <strong>Express</strong>,
+            et un <strong>front carte</strong> (Leaflet + OSM) qui rend l’information géographique
+            exploitable pour un jury ou une démo locale.
+          </p>
+          <div class="project-pres__bento">
+            <article class="project-pres__bento-card project-pres__tilt-card">
+              <h3><i class="fa-solid fa-server" aria-hidden="true"></i> Serveur</h3>
+              <p>
+                Routes REST qui renvoient du JSON filtrable : idéal pour montrer la séparation des
+                responsabilités entre transport et présentation.
+              </p>
+            </article>
+            <article class="project-pres__bento-card project-pres__tilt-card">
+              <h3><i class="fa-solid fa-database" aria-hidden="true"></i> Données</h3>
+              <p>
+                SQLite garde le dépôt autonome : pas besoin d’installer un SGBD lourd pour une
+                démo en salle ou à la maison.
+              </p>
+            </article>
+            <article class="project-pres__bento-card project-pres__bento-card--wide project-pres__tilt-card">
+              <h3><i class="fa-solid fa-map" aria-hidden="true"></i> Carte</h3>
+              <p>
+                Leaflet + tuiles OpenStreetMap : choix cohérent avec une veille « données ouvertes »
+                et un discours responsable sur l’usage des cartes interactives.
+              </p>
+              <div class="project-pres__pill-row">
+                <span class="project-pres__pill">OSM</span>
+                <span class="project-pres__pill">Leaflet</span>
+                <span class="project-pres__pill">GeoJSON-ready</span>
+              </div>
+            </article>
+          </div>
+          <blockquote class="project-pres__pullquote">
+            Une carte réussie, sur un portfolio comme à l’oral : même hiérarchie visuelle que la page
+            d’accueil — on trouve l’info en peu de gestes, sans bruit inutile.
+            <footer>— Continuité avec le site Samuel Ikenge</footer>
+          </blockquote>
+        </div>
+      </section>
+
+      <section id="architecture" class="project-pres__section project-pres__section--rich">
+        <div class="container" data-reveal data-reveal-delay="40">
+          <div class="project-pres__section-head">
+            <div class="project-pres__section-line" aria-hidden="true"></div>
+            <h2>Architecture retenue</h2>
+          </div>
+          <p>
+            La couche serveur lit une base fichier (SQLite), applique un filtre optionnel sur le
+            type de point, puis renvoie un JSON. La page cartographique consomme cette liste et
+            crée un marqueur par enregistrement, en harmonisant la couleur avec la catégorie.
+          </p>
+          <div class="project-code" role="region" aria-label="Exemple illustratif" data-code-lang="javascript">
+            <span class="project-code__label">Route REST (illustration)</span>
+            <pre>app.get("/api/points", (req, res) => {
+  const filtre = req.query.categorie;
+  const requête = filtre
+    ? "SELECT * FROM radars WHERE categorie = ?"
+    : "SELECT * FROM radars";
+  const paramètres = filtre ? [filtre] : [];
+  db.all(requête, paramètres, (err, lignes) => {
+    if (err) return res.status(500).json({ message: "Erreur lecture" });
+    res.json(lignes);
+  });
+});</pre>
+          </div>
+        </div>
+      </section>
+
+      <section id="carte" class="project-pres__section project-pres__section--alt project-pres__section--rich">
+        <div class="container" data-reveal data-reveal-delay="50">
+          <div class="project-pres__section-head">
+            <div class="project-pres__section-line" aria-hidden="true"></div>
+            <h2>Côté carte</h2>
+          </div>
+          <p>
+            On initialise une vue centrée sur la France métropolitaine, on ajoute les tuiles
+            libres, puis on boucle sur les points reçus pour fabriquer marqueurs et infobulles.
+          </p>
+          <div class="project-code" role="region" aria-label="Exemple illustratif" data-code-lang="javascript">
+            <span class="project-code__label">Leaflet — idée directrice</span>
+            <pre>const carte = L.map("carte").setView([46.5, 2.5], 6);
+L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+  attribution: "&copy; contributeurs OpenStreetMap",
+}).addTo(carte);
+
+function placerLesPoints(liste) {
+  liste.forEach((p) => {
+    L.marker([p.latitude, p.longitude])
+      .bindPopup(`&lt;strong&gt;${p.type}&lt;/strong&gt;&lt;br&gt;${p.detail}`)
+      .addTo(carte);
+  });
+}</pre>
+          </div>
+          <p class="project-note">
+            Les noms de colonnes réels dépendent de votre schéma d’import : adaptez-les lors du
+            passage des données du serveur au script de la page.
+          </p>
+        </div>
+      </section>
+
+      <section id="code" class="project-pres__section project-pres__section--rich">
+        <div class="container" data-reveal data-reveal-delay="40">
+          <div class="project-pres__section-head">
+            <div class="project-pres__section-line" aria-hidden="true"></div>
+            <h2>À retenir pour l’oral</h2>
+          </div>
+          <ol class="project-pres__timeline">
+            <li>
+              <strong>Contrat d’API</strong> — quels paramètres, quel format de réponse, quels codes
+              d’erreur.
+            </li>
+            <li>
+              <strong>Performance</strong> — pourquoi SQLite est suffisant pour une démo locale.
+            </li>
+            <li>
+              <strong>UX carte</strong> — légende, couleurs de marqueurs, pop-ups lisibles ; en thème
+              sombre, même logique de contraste que sur le portfolio principal.
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section id="lancement" class="project-pres__section project-pres__section--alt project-pres__section--rich">
+        <div class="container" data-reveal data-reveal-delay="40">
+          <div class="project-pres__section-head">
+            <div class="project-pres__section-line" aria-hidden="true"></div>
+            <h2>Lancer RadarPF (comme dans le README)</h2>
+          </div>
+          <ul class="project-pres__list">
+            <li>
+              <strong>Prérequis</strong> : Node.js et npm installés (<code>node --version</code>,
+              <code>npm --version</code>).
+            </li>
+            <li>
+              Dans le dossier du projet : <code>npm install</code> puis <code>npm start</code> (ou la
+              commande documentée dans le dépôt).
+            </li>
+            <li>
+              Ouvrir l’URL indiquée dans le terminal pour charger la carte avec l’API ; le fichier
+              <a href="public/index.html">public/index.html</a> sert de point d’entrée côté navigateur
+              une fois le serveur lancé.
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="project-pres__section project-pres__section--rich" aria-labelledby="cta-radar">
+        <div class="container" data-reveal>
+          <div class="project-pres__closing" id="cta-radar">
+            <h2>Explorer RadarPF</h2>
+            <p>
+              Les turquoises et verts de cette présentation prolongent le <strong>bleu</strong> et le
+              <strong>cyan</strong> du portfolio : un seul univers graphique, du bandeau navigation aux
+              marqueurs sur la carte.
+            </p>
+            <div class="project-pres__actions project-pres__actions--center">
+              <a href="public/index.html" class="btn btn--primary">
+                <i class="fa-solid fa-location-dot"></i>
+                Ouvrir la démo carte
+              </a>
+              <a href="../../index.html#projets" class="btn btn--ghost">
+                <i class="fa-solid fa-table-cells-large"></i>
+                Voir les autres projets
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <button
+      class="scroll-top"
+      type="button"
+      aria-label="Revenir en haut de la page"
+    >
+      <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <footer class="site-footer" role="contentinfo">
+      <div class="site-footer__band" aria-hidden="true"></div>
+      <div class="container site-footer__wrap">
+        <div class="site-footer__main">
+          <div class="site-footer__mark-block">
+            <span class="site-footer__initials" aria-hidden="true">SI</span>
+            <div class="site-footer__titles">
+              <p class="site-footer__name">Samuel Ikenge</p>
+              <p class="site-footer__tagline">Conception &amp; développement d’applications</p>
+            </div>
+          </div>
+          <nav class="site-footer__quick" aria-label="Liens utiles — pied de page">
+            <a href="../../index.html#accueil">Accueil</a>
+            <span class="site-footer__sep" aria-hidden="true">·</span>
+            <a href="../../index.html#parcours">Parcours</a>
+            <span class="site-footer__sep" aria-hidden="true">·</span>
+            <a href="../../index.html#projets">Projets</a>
+            <span class="site-footer__sep" aria-hidden="true">·</span>
+            <a href="../../index.html#contact">Contact</a>
+          </nav>
+        </div>
+        <p class="site-footer__meta">
+          BTS SIO option SLAM — Lycée Édouard Gand, Amiens — session 2026
+        </p>
+        <p class="site-footer__context">
+          Fiche projet — RadarPF (usage pédagogique).
+        </p>
+      </div>
+    </footer>
+
+    <script src="../../js/main.js" defer></script>
+    <script src="../../js/project-presentation.js" defer></script>
+  </body>
+</html>

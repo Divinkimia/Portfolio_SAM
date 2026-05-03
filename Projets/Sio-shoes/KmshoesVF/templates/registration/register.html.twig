@@ -1,0 +1,26 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Inscription – Kim Shoes{% endblock %}
+
+{% block body %}
+<div class="container security-form">
+    <div class="login-form">
+        <h1 class="h3 mb-4 fw-600 text-center">Créer un compte</h1>
+
+        {{ form_errors(registrationForm) }}
+
+        {{ form_start(registrationForm) }}
+            {{ form_row(registrationForm.email, {'attr': {'class': 'form-control mb-3', 'placeholder': 'Email'}}) }}
+            {{ form_row(registrationForm.firstName, {'attr': {'class': 'form-control mb-3', 'placeholder': 'Prénom'}}) }}
+            {{ form_row(registrationForm.lastName, {'attr': {'class': 'form-control mb-3', 'placeholder': 'Nom'}}) }}
+            {{ form_row(registrationForm.plainPassword, {'attr': {'class': 'form-control mb-3', 'placeholder': 'Mot de passe'}}) }}
+            {{ form_row(registrationForm.agreeTerms, {'label': "J'accepte les conditions d'utilisation"}) }}
+
+            <button type="submit" class="btn-black btn-lg w-100 mt-3">S'inscrire</button>
+            <p class="text-center mt-3 small text-muted">
+                Déjà un compte ? <a href="{{ path('app_login') }}">Se connecter</a>
+            </p>
+        {{ form_end(registrationForm) }}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Présentation du projet Application Météo — interface web, données climatiques, BTS SIO SLAM."
+    />
+    <title>Application Météo — Présentation — Samuel Ikenge</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="stylesheet" href="../../css/styles.css" media="screen" />
+    <link rel="stylesheet" href="../../css/project-presentation.css" media="screen" />
+  </head>
+  <body class="project-pres-body">
+    <header class="site-header" id="top">
+      <nav class="navbar" aria-label="Navigation principale">
+        <a href="../../index.html#accueil" class="navbar__brand">
+          <span class="navbar__logo navbar__logo--photo" aria-hidden="true">
+            <img
+              class="navbar__avatar-img"
+              src="../../assets/navbar-portrait.jpg"
+              alt=""
+              width="36"
+              height="36"
+              decoding="async"
+            />
+          </span>
+          <span class="navbar__title">
+            Samuel Ikenge
+            <span class="navbar__subtitle">BTS SIO SLAM</span>
+          </span>
+        </a>
+        <button
+          class="navbar__toggle"
+          aria-label="Ouvrir le menu"
+          aria-expanded="false"
+          aria-controls="navbar-menu"
+        >
+          <span></span><span></span><span></span>
+        </button>
+        <ul class="navbar__menu" id="navbar-menu">
+          <li><a href="../../index.html#accueil">Accueil</a></li>
+          <li><a href="../../index.html#parcours">Parcours</a></li>
+          <li><a href="../../index.html#competences">Compétences</a></li>
+          <li><a href="../../index.html#veille">Veille technologique</a></li>
+          <li><a href="../../index.html#certification">Épreuve E5</a></li>
+          <li><a href="../../index.html#projets">Projets</a></li>
+          <li><a href="../../index.html#contact">Contact</a></li>
+        </ul>
+        <button
+          class="theme-switch"
+          type="button"
+          aria-label="Changer de thème (clair / sombre)"
+        >
+          <span class="theme-switch__icon" aria-hidden="true">
+            <i class="fa-solid fa-moon theme-switch__icon--moon"></i>
+            <i class="fa-solid fa-sun theme-switch__icon--sun"></i>
+          </span>
+        </button>
+      </nav>
+    </header>
+
+    <main class="project-pres project-pres--meteo-page" data-project-pres="meteo">
+      <section class="project-pres__hero project-pres__hero--meteo" aria-labelledby="pres-meteo-title">
+        <div class="project-pres__hero-bg" aria-hidden="true"></div>
+        <div class="project-pres__hero-decor" aria-hidden="true">
+          <span class="project-pres__blob project-pres__blob--1"></span>
+          <span class="project-pres__blob project-pres__blob--2"></span>
+        </div>
+
+        <div class="container project-pres__hero-layout project-pres__hero-layout--meteo">
+          <div class="project-pres__hero-copy" data-reveal>
+            <p class="project-pres__badge">
+              <span class="project-pres__badge-dot" aria-hidden="true"></span>
+              Projet web · HTML · CSS · JavaScript
+            </p>
+            <h1 id="pres-meteo-title" class="project-pres__title">Application Météo</h1>
+            <p class="project-pres__lead">
+              Une présentation pensée comme un <strong>tableau de bord climatique</strong> : le même
+              bleu institutionnel et le cyan du portfolio, des icônes météo partout pour guider
+              l’œil, et une scène animée (ciel, soleil, nuages, pluie, vent) qui résume l’esprit du
+              projet avant même d’ouvrir la démo.
+            </p>
+            <div class="project-pres__meteo-icon-strip" aria-label="Indicateurs météo illustrés">
+              <span><i class="fa-solid fa-temperature-half" aria-hidden="true"></i> Température</span>
+              <span><i class="fa-solid fa-droplet" aria-hidden="true"></i> Humidité</span>
+              <span><i class="fa-solid fa-wind" aria-hidden="true"></i> Vent</span>
+              <span><i class="fa-solid fa-sun" aria-hidden="true"></i> UV</span>
+              <span><i class="fa-solid fa-cloud-sun" aria-hidden="true"></i> Nuages</span>
+              <span><i class="fa-solid fa-snowflake" aria-hidden="true"></i> Neige</span>
+              <span><i class="fa-solid fa-cloud-bolt" aria-hidden="true"></i> Orages</span>
+              <span><i class="fa-solid fa-water" aria-hidden="true"></i> Précipitations</span>
+            </div>
+            <div class="project-pres__actions">
+              <a href="public/index.html" class="btn btn--primary">
+                <i class="fa-solid fa-play"></i>
+                Ouvrir la démo
+              </a>
+              <a href="../../index.html#projets" class="btn btn--ghost">
+                <i class="fa-solid fa-arrow-left"></i>
+                Retour aux projets
+              </a>
+            </div>
+            <div class="project-chip-row" aria-label="Technologies">
+              <span class="project-chip"><i class="fa-brands fa-html5"></i> HTML</span>
+              <span class="project-chip"><i class="fa-brands fa-css3-alt"></i> CSS</span>
+              <span class="project-chip"><i class="fa-brands fa-js"></i> JavaScript</span>
+              <span class="project-chip"><i class="fa-solid fa-cloud-arrow-down"></i> API</span>
+            </div>
+          </div>
+
+          <aside class="project-pres__hero-aside project-pres__hero-aside--meteo" data-reveal data-reveal-delay="110">
+            <div class="project-pres__weather-stage" role="img" aria-label="Animation décorative météo">
+              <div class="project-pres__weather-sky" aria-hidden="true"></div>
+              <div class="project-pres__weather-sun" aria-hidden="true"></div>
+              <div class="project-pres__weather-cloud project-pres__weather-cloud--1">
+                <i class="fa-solid fa-cloud" aria-hidden="true"></i>
+              </div>
+              <div class="project-pres__weather-cloud project-pres__weather-cloud--2">
+                <i class="fa-solid fa-cloud" aria-hidden="true"></i>
+              </div>
+              <div class="project-pres__weather-cloud project-pres__weather-cloud--3">
+                <i class="fa-solid fa-cloud" aria-hidden="true"></i>
+              </div>
+              <div class="project-pres__weather-cloud project-pres__weather-cloud--bolt">
+                <i class="fa-solid fa-bolt" aria-hidden="true"></i>
+              </div>
+              <div class="project-pres__weather-wind" aria-hidden="true">
+                <svg viewBox="0 0 400 120" preserveAspectRatio="none" focusable="false">
+                  <path d="M0,55 Q90,25 190,55 T400,48" />
+                  <path d="M0,72 Q110,95 230,65 T400,78" />
+                  <path d="M0,88 Q70,65 160,92 T400,82" />
+                </svg>
+              </div>
+              <canvas id="project-pres-weather-canvas" class="project-pres__weather-canvas" width="400" height="200" aria-hidden="true"></canvas>
+              <div class="project-pres__weather-horizon" aria-hidden="true"></div>
+            </div>
+            <p class="project-pres__viz-caption">
+              Scène climat · CSS + canvas pluie
+            </p>
+          </aside>
+        </div>
+
+        <p class="project-pres__meteo-kicker">
+          <i class="fa-solid fa-cloud-sun-rain" aria-hidden="true"></i>
+          Climat · données ouvertes · interface web
+        </p>
+
+        <div class="project-pres__meteo-dash-row" data-reveal data-reveal-delay="80">
+          <div class="project-pres__meteo-dash-card">
+            <i class="fa-solid fa-temperature-three-quarters" aria-hidden="true"></i>
+            <span class="project-pres__meteo-dash-val">22°</span>
+            <span class="project-pres__meteo-dash-label">Ressenti</span>
+          </div>
+          <div class="project-pres__meteo-dash-card">
+            <i class="fa-solid fa-droplet" aria-hidden="true"></i>
+            <span class="project-pres__meteo-dash-val">65%</span>
+            <span class="project-pres__meteo-dash-label">Humidité</span>
+          </div>
+          <div class="project-pres__meteo-dash-card">
+            <i class="fa-solid fa-wind" aria-hidden="true"></i>
+            <span class="project-pres__meteo-dash-val">18 km/h</span>
+            <span class="project-pres__meteo-dash-label">Vent</span>
+          </div>
+          <div class="project-pres__meteo-dash-card">
+            <i class="fa-solid fa-sun" aria-hidden="true"></i>
+            <span class="project-pres__meteo-dash-val">UV 4</span>
+            <span class="project-pres__meteo-dash-label">Indice UV</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="project-pres__stats project-pres__stats--meteo-pro" data-reveal data-reveal-delay="40">
+        <div class="project-pres__stat project-pres__stat--pro">
+          <span class="project-pres__stat-icon" aria-hidden="true"><i class="fa-brands fa-html5"></i></span>
+          <span class="project-pres__stat-num" data-count-to="3">0</span>
+          <span class="project-pres__stat-label">Langages côté navigateur (HTML, CSS, JS)</span>
+        </div>
+        <div class="project-pres__stat project-pres__stat--pro">
+          <span class="project-pres__stat-icon" aria-hidden="true"><i class="fa-solid fa-route"></i></span>
+          <span class="project-pres__stat-num" data-count-to="4">0</span>
+          <span class="project-pres__stat-label">Étapes : géoloc → requête → JSON → affichage</span>
+        </div>
+        <div class="project-pres__stat project-pres__stat--pro">
+          <span class="project-pres__stat-icon" aria-hidden="true"><i class="fa-solid fa-cloud-arrow-down"></i></span>
+          <span class="project-pres__stat-num" data-count-to="1">0</span>
+          <span class="project-pres__stat-label">Flux principal : API → interface</span>
+        </div>
+        <div class="project-pres__stat project-pres__stat--pro">
+          <span class="project-pres__stat-icon" aria-hidden="true"><i class="fa-solid fa-eye"></i></span>
+          <span class="project-pres__stat-num" data-count-to="100">0</span>
+          <span class="project-pres__stat-label">% de priorité à la lisibilité (objectif)</span>
+        </div>
+      </div>
+
+      <nav class="project-pres__toc-wrap" aria-label="Sous-navigation de la page">
+        <div class="project-pres__toc project-pres__toc--meteo">
+          <span class="project-pres__toc-label">Parcourir :</span>
+          <a href="#pourquoi"><i class="fa-solid fa-seedling" aria-hidden="true"></i> Pourquoi</a>
+          <a href="#parcours"><i class="fa-solid fa-shoe-prints" aria-hidden="true"></i> Parcours</a>
+          <a href="#technique"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i> Technique</a>
+          <a href="#code"><i class="fa-solid fa-code" aria-hidden="true"></i> Code</a>
+          <a href="#installation"><i class="fa-solid fa-list-check" aria-hidden="true"></i> Installation</a>
+        </div>
+      </nav>
+
+      <section id="pourquoi" class="project-pres__section project-pres__section--alt project-pres__section--rich">
+        <div class="container" data-reveal>
+          <div class="project-pres__section-head">
+            <div class="project-pres__section-line" aria-hidden="true"></div>
+            <h2>Pourquoi ce projet</h2>
+          </div>
+          <div class="project-pres__meteo-split">
+            <div class="project-pres__meteo-icon-wall" aria-hidden="true">
+              <span><i class="fa-solid fa-sun"></i></span>
+              <span><i class="fa-solid fa-moon"></i></span>
+              <span><i class="fa-solid fa-cloud"></i></span>
+              <span><i class="fa-solid fa-cloud-sun"></i></span>
+              <span><i class="fa-solid fa-cloud-rain"></i></span>
+              <span><i class="fa-solid fa-bolt"></i></span>
+              <span><i class="fa-solid fa-snowflake"></i></span>
+              <span><i class="fa-solid fa-smog"></i></span>
+              <span><i class="fa-solid fa-umbrella"></i></span>
+              <span><i class="fa-solid fa-wind"></i></span>
+              <span><i class="fa-solid fa-temperature-arrow-up"></i></span>
+              <span><i class="fa-solid fa-temperature-arrow-down"></i></span>
+              <span><i class="fa-solid fa-compass"></i></span>
+              <span><i class="fa-solid fa-mountain-sun"></i></span>
+              <span><i class="fa-solid fa-water"></i></span>
+              <span><i class="fa-solid fa-earth-europe"></i></span>
+            </div>
+            <div class="project-pres__meteo-split-content">
+              <p>
+                La météo est universelle : tout le monde lit une température. Pour un portfolio
+                BTS, c’est l’occasion de montrer des compétences concrètes (fetch, JSON, états UI)
+                avec un <strong>langage visuel climat</strong> — bleu, cyan, icônes soleil / nuage /
+                goutte — parfaitement aligné sur le reste du site.
+              </p>
+              <div class="project-pres__bento">
+                <article class="project-pres__bento-card project-pres__tilt-card">
+                  <div class="project-pres__meteo-bento-icon"><i class="fa-solid fa-bullseye" aria-hidden="true"></i></div>
+                  <h3>Objectif principal</h3>
+                  <p>
+                    Transformer un besoin (« afficher la météo ») en parcours clair : chargement,
+                    succès, erreur réseau — sans jamais perdre le fil.
+                  </p>
+                </article>
+                <article class="project-pres__bento-card project-pres__tilt-card">
+                  <div class="project-pres__meteo-bento-icon"><i class="fa-solid fa-users" aria-hidden="true"></i></div>
+                  <h3>Public visé</h3>
+                  <p>
+                    Jury, recruteurs, et moi-même pour l’oral : une page riche en repères visuels
+                    météo pour rester mémorable.
+                  </p>
+                </article>
+                <article class="project-pres__bento-card project-pres__bento-card--wide project-pres__tilt-card">
+                  <div class="project-pres__meteo-bento-icon"><i class="fa-solid fa-palette" aria-hidden="true"></i></div>
+                  <h3>Design system</h3>
+                  <p>
+                    Réutilisation des tokens du portfolio : primaire <code>#2563eb</code>, accent
+                    <code>#38bdf8</code>, surfaces vitrées. Les icônes climat renforcent la lecture
+                    sans surcharger le texte.
+                  </p>
+                  <div class="project-pres__pill-row">
+                    <span class="project-pres__pill"><i class="fa-solid fa-check"></i> Contraste</span>
+                    <span class="project-pres__pill"><i class="fa-solid fa-layer-group"></i> Hiérarchie</span>
+                    <span class="project-pres__pill"><i class="fa-solid fa-maximize"></i> Espaces</span>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="parcours" class="project-pres__section project-pres__section--rich">
+        <div class="container" data-reveal data-reveal-delay="40">
+          <div class="project-pres__section-head">
+            <div class="project-pres__section-line" aria-hidden="true"></div>
+            <h2>Parcours utilisateur</h2>
+          </div>
+          <p>
+            Quatre temps forts — chacun avec son pictogramme météo / interface — pour montrer au
+            jury que le flux asynchrone est maîtrisé de bout en bout.
+          </p>
+          <div class="project-pres__meteo-steps">
+            <article class="project-pres__meteo-step">
+              <p class="project-pres__meteo-step-num">Étape 01</p>
+              <i class="fa-solid fa-house-chimney" aria-hidden="true"></i>
+              <h3>Accueil</h3>
+              <p>Structure lisible : température, zone, pictogramme ciel — repères immédiats.</p>
+            </article>
+            <article class="project-pres__meteo-step">
+              <p class="project-pres__meteo-step-num">Étape 02</p>
+              <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+              <h3>Géolocalisation</h3>
+              <p>Permission explicite ou saisie ; coordonnées prêtes pour la requête.</p>
+            </article>
+            <article class="project-pres__meteo-step">
+              <p class="project-pres__meteo-step-num">Étape 03</p>
+              <i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i>
+              <h3>Requête API</h3>
+              <p>Attente maîtrisée, état de chargement, gestion des erreurs HTTP.</p>
+            </article>
+            <article class="project-pres__meteo-step">
+              <p class="project-pres__meteo-step-num">Étape 04</p>
+              <i class="fa-solid fa-cloud-sun" aria-hidden="true"></i>
+              <h3>Rendu météo</h3>
+              <p>JSON → textes, couleurs et icônes cohérents avec le thème du portfolio.</p>
+            </article>
+          </div>
+          <blockquote class="project-pres__pullquote">
+            <i class="fa-solid fa-quote-left" style="margin-right: 0.35rem; opacity: 0.5"></i>
+            La météo se raconte comme une histoire : d’abord le ciel, puis les chiffres, puis le
+            détail du vent.
+            <footer>— Préparation oral</footer>
+          </blockquote>
+        </div>
+      </section>
+
+      <section id="technique" class="project-pres__section project-pres__section--alt project-pres__section--rich">
+        <div class="container" data-reveal data-reveal-delay="50">
+          <div class="project-pres__section-head">
+            <div class="project-pres__section-line" aria-hidden="true"></div>
+            <h2>Technique &amp; bonnes pratiques</h2>
+          </div>
+          <p>
+            Séparation nette entre transport des données, parsing et mise à jour du DOM. Les clés
+            sensibles restent côté serveur ou variables d’environnement — jamais exposées au
+            navigateur.
+          </p>
+          <div class="project-pres__meteo-tech-grid">
+            <div class="project-pres__meteo-tech-card">
+              <i class="fa-solid fa-network-wired" aria-hidden="true"></i>
+              <h3>Réseau</h3>
+              <p><code>fetch</code> et <code>async/await</code> pour un flux lisible et des erreurs capturables.</p>
+            </div>
+            <div class="project-pres__meteo-tech-card">
+              <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+              <h3>Sécurité</h3>
+              <p>Pas de clé API en dur dans le front ; validation des coordonnées avant appel.</p>
+            </div>
+            <div class="project-pres__meteo-tech-card">
+              <i class="fa-solid fa-universal-access" aria-hidden="true"></i>
+              <h3>Accessibilité</h3>
+              <p>Contrastes, textes alternatifs sur les pictogrammes importants, focus clavier.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="code" class="project-pres__section project-pres__section--rich">
+        <div class="container" data-reveal data-reveal-delay="40">
+          <div class="project-pres__section-head">
+            <div class="project-pres__section-line" aria-hidden="true"></div>
+            <h2>Fonctionnement général</h2>
+          </div>
+          <p>
+            Du couple latitude / longitude à l’affichage des libellés météo : une chaîne courte
+            et défendable à l’oral.
+          </p>
+          <div class="project-pres__meteo-code-shell">
+            <div class="project-pres__meteo-code-bar">
+              <i class="fa-brands fa-js" aria-hidden="true"></i>
+              <span>Flux principal — pseudo-code illustratif</span>
+            </div>
+            <div class="project-code" role="region" aria-label="Exemple illustratif" data-code-lang="javascript">
+              <span class="project-code__label">async / await</span>
+              <pre class="project-code__pre"><code class="language-javascript" translate="no">async function mettreAJourMeteo(latitude, longitude) {
+  const réponse = await fetch(`/weather/${latitude}/${longitude}`);
+  if (!réponse.ok) {
+    afficherMessageErreur("Service temporairement indisponible");
+    return;
+  }
+  const données = await réponse.json();
+  mettreAJourInterface(données.température, données.libellé, données.icône);
+}</code></pre>
+            </div>
+          </div>
+          <p class="project-note">
+            <i class="fa-solid fa-circle-info" style="margin-right: 0.35rem; color: var(--color-accent)"></i>
+            Adaptez les noms de champs JSON au fournisseur météo choisi.
+          </p>
+        </div>
+      </section>
+
+      <section
+        id="installation"
+        class="project-pres__section project-pres__section--alt project-pres__section--rich"
+        aria-labelledby="installation-title"
+      >
+        <div class="container" data-reveal data-reveal-delay="40">
+          <div class="project-pres__section-head">
+            <div class="project-pres__section-line" aria-hidden="true"></div>
+            <h2 id="installation-title">Installation, clé API et démo</h2>
+          </div>
+          <p>
+            Pour que la météo, la géolocalisation et l’enregistrement des données fonctionnent
+            correctement, l’application doit être servie par <strong>Node.js</strong> (port 3000).
+            Les commandes ci‑dessous sont à taper dans un <strong>terminal</strong> (Terminal, VS
+            Code, PowerShell, etc.) après vous être placé dans le dossier du projet.
+          </p>
+
+          <ol class="project-pres__meteo-guide-steps">
+            <li>
+              <strong>Aller dans le dossier du projet</strong> (adaptez le chemin selon votre machine) :
+              <pre class="project-pres__terminal" translate="no">cd Projets/ApplicationMétéoPF</pre>
+              <span class="project-pres__guide-hint">
+                Sous Windows, le chemin peut ressembler à
+                <code translate="no">cd C:\Users\…\ApplicationMétéoPF</code>.
+              </span>
+            </li>
+            <li>
+              <strong>Installer les dépendances npm</strong> (une fois, ou après mise à jour du projet) :
+              <pre class="project-pres__terminal" translate="no">npm install</pre>
+            </li>
+            <li id="lancement">
+              <strong>Configurer la clé API météo (recommandé)</strong> — la clé ne doit pas être
+              exposée dans le navigateur : elle est lue côté serveur via une variable d’environnement.
+              <ul class="project-pres__guide-sublist">
+                <li>
+                  Créez un compte gratuit et récupérez une clé sur
+                  <a
+                    href="https://www.weatherapi.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >weatherapi.com</a
+                  >
+                  (section <em>API</em> / <em>Get API key</em> après inscription).
+                </li>
+                <li>
+                  À la racine du dossier <code translate="no">ApplicationMétéoPF</code>, créez un fichier
+                  nommé <code translate="no">.env</code> contenant par exemple :
+                  <pre class="project-pres__terminal" translate="no">WEATHER_API_KEY=votre_cle_ici</pre>
+                </li>
+                <li>
+                  Sans fichier <code translate="no">.env</code>, le serveur utilise une clé par défaut
+                  intégrée au projet ; elle peut être désactivée ou limitée — préférez votre propre clé
+                  pour une démo fiable.
+                </li>
+              </ul>
+            </li>
+            <li>
+              <strong>Démarrer le serveur</strong> :
+              <pre class="project-pres__terminal" translate="no">npm start</pre>
+              <span class="project-pres__guide-hint">
+                Vous devez voir un message du type
+                <code translate="no">Serveur lancé sur http://localhost:3000</code>.
+              </span>
+            </li>
+            <li id="demo">
+              <strong>Ouvrir l’application dans le navigateur</strong> à l’adresse
+              <a href="http://localhost:3000/" target="_blank" rel="noopener noreferrer"
+                >http://localhost:3000</a
+              >
+              (page <code translate="no">public/index.html</code> servie par Express).
+              <p class="project-pres__guide-warn">
+                <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+                En ouvrant seulement <code translate="no">public/index.html</code> en double-clic
+                (<em>fichier local</em>), le navigateur ne peut pas appeler
+                <code translate="no">/weather/…</code> : la météo ne s’affichera pas correctement.
+                Utilisez toujours <strong>npm start</strong> pour la démo complète.
+              </p>
+            </li>
+          </ol>
+
+          <div class="project-pres__meteo-demo-grid project-pres__meteo-demo-grid--guide">
+            <div class="project-pres__meteo-panel">
+              <h3><i class="fa-solid fa-database" aria-hidden="true"></i> À quoi sert SQLite ?</h3>
+              <p>
+                <strong>SQLite</strong> est une base de données légère, stockée dans un fichier local
+                (<code translate="no">weatherAppapi.db</code>). Dans ce projet, elle sert à
+                <strong>enregistrer les envois « Mood »</strong> associés à une position (latitude,
+                longitude) et un horodatage,                 consultables via la page historique
+                (<a href="public/all.html"><code translate="no">all.html</code></a> ou
+                <a href="http://localhost:3000/all.html" target="_blank" rel="noopener noreferrer"
+                  ><code translate="no">http://localhost:3000/all.html</code></a
+                >
+                avec le serveur lancé).
+              </p>
+              <p>
+                Le module Node <code translate="no">sqlite3</code> dépend d’un composant natif : sur
+                certaines configurations, il peut ne pas se charger. Dans ce cas, le serveur démarre
+                quand même : la <strong>météo via l’API</strong> reste disponible, mais
+                l’<strong>enregistrement et l’historique</strong> peuvent être indisponibles jusqu’à
+                réinstallation du module ou alignement de la version de Node.
+              </p>
+            </div>
+            <div class="project-pres__meteo-panel">
+              <h3><i class="fa-solid fa-rocket" aria-hidden="true"></i> Accès rapide</h3>
+              <p>
+                Une fois <code translate="no">npm start</code> lancé, utilisez les liens ci-dessous
+                (même origine que l’API).
+              </p>
+              <div class="project-pres__actions project-pres__actions--stack">
+                <a href="http://localhost:3000/" class="btn btn--primary" target="_blank" rel="noopener noreferrer">
+                  <i class="fa-solid fa-cloud-sun"></i>
+                  Météo (localhost:3000)
+                </a>
+                <a href="public/index.html" class="btn btn--ghost">
+                  <i class="fa-solid fa-file-code"></i>
+                  Fichier statique (sans serveur)
+                </a>
+              </div>
+              <p class="project-pres__guide-hint" style="margin-top: 0.85rem">
+                Le bouton « Fichier statique » sert surtout à vérifier le HTML ; pour la météo réelle,
+                préférez le lien localhost ci-dessus.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="project-pres__section project-pres__section--rich" aria-labelledby="cta-meteo">
+        <div class="container" data-reveal>
+          <div class="project-pres__meteo-cta-pro" id="cta-meteo">
+            <div class="project-pres__meteo-cta-icons" aria-hidden="true">
+              <i class="fa-solid fa-cloud-sun-rain"></i>
+              <i class="fa-solid fa-wind"></i>
+              <i class="fa-solid fa-sun"></i>
+              <i class="fa-solid fa-moon"></i>
+              <i class="fa-solid fa-bolt"></i>
+            </div>
+            <h2>Envie d’explorer la météo ?</h2>
+            <p>
+              Une page de présentation pensée comme un produit : hiérarchie claire, icônes climat,
+              matière visuelle. Le tout dans les bleus du portfolio — prêt pour le jury.
+            </p>
+            <div class="project-pres__actions project-pres__actions--center">
+              <a href="#installation" class="btn btn--primary">
+                <i class="fa-solid fa-list-check"></i>
+                Étapes d’installation &amp; démo
+              </a>
+              <a href="../../index.html#projets" class="btn btn--ghost">
+                <i class="fa-solid fa-table-cells-large"></i>
+                Voir tous les projets
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <button
+      class="scroll-top"
+      type="button"
+      aria-label="Revenir en haut de la page"
+    >
+      <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <footer class="site-footer" role="contentinfo">
+      <div class="site-footer__band" aria-hidden="true"></div>
+      <div class="container site-footer__wrap">
+        <div class="site-footer__main">
+          <div class="site-footer__mark-block">
+            <span class="site-footer__initials" aria-hidden="true">SI</span>
+            <div class="site-footer__titles">
+              <p class="site-footer__name">Samuel Ikenge</p>
+              <p class="site-footer__tagline">Conception &amp; développement d’applications</p>
+            </div>
+          </div>
+          <nav class="site-footer__quick" aria-label="Liens utiles — pied de page">
+            <a href="../../index.html#accueil">Accueil</a>
+            <span class="site-footer__sep" aria-hidden="true">·</span>
+            <a href="../../index.html#parcours">Parcours</a>
+            <span class="site-footer__sep" aria-hidden="true">·</span>
+            <a href="../../index.html#projets">Projets</a>
+            <span class="site-footer__sep" aria-hidden="true">·</span>
+            <a href="../../index.html#contact">Contact</a>
+          </nav>
+        </div>
+        <p class="site-footer__meta">
+          BTS SIO option SLAM — Lycée Édouard Gand, Amiens — session 2026
+        </p>
+        <p class="site-footer__context">
+          Fiche projet — Application météo (usage pédagogique).
+        </p>
+      </div>
+    </footer>
+
+    <script src="../../js/main.js" defer></script>
+    <script src="../../js/project-presentation.js" defer></script>
+  </body>
+</html>

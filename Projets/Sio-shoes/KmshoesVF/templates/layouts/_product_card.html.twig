@@ -1,0 +1,35 @@
+{# Variables: product, showHotBadge (optional) #}
+{% set showHotBadge = showHotBadge ?? false %}
+{% set brandName = (product.subCategories|length > 0) ? (product.subCategories|first).category.name : 'Kim Shoes' %}
+
+<article class="product-card">
+    <a href="{{ path('app_home_product_show', {id: product.id}) }}" class="product-card-image d-block">
+        {% if product.image %}
+            <img src="{{ asset('uploads/images/' ~ product.image) }}" alt="{{ product.name }}" loading="lazy">
+        {% else %}
+            <img src="{{ asset('uploads/images/no_available_500x350.png') }}" alt="{{ product.name }}" loading="lazy">
+        {% endif %}
+        {% if showHotBadge and product.viewCount > 0 %}
+            <div class="product-card-badges">
+                <span class="badge-hot">HOT RIGHT NOW</span>
+            </div>
+        {% endif %}
+        <div class="product-card-actions">
+            <a href="{{ path('app_cart_add', {id: product.id, qty: 1}) }}" class="product-card-action" title="Ajouter au panier">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+            </a>
+        </div>
+    </a>
+    <div class="product-card-body">
+        <span class="product-card-brand">{{ brandName }}</span>
+        <a href="{{ path('app_home_product_show', {id: product.id}) }}" class="product-card-name">{{ product.name }}</a>
+        <span class="product-card-stock">
+            {% if product.stock > 0 %}
+                {{ product.stock > 5 ? 'En stock' : product.stock ~ ' disponible' ~ (product.stock > 1 ? 's' : '') }}
+            {% else %}
+                Rupture de stock
+            {% endif %}
+        </span>
+        <span class="product-card-price">{{ product.price }} €</span>
+    </div>
+</article>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450" role="img" aria-labelledby="t">
+  <title id="t">Aper�u carte radars</title>
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0c4a6e"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <circle cx="400" cy="210" r="120" fill="none" stroke="#38bdf8" stroke-width="2" opacity="0.35"/>
+  <circle cx="400" cy="210" r="70" fill="none" stroke="#38bdf8" stroke-width="1.5" opacity="0.5"/>
+  <circle cx="400" cy="210" r="8" fill="#38bdf8"/>
+  <path d="M400 90 L410 130 L400 120 L390 130 Z" fill="#7dd3fc" opacity="0.9"/>
+</svg>

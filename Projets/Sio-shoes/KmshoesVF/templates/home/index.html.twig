@@ -1,0 +1,80 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Kim Shoes – Chaussures premium{% endblock %}
+
+{% block body %}
+<div class="container-fluid px-0">
+    {# Hero / Bannière #}
+    <section class="py-5 py-lg-6 bg-light text-center">
+        <div class="container">
+            <h1 class="display-5 fw-700 mb-3" style="font-family: var(--font-display); letter-spacing: 0.08em;">KIM SHOES®</h1>
+            <p class="lead text-muted mb-4">Chaussures premium. Authenticité garantie. Livraison rapide.</p>
+            <a href="{{ path('app_home') }}#products" class="btn-black">DÉCOUVRIR</a>
+        </div>
+    </section>
+
+    {# Section JUST DROPPED #}
+    {% if justDropped|length > 0 %}
+    <section class="py-4 py-lg-5">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title mb-0">JUST DROPPED</h2>
+                <a href="{{ path('app_home') }}?sort=newest" class="btn-black">VOIR LA COLLECTION</a>
+            </div>
+            <div class="row g-3 g-md-4">
+                {% for product in justDropped %}
+                    <div class="col-6 col-md-4 col-lg-3">
+                        {% include 'layouts/_product_card.html.twig' with {product: product, showHotBadge: false} %}
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+    {% endif %}
+
+    {# Section HOT RIGHT NOW #}
+    {% if hotRightNow|length > 0 %}
+    <section class="py-4 py-lg-5 bg-light">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title mb-0">HOT RIGHT NOW</h2>
+                <a href="{{ path('app_home') }}" class="btn-black">VOIR TOUT</a>
+            </div>
+            <div class="row g-3 g-md-4">
+                {% for product in hotRightNow %}
+                    <div class="col-6 col-md-4 col-lg-2">
+                        {% include 'layouts/_product_card.html.twig' with {product: product, showHotBadge: true} %}
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+    {% endif %}
+
+    {# Tous les produits #}
+    <section class="py-4 py-lg-5" id="products">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title mb-0">TOUS LES PRODUITS</h2>
+            </div>
+            <div class="row g-3 g-md-4">
+                {% for product in products %}
+                    <div class="col-6 col-md-4 col-lg-3">
+                        {% set isHot = product.id in hotProductIds %}
+                        {% include 'layouts/_product_card.html.twig' with {product: product, showHotBadge: isHot} %}
+                    </div>
+                {% else %}
+                    <div class="col-12">
+                        <p class="text-muted text-center py-5">Aucun produit disponible.</p>
+                    </div>
+                {% endfor %}
+            </div>
+            {% if products|length > 0 %}
+            <div class="d-flex justify-content-center mt-4">
+                {{ knp_pagination_render(products, 'layouts/pagination_template.html.twig') }}
+            </div>
+            {% endif %}
+        </div>
+    </section>
+</div>
+{% endblock %}

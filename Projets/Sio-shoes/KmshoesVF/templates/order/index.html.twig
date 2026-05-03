@@ -1,0 +1,50 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Gestion des commandes{% endblock %}
+
+{% block body %}
+<div class="container py-4 py-lg-5">
+    <h1 class="section-title mb-4">Gestion des commandes</h1>
+
+    <div class="table-responsive">
+        <table class="table table-hover">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Client</th>
+                    <th>Date</th>
+                    <th>Total</th>
+                    <th>Statut</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for order in orders %}
+                    <tr>
+                        <td>{{ order.id }}</td>
+                        <td>{{ order.user.firstName }} {{ order.user.lastName }}</td>
+                        <td>{{ order.createdAt|date('d/m/Y H:i') }}</td>
+                        <td>{{ order.total }} €</td>
+                        <td>
+                            <span class="badge bg-{{ order.status == 'cancelled' ? 'danger' : (order.status == 'delivered' ? 'success' : 'secondary') }}">
+                                {% if order.status == 'pending' %}En attente{% endif %}
+                                {% if order.status == 'paid' %}Payée{% endif %}
+                                {% if order.status == 'shipped' %}Expédiée{% endif %}
+                                {% if order.status == 'delivered' %}Livrée{% endif %}
+                                {% if order.status == 'cancelled' %}Annulée{% endif %}
+                            </span>
+                        </td>
+                        <td>
+                            <a href="{{ path('app_order_admin_show', {id: order.id}) }}" class="btn btn-sm btn-outline-primary">Voir</a>
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="6" class="text-center">Aucune commande</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

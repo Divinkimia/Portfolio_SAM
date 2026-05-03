@@ -1,0 +1,42 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Sous-catégories – Admin{% endblock %}
+
+{% block body %}
+<div class="container py-4 py-lg-5">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+        <h1 class="section-title mb-0">Sous-catégories</h1>
+        <a href="{{ path('app_sub_category_new') }}" class="btn-black">Nouvelle sous-catégorie</a>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Sous-catégorie</th>
+                    <th>Catégorie</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for sub_category in sub_categories %}
+                <tr>
+                    <td>{{ sub_category.id }}</td>
+                    <td>{{ sub_category.name }}</td>
+                    <td>{{ sub_category.category.name }}</td>
+                    <td class="text-end">
+                        <a href="{{ path('app_sub_category_show', {id: sub_category.id}) }}" class="btn btn-sm btn-outline-secondary">Voir</a>
+                        <a href="{{ path('app_sub_category_edit', {id: sub_category.id}) }}" class="btn btn-sm btn-black-outline">Modifier</a>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="4" class="text-center text-muted py-4">Aucune sous-catégorie</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

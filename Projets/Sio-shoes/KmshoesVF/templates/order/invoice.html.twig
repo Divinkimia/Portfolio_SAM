@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Facture #{{ order.id }} - Kim Shop</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        .header { margin-bottom: 30px; }
+        .header h1 { margin: 0; color: #333; }
+        .info { margin-bottom: 20px; }
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+        th { background: #f5f5f5; }
+        .text-right { text-align: right; }
+        .total-row { font-weight: bold; font-size: 1.1em; }
+        @media print {
+            body { margin: 20px; }
+            .no-print { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <div class="no-print" style="margin-bottom: 20px;">
+        <a href="javascript:window.print()" class="btn" style="padding: 10px 20px; background: #28a745; color: white; text-decoration: none; border-radius: 5px;">Imprimer / Enregistrer en PDF</a>
+        <a href="{{ path('app_order_admin_show', {id: order.id}) }}" style="margin-left: 10px;">Retour</a>
+    </div>
+
+    <div class="header">
+        <h1>Kim Shop</h1>
+        <p>Facture n° {{ order.id }}</p>
+    </div>
+
+    <div class="info">
+        <p><strong>Date:</strong> {{ order.createdAt|date('d/m/Y H:i') }}</p>
+        <p><strong>Client:</strong> {{ order.user.firstName }} {{ order.user.lastName }}</p>
+        <p><strong>Email:</strong> {{ order.user.email }}</p>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Produit</th>
+                <th class="text-right">Prix unitaire</th>
+                <th class="text-right">Quantité</th>
+                <th class="text-right">Total</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in order.orderItems %}
+                <tr>
+                    <td>{{ item.product.name }}</td>
+                    <td class="text-right">{{ item.unitPrice }} €</td>
+                    <td class="text-right">{{ item.quantity }}</td>
+                    <td class="text-right">{{ item.total|number_format(2) }} €</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <table style="width: 300px; margin-left: auto;">
+        <tr>
+            <td>Sous-total</td>
+            <td class="text-right">{{ order.subtotal }} €</td>
+        </tr>
+        <tr>
+            <td>Frais de port</td>
+            <td class="text-right">{{ order.shippingCost }} €</td>
+        </tr>
+        <tr class="total-row">
+            <td>Total TTC</td>
+            <td class="text-right">{{ order.total }} €</td>
+        </tr>
+    </table>
+
+    <p style="margin-top: 40px; color: #666; font-size: 12px;">
+        Merci pour votre achat ! Kim Shop - Chaussures de qualité.
+    </p>
+</body>
+</html>

@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Présentation du projet ISS JS — position temps réel, API Where The ISS At, Leaflet, BTS SIO SLAM."
+    />
+    <title>ISS JS — Présentation — Samuel Ikenge</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="stylesheet" href="../../css/styles.css" media="screen" />
+    <link rel="stylesheet" href="../../css/project-presentation.css" media="screen" />
+  </head>
+  <body class="project-pres-body">
+    <header class="site-header" id="top">
+      <nav class="navbar" aria-label="Navigation principale">
+        <a href="../../index.html#accueil" class="navbar__brand">
+          <span class="navbar__logo navbar__logo--photo" aria-hidden="true">
+            <img
+              class="navbar__avatar-img"
+              src="../../assets/navbar-portrait.jpg"
+              alt=""
+              width="36"
+              height="36"
+              decoding="async"
+            />
+          </span>
+          <span class="navbar__title">
+            Samuel Ikenge
+            <span class="navbar__subtitle">BTS SIO SLAM</span>
+          </span>
+        </a>
+        <button
+          class="navbar__toggle"
+          aria-label="Ouvrir le menu"
+          aria-expanded="false"
+          aria-controls="navbar-menu"
+        >
+          <span></span><span></span><span></span>
+        </button>
+        <ul class="navbar__menu" id="navbar-menu">
+          <li><a href="../../index.html#accueil">Accueil</a></li>
+          <li><a href="../../index.html#parcours">Parcours</a></li>
+          <li><a href="../../index.html#competences">Compétences</a></li>
+          <li><a href="../../index.html#veille">Veille technologique</a></li>
+          <li><a href="../../index.html#certification">Épreuve E5</a></li>
+          <li><a href="../../index.html#projets">Projets</a></li>
+          <li><a href="../../index.html#contact">Contact</a></li>
+        </ul>
+        <button
+          class="theme-switch"
+          type="button"
+          aria-label="Changer de thème (clair / sombre)"
+        >
+          <span class="theme-switch__icon" aria-hidden="true">
+            <i class="fa-solid fa-moon theme-switch__icon--moon"></i>
+            <i class="fa-solid fa-sun theme-switch__icon--sun"></i>
+          </span>
+        </button>
+      </nav>
+    </header>
+
+    <main class="project-pres project-pres--iss-page" data-project-pres="iss">
+      <section class="project-pres__hero project-pres__hero--iss" aria-labelledby="pres-iss-title">
+        <div class="project-pres__hero-bg" aria-hidden="true"></div>
+        <div class="project-pres__hero-stars--iss" aria-hidden="true"></div>
+        <div class="project-pres__hero-decor" aria-hidden="true">
+          <span class="project-pres__blob project-pres__blob--1"></span>
+          <span class="project-pres__blob project-pres__blob--2"></span>
+        </div>
+
+        <div class="container project-pres__hero-layout">
+          <div class="project-pres__hero-copy" data-reveal>
+            <p class="project-pres__badge">
+              <span class="project-pres__badge-dot" aria-hidden="true"></span>
+              JavaScript · Fetch · API REST · Leaflet
+            </p>
+            <h1 id="pres-iss-title" class="project-pres__title">ISS JS — la station sur la carte</h1>
+            <p class="project-pres__lead">
+              Mini-application <strong>100 % front-end</strong> : interrogation d’une API publique pour
+              récupérer la position de la <strong>Station spatiale internationale</strong>, affichage
+              des coordonnées et <strong>carte interactive</strong> OpenStreetMap avec suivi en quasi
+              temps réel — le tout dans l’esprit visuel du portfolio (cyan, violet, profondeur).
+            </p>
+            <div class="project-pres__actions">
+              <a href="index.html" class="btn btn--primary">
+                <i class="fa-solid fa-satellite"></i>
+                Ouvrir la démo
+              </a>
+              <a href="../../index.html#projets" class="btn btn--ghost">
+                <i class="fa-solid fa-arrow-left"></i>
+                Retour aux projets
+              </a>
+            </div>
+            <p class="project-note project-pres__note-tight">
+              Préférez un <strong>petit serveur HTTP local</strong> pour la démo (tuiles carte + fetch) :
+              <code>python3 -m http.server</code> depuis ce dossier.
+            </p>
+            <div class="project-chip-row" aria-label="Stack">
+              <span class="project-chip">Where The ISS At</span>
+              <span class="project-chip">Leaflet 1.9</span>
+              <span class="project-chip">OpenStreetMap</span>
+              <span class="project-chip">async / await</span>
+            </div>
+          </div>
+
+          <aside class="project-pres__hero-aside" data-reveal data-reveal-delay="100">
+            <div class="project-pres__viz-iss" aria-hidden="true">
+              <div class="project-pres__iss-orbit-scene">
+                <span class="project-pres__iss-ring project-pres__iss-ring--1"></span>
+                <span class="project-pres__iss-ring project-pres__iss-ring--2"></span>
+                <span class="project-pres__iss-ring project-pres__iss-ring--3"></span>
+                <span class="project-pres__iss-core"><i class="fa-solid fa-satellite"></i></span>
+              </div>
+            </div>
+            <p class="project-pres__viz-caption">Orbites décoratives · position réelle côté API</p>
+          </aside>
+        </div>
+      </section>
+
+      <div class="project-pres__stats" data-reveal data-reveal-delay="40">
+        <div class="project-pres__stat">
+          <span class="project-pres__stat-num" data-count-to="4">0</span>
+          <span class="project-pres__stat-label">Secondes entre deux rafraîchissements (polling)</span>
+        </div>
+        <div class="project-pres__stat">
+          <span class="project-pres__stat-num">25544</span>
+          <span class="project-pres__stat-label">Identifiant NORAD (satellite suivi par l’API)</span>
+        </div>
+        <div class="project-pres__stat">
+          <span class="project-pres__stat-num" data-count-to="2">0</span>
+          <span class="project-pres__stat-label">Sources cartographiques (tuiles OSM + marqueur)</span>
+        </div>
+        <div class="project-pres__stat">
+          <span class="project-pres__stat-num" data-count-to="5">0</span>
+          <span class="project-pres__stat-label">Décimales affichées (lat / lon précises)</span>
+        </div>
+      </div>
+
+      <nav class="project-pres__toc-wrap" aria-label="Sous-navigation de la page">
+        <div class="project-pres__toc project-pres__toc--iss">
+          <span class="project-pres__toc-label">Parcourir</span>
+          <a href="#contexte"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Contexte</a>
+          <a href="#api"><i class="fa-solid fa-cloud-arrow-down" aria-hidden="true"></i> API</a>
+          <a href="#carte"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i> Carte</a>
+          <a href="#code"><i class="fa-solid fa-code" aria-hidden="true"></i> Code</a>
+          <a href="#lancement"><i class="fa-solid fa-rocket" aria-hidden="true"></i> Lancement</a>
+        </div>
+      </nav>
+
+      <section id="contexte" class="project-pres__section project-pres__section--alt project-pres__section--rich">
+        <div class="container" data-reveal>
+          <div class="project-pres__section-head">
+            <div class="project-pres__section-line" aria-hidden="true"></div>
+            <h2>Contexte &amp; objectifs</h2>
+          </div>
+          <p>
+            Le projet répond à une idée simple : rendre <strong>visible</strong> une donnée qui
+            change en continu — la position de l’ISS — sans backend propriétaire. C’est un bon
+            exercice pour le <strong>BTS SIO</strong> : lire une documentation d’API, gérer le
+            <code>fetch</code>, parser du JSON, gérer les erreurs réseau et brancher une librairie
+            cartographique reconnue (Leaflet).
+          </p>
+          <div class="project-pres__bento">
+            <article class="project-pres__bento-card project-pres__tilt-card">
+              <h3><i class="fa-solid fa-bullseye" aria-hidden="true"></i> Pédagogique</h3>
+              <p>
+                Montrer qu’on sait enchaîner <strong>donnée → traitement → rendu</strong> dans le
+                navigateur, avec une interface lisible et un positionnement sur fond carte.
+              </p>
+            </article>
+            <article class="project-pres__bento-card project-pres__tilt-card">
+              <h3><i class="fa-solid fa-gauge-high" aria-hidden="true"></i> Temps réel</h3>
+              <p>
+                L’ISS se déplace vite : un <strong>intervalle de quelques secondes</strong> permet de
+                voir le marqueur se déplacer sans surcharger l’API ni le navigateur.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="api" class="project-pres__section project-pres__section--rich">
+        <div class="container" data-reveal data-reveal-delay="35">
+          <div class="project-pres__section-head">
+            <div class="project-pres__section-line" aria-hidden="true"></div>
+            <h2>API « Where The ISS At »</h2>
+          </div>
+          <p>
+            L’application interroge l’endpoint public
+            <code>https://api.wheretheiss.at/v1/satellites/25544/</code> (satellite
+            <strong>25544</strong> = ISS). La réponse JSON fournit notamment latitude, longitude,
+            altitude, vitesse et un horodatage — suffisant pour alimenter à la fois les champs texte
+            et le marqueur sur la carte.
+          </p>
+          <ul class="project-pres__list">
+            <li>
+              <strong>Méthode</strong> : <code>GET</code>, sans clé API pour ce cas d’usage.
+            </li>
+            <li>
+              <strong>Données utilisées</strong> : <code>latitude</code>, <code>longitude</code>,
+              <code>altitude</code>, <code>velocity</code>, <code>timestamp</code>.
+            </li>
+            <li>
+              <strong>Robustesse</strong> : en cas d’échec réseau, un message informe l’utilisateur ;
+              le prochain cycle réessaie automatiquement.
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="carte" class="project-pres__section project-pres__section--alt project-pres__section--rich">
+        <div class="container" data-reveal data-reveal-delay="40">
+          <div class="project-pres__section-head">
+            <div class="project-pres__section-line" aria-hidden="true"></div>
+            <h2>Carte Leaflet &amp; OpenStreetMap</h2>
+          </div>
+          <p>
+            <strong>Leaflet</strong> affiche les tuiles
+            <a href="https://www.openstreetmap.org/" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>
+            et un marqueur personnalisé (icône « satellite ») déplacé à chaque mise à jour. Après le
+            premier chargement, la vue <strong>suit la station</strong> avec un léger
+            <code>panTo</code> animé pour visualiser le mouvement sans fatiguer l’œil.
+          </p>
+          <blockquote class="project-pres__pullquote">
+            La position affichée est celle du point au sol (subsatellite) : c’est la projection
+            classique pour une carte 2D — cohérente avec les usages des APIs de tracking orbital.
+            <footer>— Lecture cartographique ISS JS</footer>
+          </blockquote>
+        </div>
+      </section>
+
+      <section id="code" class="project-pres__section project-pres__section--rich">
+        <div class="container" data-reveal data-reveal-delay="45">
+          <div class="project-pres__section-head">
+            <div class="project-pres__section-line" aria-hidden="true"></div>
+            <h2>Principes dans le code</h2>
+          </div>
+          <p>
+            Le script principal structure le flux : une fonction asynchrone récupère les données,
+            met à jour le DOM, puis synchronise la carte. Un <code>setInterval</code> relance le
+            cycle pour l’effet « temps réel ».
+          </p>
+          <div class="project-code" role="region" aria-label="Extrait logique ISS" data-code-lang="javascript">
+            <span class="project-code__label">Boucle de mise à jour (idée)</span>
+            <pre>const API_URL = "https://api.wheretheiss.at/v1/satellites/25544/";
+
+async function fetchISS() {
+  const response = await fetch(API_URL);
+  const data = await response.json();
+  // latitude, longitude → spans + marker.setLatLng + map.panTo
+}
+
+fetchISS();
+setInterval(fetchISS, 4000);</pre>
+          </div>
+          <div class="project-code project-pres__code-gap" role="region" aria-label="Session carte" data-code-lang="javascript">
+            <span class="project-code__label">Carte — création unique</span>
+            <pre>// Après le 1er fetch réussi : L.map('issMap').setView([lat, lon], 4)
+// Puis L.tileLayer(osm…).addTo(map) et L.marker avec icône personnalisée</pre>
+          </div>
+        </div>
+      </section>
+
+      <section id="lancement" class="project-pres__section project-pres__section--alt project-pres__section--rich">
+        <div class="container" data-reveal data-reveal-delay="40">
+          <div class="project-pres__section-head">
+            <div class="project-pres__section-line" aria-hidden="true"></div>
+            <h2>Lancer le projet</h2>
+          </div>
+          <ul class="project-pres__list">
+            <li>
+              Ouvrir un terminal dans <code>Projets/iss.js-main/</code>.
+            </li>
+            <li>
+              Lancer par exemple : <code>python3 -m http.server 8765</code> puis ouvrir
+              <code>http://127.0.0.1:8765/index.html</code>.
+            </li>
+            <li>
+              En ouvrant le fichier en <code>file://</code>, certaines ressources (tuiles, parfois
+              l’API) peuvent être bloquées par le navigateur : le serveur local est donc recommandé.
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="project-pres__section project-pres__section--rich" aria-labelledby="cta-iss">
+        <div class="container" data-reveal>
+          <div class="project-pres__closing" id="cta-iss">
+            <h2>Tester la démo</h2>
+            <p>
+              Lance la page applicative, observe les coordonnées qui bougent et la carte qui suit
+              l’ISS : tout le flux est décrit dans les sections ci-dessus.
+            </p>
+            <div class="project-pres__actions project-pres__actions--center">
+              <a href="index.html" class="btn btn--primary">
+                <i class="fa-solid fa-satellite-dish"></i>
+                ISS JS — démo
+              </a>
+              <a href="../../index.html#projets" class="btn btn--ghost">
+                <i class="fa-solid fa-table-cells-large"></i>
+                Autres projets
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <button class="scroll-top" type="button" aria-label="Revenir en haut de la page">
+      <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <footer class="site-footer" role="contentinfo">
+      <div class="site-footer__band" aria-hidden="true"></div>
+      <div class="container site-footer__wrap">
+        <div class="site-footer__main">
+          <div class="site-footer__mark-block">
+            <span class="site-footer__initials" aria-hidden="true">SI</span>
+            <div class="site-footer__titles">
+              <p class="site-footer__name">Samuel Ikenge</p>
+              <p class="site-footer__tagline">Conception &amp; développement d’applications</p>
+            </div>
+          </div>
+          <nav class="site-footer__quick" aria-label="Liens utiles — pied de page">
+            <a href="../../index.html#accueil">Accueil</a>
+            <span class="site-footer__sep" aria-hidden="true">·</span>
+            <a href="../../index.html#parcours">Parcours</a>
+            <span class="site-footer__sep" aria-hidden="true">·</span>
+            <a href="../../index.html#projets">Projets</a>
+            <span class="site-footer__sep" aria-hidden="true">·</span>
+            <a href="../../index.html#contact">Contact</a>
+          </nav>
+        </div>
+        <p class="site-footer__meta">
+          BTS SIO option SLAM — Lycée Édouard Gand, Amiens — session 2026
+        </p>
+        <p class="site-footer__context">
+          Fiche projet — ISS JS / API spatiale (usage pédagogique).
+        </p>
+      </div>
+    </footer>
+
+    <script src="../../js/main.js" defer></script>
+    <script src="../../js/project-presentation.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,41 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ subCategory ? subCategory.name : category.name }} – Kim Shoes{% endblock %}
+
+{% block body %}
+<div class="container py-4 py-lg-5">
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{{ path('app_home') }}">Accueil</a></li>
+            <li class="breadcrumb-item"><a href="{{ path('app_home_product_filter_by_category', {id: category.id}) }}">{{ category.name }}</a></li>
+            {% if subCategory %}
+                <li class="breadcrumb-item active" aria-current="page">{{ subCategory.name }}</li>
+            {% else %}
+                <li class="breadcrumb-item active" aria-current="page">{{ category.name }}</li>
+            {% endif %}
+        </ol>
+    </nav>
+
+    <div class="section-header mb-4">
+        <h1 class="section-title mb-0">{{ subCategory ? subCategory.name : category.name }}</h1>
+    </div>
+
+    <div class="row g-3 g-md-4">
+        {% for product in products %}
+            <div class="col-6 col-md-4 col-lg-3">
+                {% include 'layouts/_product_card.html.twig' with {product: product, showHotBadge: product.viewCount > 5} %}
+            </div>
+        {% else %}
+            <div class="col-12">
+                <p class="text-muted text-center py-5">Aucun produit dans cette catégorie.</p>
+            </div>
+        {% endfor %}
+    </div>
+
+    {% if products|length > 0 %}
+    <div class="d-flex justify-content-center mt-4">
+        {{ knp_pagination_render(products, 'layouts/pagination_template.html.twig') }}
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

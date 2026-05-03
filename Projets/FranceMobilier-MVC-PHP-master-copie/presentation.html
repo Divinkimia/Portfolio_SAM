@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Présentation du projet France Mobilier — site vitrine PHP MVC, catalogue mobilier, BTS SIO SLAM."
+    />
+    <title>France Mobilier MVC — Présentation — Samuel Ikenge</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="stylesheet" href="../../css/styles.css" media="screen" />
+    <link rel="stylesheet" href="../../css/project-presentation.css" media="screen" />
+  </head>
+  <body class="project-pres-body">
+    <header class="site-header" id="top">
+      <nav class="navbar" aria-label="Navigation principale">
+        <a href="../../index.html#accueil" class="navbar__brand">
+          <span class="navbar__logo navbar__logo--photo" aria-hidden="true">
+            <img
+              class="navbar__avatar-img"
+              src="../../assets/navbar-portrait.jpg"
+              alt=""
+              width="36"
+              height="36"
+              decoding="async"
+            />
+          </span>
+          <span class="navbar__title">
+            Samuel Ikenge
+            <span class="navbar__subtitle">BTS SIO SLAM</span>
+          </span>
+        </a>
+        <button
+          class="navbar__toggle"
+          aria-label="Ouvrir le menu"
+          aria-expanded="false"
+          aria-controls="navbar-menu"
+        >
+          <span></span><span></span><span></span>
+        </button>
+        <ul class="navbar__menu" id="navbar-menu">
+          <li><a href="../../index.html#accueil">Accueil</a></li>
+          <li><a href="../../index.html#parcours">Parcours</a></li>
+          <li><a href="../../index.html#competences">Compétences</a></li>
+          <li><a href="../../index.html#veille">Veille technologique</a></li>
+          <li><a href="../../index.html#certification">Épreuve E5</a></li>
+          <li><a href="../../index.html#projets">Projets</a></li>
+          <li><a href="../../index.html#contact">Contact</a></li>
+        </ul>
+        <button
+          class="theme-switch"
+          type="button"
+          aria-label="Changer de thème (clair / sombre)"
+        >
+          <span class="theme-switch__icon" aria-hidden="true">
+            <i class="fa-solid fa-moon theme-switch__icon--moon"></i>
+            <i class="fa-solid fa-sun theme-switch__icon--sun"></i>
+          </span>
+        </button>
+      </nav>
+    </header>
+
+    <main class="project-pres project-pres--mobilier-page" data-project-pres="mobilier">
+      <section class="project-pres__hero project-pres__hero--mobilier" aria-labelledby="pres-mobilier-title">
+        <div class="project-pres__hero-bg" aria-hidden="true"></div>
+        <div class="project-pres__hero-blueprint--mobilier" aria-hidden="true"></div>
+        <div class="project-pres__hero-decor" aria-hidden="true">
+          <span class="project-pres__blob project-pres__blob--1"></span>
+          <span class="project-pres__blob project-pres__blob--2"></span>
+        </div>
+        <div class="container project-pres__hero-layout">
+          <div class="project-pres__hero-copy" data-reveal>
+            <p class="project-pres__badge">
+              <span class="project-pres__badge-dot" aria-hidden="true"></span>
+              PHP · MVC · MySQL · Bootstrap
+            </p>
+            <h1 id="pres-mobilier-title" class="project-pres__title">France Mobilier</h1>
+            <p class="project-pres__lead">
+              Site vitrine pour une enseigne de mobilier : parcourir les <strong>catégories</strong> et
+              <strong>gammes</strong>, filtrer le <strong>catalogue</strong> et présenter les
+              <strong>magasins</strong> — le tout structuré en <strong>architecture MVC</strong> avec
+              données stockées dans <strong>MySQL</strong>, dans la continuité des bleus du portfolio.
+            </p>
+            <div class="project-pres__actions">
+              <a href="SiteFranceMobilier/index.php" class="btn btn--primary">
+                <i class="fa-solid fa-play"></i>
+                Ouvrir le site
+              </a>
+              <a href="../../index.html#projets" class="btn btn--ghost">
+                <i class="fa-solid fa-arrow-left"></i>
+                Retour aux projets
+              </a>
+            </div>
+            <div class="project-chip-row" aria-label="Technologies">
+              <span class="project-chip"><i class="fa-brands fa-php"></i> PHP</span>
+              <span class="project-chip"><i class="fa-solid fa-diagram-project"></i> MVC</span>
+              <span class="project-chip"><i class="fa-solid fa-database"></i> MySQL</span>
+              <span class="project-chip"><i class="fa-brands fa-bootstrap"></i> Bootstrap</span>
+            </div>
+          </div>
+          <aside class="project-pres__hero-aside" data-reveal data-reveal-delay="100">
+            <div class="project-pres__viz-mobilier" aria-hidden="true">
+              <i class="fa-solid fa-couch"></i>
+              <i class="fa-solid fa-layer-group"></i>
+              <i class="fa-solid fa-database"></i>
+            </div>
+            <p class="project-pres__viz-caption">Catalogue · couches MVC · persistance</p>
+          </aside>
+        </div>
+      </section>
+
+      <div class="project-pres__stats" data-reveal data-reveal-delay="40">
+        <div class="project-pres__stat">
+          <span class="project-pres__stat-num" data-count-to="3">0</span>
+          <span class="project-pres__stat-label">Couches MVC (Modèle · Vue · Contrôleur)</span>
+        </div>
+        <div class="project-pres__stat">
+          <span class="project-pres__stat-num" data-count-to="4">0</span>
+          <span class="project-pres__stat-label">Tables métier principales (catégorie, gamme, produit, magasin)</span>
+        </div>
+        <div class="project-pres__stat">
+          <span class="project-pres__stat-num" data-count-to="1">0</span>
+          <span class="project-pres__stat-label">Point d’entrée unique (index.php)</span>
+        </div>
+        <div class="project-pres__stat">
+          <span class="project-pres__stat-num" data-count-to="100">0</span>
+          <span class="project-pres__stat-label">% de logique métier côté serveur</span>
+        </div>
+      </div>
+
+      <nav class="project-pres__toc-wrap" aria-label="Sous-navigation de la page">
+        <div class="project-pres__toc project-pres__toc--mobilier">
+          <span class="project-pres__toc-label">Parcourir :</span>
+          <a href="#contexte"><i class="fa-solid fa-bullseye" aria-hidden="true"></i> Contexte</a>
+          <a href="#mvc"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i> MVC</a>
+          <a href="#flux"><i class="fa-solid fa-arrow-right-arrow-left" aria-hidden="true"></i> Flux</a>
+          <a href="#bdd"><i class="fa-solid fa-database" aria-hidden="true"></i> BDD</a>
+          <a href="#code"><i class="fa-solid fa-code" aria-hidden="true"></i> Code</a>
+          <a href="#installation"><i class="fa-solid fa-terminal" aria-hidden="true"></i> Install</a>
+        </div>
+      </nav>
+
+      <section id="contexte" class="project-pres__section project-pres__section--alt project-pres__section--rich">
+        <div class="container" data-reveal>
+          <div class="project-pres__section-head">
+            <div class="project-pres__section-line" aria-hidden="true"></div>
+            <h2>Contexte</h2>
+          </div>
+          <p>
+            France Mobilier est un <strong>site de consultation</strong> : l’utilisateur découvre
+            l’offre par filtres plutôt que par parcours d’achat complet. Le projet met l’accent sur
+            une <strong>organisation claire du code PHP</strong> et sur la <strong>cohérence</strong>
+            entre requêtes SQL et pages affichées — objectif typique d’un oral BTS SIO.
+          </p>
+          <div class="project-pres__bento">
+            <article class="project-pres__bento-card project-pres__tilt-card">
+              <h3><i class="fa-solid fa-bullseye" aria-hidden="true"></i> Objectif</h3>
+              <p>
+                Démontrer qu’on sait relier interface web, logique applicative et base relationnelle
+                sans tout mélanger dans un seul fichier.
+              </p>
+            </article>
+            <article class="project-pres__bento-card project-pres__tilt-card">
+              <h3><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i> Environnement</h3>
+              <p>
+                Exécution en local avec <strong>Apache</strong> et <strong>MySQL</strong> (par exemple
+                via XAMPP) : stack classique pour le développement PHP du BTS.
+              </p>
+            </article>
+            <article class="project-pres__bento-card project-pres__bento-card--wide project-pres__tilt-card">
+              <h3><i class="fa-solid fa-book" aria-hidden="true"></i> Documentation</h3>
+              <p>
+                Un guide rédigé pour l’oral est disponible dans le dépôt :
+                <a href="DOCUMENTATION.md">DOCUMENTATION.md</a> — plan de discours, vocabulaire MVC et
+                schéma de flux.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="mvc" class="project-pres__section project-pres__section--rich">
+        <div class="container" data-reveal data-reveal-delay="40">
+          <div class="project-pres__section-head">
+            <div class="project-pres__section-line" aria-hidden="true"></div>
+            <h2>Architecture MVC</h2>
+          </div>
+          <p>
+            Le <strong>Modèle</strong> (<code>modeles/</code>) encapsule mysqli et les requêtes. Les
+            <strong>Vues</strong> (<code>vues/</code>) produisent le HTML (Bootstrap). Les
+            <strong>Contrôleurs</strong> (<code>controleurs/</code>) enchaînent les appels. Le dossier
+            <code>metiers/</code> regroupe les classes métier (Produit, Catégorie, Gamme, Magasin) pour
+            manipuler des objets plutôt que des tableaux bruts.
+          </p>
+          <ul class="project-pres__list">
+            <li><strong>Modèle</strong> — connexion dans <code>m_generique.php</code>, méthodes par entité.</li>
+            <li><strong>Vue</strong> — entête, menu, accueil, liste produits, pied de page.</li>
+            <li><strong>Contrôleur</strong> — par exemple <code>c_consulterProduits.php</code> pour l’accueil et la liste filtrée.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="flux" class="project-pres__section project-pres__section--alt project-pres__section--rich">
+        <div class="container" data-reveal data-reveal-delay="40">
+          <div class="project-pres__section-head">
+            <div class="project-pres__section-line" aria-hidden="true"></div>
+            <h2>Flux utilisateur</h2>
+          </div>
+          <p>
+            L’utilisateur arrive sur <code>index.php</code> avec un paramètre <code>page</code> (accueil
+            ou liste produits). Le menu envoie des filtres <strong>catégorie</strong> et
+            <strong>gamme</strong> en GET ; le contrôleur interroge le modèle, qui adapte le
+            <code>SELECT</code> sur la table <code>produit</code>, puis la vue affiche le tableau.
+          </p>
+          <blockquote class="project-pres__pullquote">
+            Tout passe par le même point d’entrée : plus simple à expliquer au jury et à sécuriser
+            ensuite (validation des paramètres, sessions, etc.).
+            <footer>— Structure du routeur</footer>
+          </blockquote>
+        </div>
+      </section>
+
+      <section id="bdd" class="project-pres__section project-pres__section--rich">
+        <div class="container" data-reveal data-reveal-delay="40">
+          <div class="project-pres__section-head">
+            <div class="project-pres__section-line" aria-hidden="true"></div>
+            <h2>Base de données</h2>
+          </div>
+          <p>
+            La base <code>francemobilier</code> relie catégories, gammes, produits et magasins. Les
+            scripts <code>BDD MySql/creerTables.sql</code> et
+            <code>BDD MySql/donneesFranceMobilier.sql</code> permettent de recréer le jeu de données sur
+            une autre machine. Les photos des produits sont référencées depuis le dossier
+            <code>photos/</code>.
+          </p>
+        </div>
+      </section>
+
+      <section id="code" class="project-pres__section project-pres__section--alt project-pres__section--rich">
+        <div class="container" data-reveal data-reveal-delay="40">
+          <div class="project-pres__section-head">
+            <div class="project-pres__section-line" aria-hidden="true"></div>
+            <h2>Point d’entrée</h2>
+          </div>
+          <p>
+            Extrait simplifié du routeur dans <code>SiteFranceMobilier/index.php</code> : selon
+            <code>page</code>, on charge le bon scénario du contrôleur.
+          </p>
+          <div class="project-code" role="region" aria-label="Extrait PHP" data-code-lang="php">
+            <span class="project-code__label">index.php</span>
+            <pre><code class="language-php" translate="no">&lt;?php
+$page = empty($_GET['page']) ? "accueil" : $_GET['page'];
+switch ($page) {
+  case "accueil":
+    // chargement contrôleur → accueil (magasins, carrousel…)
+    break;
+  case "listePdt":
+    // liste produits avec filtres catégorie / gamme
+    break;
+}</code></pre>
+          </div>
+          <p class="project-note">
+            <i class="fa-solid fa-circle-info" style="margin-right: 0.35rem; color: var(--color-accent)"></i>
+            Le fichier réel du dépôt contient les <code>require_once</code> et instanciations de contrôleur.
+          </p>
+        </div>
+      </section>
+
+      <section id="installation" class="project-pres__section project-pres__section--rich">
+        <div class="container" data-reveal data-reveal-delay="40">
+          <div class="project-pres__section-head">
+            <div class="project-pres__section-line" aria-hidden="true"></div>
+            <h2>Installation locale</h2>
+          </div>
+          <ol class="project-pres__list" style="list-style: decimal; padding-left: 1.25rem">
+            <li>Installer <strong>XAMPP</strong> (ou stack Apache + PHP + MySQL équivalente).</li>
+            <li>Copier le dossier <code>SiteFranceMobilier</code> sous <code>htdocs</code> (ou configurer un virtual host).</li>
+            <li>Créer la base <code>francemobilier</code> et exécuter les scripts SQL du dossier <code>BDD MySql</code>.</li>
+            <li>Vérifier les identifiants dans <code>modeles/m_generique.php</code> si besoin.</li>
+            <li>Ouvrir dans le navigateur : <code>http://localhost/…/SiteFranceMobilier/index.php</code> (chemin selon votre arborescence).</li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="project-pres__section project-pres__section--alt project-pres__section--rich" aria-labelledby="cta-mobilier">
+        <div class="container" data-reveal>
+          <div class="project-pres__closing" id="cta-mobilier">
+            <h2>France Mobilier</h2>
+            <p>
+              Un projet PHP structuré pour montrer MVC, SQL et interface Bootstrap dans un seul fil
+              narratif — prêt pour la démo et les questions du jury.
+            </p>
+            <div class="project-pres__actions project-pres__actions--center">
+              <a href="SiteFranceMobilier/index.php" class="btn btn--primary">
+                <i class="fa-solid fa-couch"></i>
+                Ouvrir le site
+              </a>
+              <a href="../../index.html#projets" class="btn btn--ghost">
+                <i class="fa-solid fa-table-cells-large"></i>
+                Autres projets
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <button class="scroll-top" type="button" aria-label="Revenir en haut de la page">
+      <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <footer class="site-footer" role="contentinfo">
+      <div class="site-footer__band" aria-hidden="true"></div>
+      <div class="container site-footer__wrap">
+        <div class="site-footer__main">
+          <div class="site-footer__mark-block">
+            <span class="site-footer__initials" aria-hidden="true">SI</span>
+            <div class="site-footer__titles">
+              <p class="site-footer__name">Samuel Ikenge</p>
+              <p class="site-footer__tagline">Conception &amp; développement d’applications</p>
+            </div>
+          </div>
+          <nav class="site-footer__quick" aria-label="Liens utiles — pied de page">
+            <a href="../../index.html#accueil">Accueil</a>
+            <span class="site-footer__sep" aria-hidden="true">·</span>
+            <a href="../../index.html#parcours">Parcours</a>
+            <span class="site-footer__sep" aria-hidden="true">·</span>
+            <a href="../../index.html#projets">Projets</a>
+            <span class="site-footer__sep" aria-hidden="true">·</span>
+            <a href="../../index.html#contact">Contact</a>
+          </nav>
+        </div>
+        <p class="site-footer__meta">
+          BTS SIO option SLAM — Lycée Édouard Gand, Amiens — session 2026
+        </p>
+        <p class="site-footer__context">
+          Fiche projet — France Mobilier MVC (usage pédagogique).
+        </p>
+      </div>
+    </footer>
+
+    <script src="../../js/main.js" defer></script>
+    <script src="../../js/project-presentation.js" defer></script>
+  </body>
+</html>

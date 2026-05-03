@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Veille technologique détaillée sur la bioinformatique : définition, chaîne d'analyse, outils, usages en santé et limites."
+    />
+    <title>Veille n°1 - Bioinformatique | Samuel Ikenge</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+      integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="stylesheet" href="css/styles.css" media="screen" />
+    <link rel="stylesheet" href="css/print.css" media="print" />
+  </head>
+  <body>
+    <header class="site-header" id="top">
+      <nav class="navbar" aria-label="Navigation principale">
+        <a href="index.html#veille" class="navbar__brand">
+          <span class="navbar__logo navbar__logo--photo" aria-hidden="true">
+            <img
+              class="navbar__avatar-img"
+              src="assets/navbar-portrait.jpg"
+              alt=""
+              width="36"
+              height="36"
+              decoding="async"
+            />
+          </span>
+          <span class="navbar__title">
+            Samuel Ikenge
+            <span class="navbar__subtitle">BTS SIO SLAM</span>
+          </span>
+        </a>
+        <button
+          class="navbar__toggle"
+          aria-label="Ouvrir le menu"
+          aria-expanded="false"
+          aria-controls="navbar-menu"
+        >
+          <span></span><span></span><span></span>
+        </button>
+        <ul class="navbar__menu" id="navbar-menu">
+          <li><a href="index.html#accueil">Accueil</a></li>
+          <li><a href="index.html#veille">Veille</a></li>
+          <li><a href="index.html#projets">Projets</a></li>
+          <li><a href="#sources">Sources</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <section class="section hero" id="veille-bioinfo">
+        <div class="container hero__grid">
+          <div class="hero__content" data-animate="fade-up">
+            <p class="hero__badge">
+              <span class="hero__badge-dot"></span>
+              Veille technologique n°1
+            </p>
+            <h1 class="hero__title">Bioinformatique<br />Vue generale</h1>
+            <p class="hero__subtitle">
+              La bioinformatique relie biologie, mathematiques et informatique pour transformer de
+              grands volumes de donnees biologiques (ADN, ARN, proteines) en informations utiles
+              pour la recherche, la medecine et la sante publique.
+            </p>
+            <div class="hero__actions">
+              <a href="index.html#veille" class="btn btn--primary">
+                <i class="fa-solid fa-arrow-left"></i>
+                Retour a la veille
+              </a>
+              <a href="#sources" class="btn btn--ghost">
+                <i class="fa-solid fa-link"></i>
+                Sources et methode
+              </a>
+            </div>
+          </div>
+
+          <aside class="hero__visual" data-animate="fade-left" aria-label="Résumé">
+            <article class="card">
+              <h3>Ce qu'il faut retenir</h3>
+              <ul class="icon-list">
+                <li><i class="fa-solid fa-dna"></i><span>Données massives du vivant</span></li>
+                <li><i class="fa-solid fa-chart-line"></i><span>Algorithmes et statistiques</span></li>
+                <li><i class="fa-solid fa-stethoscope"></i><span>Applications cliniques</span></li>
+                <li><i class="fa-solid fa-shield-halved"></i><span>Enjeux éthiques et sécurité</span></li>
+              </ul>
+            </article>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section section--alt">
+        <div class="container section__header" data-animate="fade-up">
+          <h2>Definition et objectifs</h2>
+          <p>
+            La bioinformatique est une discipline interdisciplinaire qui permet d'organiser,
+            comparer et interpreter des donnees biologiques complexes.
+          </p>
+        </div>
+        <div class="container grid-3">
+          <article class="card" data-animate="fade-right">
+            <h3>Pourquoi c'est essentiel</h3>
+            <ul class="timeline__list">
+              <li>Le sequencage haut debit produit des volumes de donnees tres importants.</li>
+              <li>Les analyses manuelles sont impossibles a grande echelle.</li>
+              <li>Les outils permettent de detecter rapidement des motifs biologiques.</li>
+            </ul>
+          </article>
+          <article class="card" data-animate="fade-up">
+            <h3>Resultats attendus</h3>
+            <ul class="timeline__list">
+              <li>Identifier des variants genetiques et leurs impacts possibles.</li>
+              <li>Comparer des genomes, genes ou proteines entre especes/individus.</li>
+              <li>Produire des indicateurs utiles a la recherche et a la clinique.</li>
+            </ul>
+          </article>
+          <article class="card" data-animate="fade-left">
+            <h3>Profils mobilises</h3>
+            <ul class="timeline__list">
+              <li>Bioinformaticien (chaînes d'analyse, scripts, controle qualite).</li>
+              <li>Scientifique des donnees biomedicales (modeles, visualisation, IA).</li>
+              <li>Biologiste/clinicien pour l'interpretation metier.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container section__header" data-animate="fade-up">
+          <h2>Chaîne type d'analyse</h2>
+          <p>Exemple simplifie d'un flux bioinformatique de la donnee brute au resultat.</p>
+        </div>
+        <div class="container grid-2" data-animate="fade-up">
+          <article class="card">
+            <img
+              src="https://commons.wikimedia.org/wiki/Special:FilePath/Genome-analysis-pipeline.png"
+              alt="Schema de chaîne d'analyse genomique"
+              loading="lazy"
+              decoding="async"
+              style="width: 100%; height: auto; border-radius: 12px; margin-bottom: 0.85rem;"
+            />
+            <p class="timeline__subtitle">
+              Illustration (Wikimedia Commons) d'une chaîne d'analyse genomique.
+            </p>
+          </article>
+          <article class="card">
+            <ol class="timeline__list">
+              <li><strong>Acquisition :</strong> FASTQ issus du sequencage.</li>
+              <li><strong>Controle qualite :</strong> detection des erreurs et biais techniques.</li>
+              <li><strong>Alignement/assemblage :</strong> comparaison a un genome de reference.</li>
+              <li><strong>Annotation :</strong> lien entre variations et genes/fonctions.</li>
+              <li><strong>Interpretation :</strong> rapport exploitable pour recherche ou clinique.</li>
+            </ol>
+          </article>
+        </div>
+      </section>
+
+      <section class="section section--alt">
+        <div class="container section__header" data-animate="fade-up">
+          <h2>Domaines d'application</h2>
+          <p>Quelques cas concrets ou la bioinformatique est aujourd'hui incontournable.</p>
+        </div>
+        <div class="container" data-animate="fade-up" style="margin-bottom: 1.1rem;">
+          <article class="card">
+            <img
+              src="https://commons.wikimedia.org/wiki/Special:FilePath/DNA%20microarray%20experiment.svg"
+              alt="Schema d'une experience de puce a ADN"
+              loading="lazy"
+              decoding="async"
+              style="width: 100%; height: auto; border-radius: 12px;"
+            />
+          </article>
+        </div>
+        <div class="container grid-3">
+          <article class="card" data-animate="fade-right">
+            <h3>Medecine de precision</h3>
+            <p>
+              Aide a identifier des profils moleculaires et a orienter des decisions therapeutiques
+              (ex : oncologie, maladies rares).
+            </p>
+          </article>
+          <article class="card" data-animate="fade-up">
+            <h3>Surveillance epidemiologique</h3>
+            <p>
+              Suivi de l'evolution d'agents infectieux et comparaison de souches via analyses
+              genomiques.
+            </p>
+          </article>
+          <article class="card" data-animate="fade-left">
+            <h3>Recherche fondamentale</h3>
+            <p>
+              Etude des interactions genes/proteines, evolution des genomes et modelisation de
+              reseaux biologiques.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container section__header" data-animate="fade-up">
+          <h2>Outils, plateformes et ecosysteme</h2>
+        </div>
+        <div class="container table-wrapper" data-animate="fade-up">
+          <table class="synthesis-table">
+            <thead>
+              <tr>
+                <th>Famille</th>
+                <th>Exemples</th>
+                <th>Usage principal</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Bases de donnees</td>
+                <td>NCBI, ENA/EMBL-EBI, UniProt</td>
+                <td>Stockage, consultation et partage des donnees biologiques</td>
+              </tr>
+              <tr>
+                <td>Recherche de similarite</td>
+                <td>BLAST, FASTA</td>
+                <td>Comparer une sequence inconnue a des references connues</td>
+              </tr>
+              <tr>
+                <td>Alignement multiple</td>
+                <td>Clustal Omega, MAFFT</td>
+                <td>Comparer plusieurs sequences et etudier leur evolution</td>
+              </tr>
+              <tr>
+                <td>Chaînes reproductibles</td>
+                <td>Snakemake, Nextflow</td>
+                <td>Automatiser et tracer les etapes d'analyse</td>
+              </tr>
+              <tr>
+                <td>Programmation data</td>
+                <td>Python/R, notebooks</td>
+                <td>Traitement statistique, visualisation, rapports</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section section--alt">
+        <div class="container section__header" data-animate="fade-up">
+          <h2>Limites, risques et bonnes pratiques</h2>
+        </div>
+        <div class="container grid-3">
+          <article class="card" data-animate="fade-right">
+            <h3>Qualite des donnees</h3>
+            <p>
+              Un resultat n'est fiable que si les donnees d'entree sont bien controlees
+              (qualite, biais d'echantillonnage, contexte clinique).
+            </p>
+          </article>
+          <article class="card" data-animate="fade-up">
+            <h3>Ethique et protection</h3>
+            <p>
+              Les donnees genetiques sont sensibles. Elles demandent anonymisation, gouvernance et
+              securisation renforcee.
+            </p>
+          </article>
+          <article class="card" data-animate="fade-left">
+            <h3>Interpretabilite</h3>
+            <p>
+              Les modeles IA peuvent assister l'analyse, mais la validation scientifique et humaine
+              reste indispensable.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="sources">
+        <div class="container section__header" data-animate="fade-up">
+          <h2>Methodologie et sources</h2>
+          <p>
+            Cette veille a ete construite avec une recherche web approfondie, une aide de synthese
+            par IA conversationnelle (ChatGPT) et un recoupement via Perplexity, puis verification
+            des informations sur des sources institutionnelles.
+          </p>
+        </div>
+        <div class="container">
+          <article class="card" data-animate="fade-up">
+            <h3>Sources principales</h3>
+            <ul class="timeline__list">
+              <li>
+                EMBL-EBI - "Qu'est-ce que la bioinformatique ?":
+                <a href="https://www.ebi.ac.uk/training/online/courses/bioinformatics-terrified/what-bioinformatics/" target="_blank" rel="noopener noreferrer">ebi.ac.uk</a>
+              </li>
+              <li>
+                Références et services bioinformatiques EMBL-EBI:
+                <a href="https://www.ebi.ac.uk/services/" target="_blank" rel="noopener noreferrer">ebi.ac.uk/services</a>
+              </li>
+              <li>
+                NCBI (ressources de donnees biologiques):
+                <a href="https://www.ncbi.nlm.nih.gov/" target="_blank" rel="noopener noreferrer">ncbi.nlm.nih.gov</a>
+              </li>
+              <li>
+                CNRS Biologie - Bioinformatique:
+                <a href="https://www.insb.cnrs.fr/fr/personne/bioinformatique" target="_blank" rel="noopener noreferrer">insb.cnrs.fr</a>
+              </li>
+              <li>
+                Onisep - BTS SIO option SLAM (cadre formation):
+                <a href="https://www.onisep.fr/ressources/univers-formation/formations/Post-bac/bts-services-informatiques-aux-organisations-option-b-solutions-logicielles-et-applications-metiers" target="_blank" rel="noopener noreferrer">onisep.fr</a>
+              </li>
+              <li>
+                Perplexity (outil de recoupement et de synthese):
+                <a href="https://www.perplexity.ai/" target="_blank" rel="noopener noreferrer">perplexity.ai</a>
+              </li>
+            </ul>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer" role="contentinfo">
+      <div class="site-footer__band" aria-hidden="true"></div>
+      <div class="container site-footer__wrap">
+        <div class="site-footer__main">
+          <div class="site-footer__mark-block">
+            <span class="site-footer__initials" aria-hidden="true">SI</span>
+            <div class="site-footer__titles">
+              <p class="site-footer__name">Samuel Ikenge</p>
+              <p class="site-footer__tagline">Conception &amp; développement d’applications</p>
+            </div>
+          </div>
+          <nav class="site-footer__quick" aria-label="Liens utiles — pied de page">
+            <a href="index.html#accueil">Accueil</a>
+            <span class="site-footer__sep" aria-hidden="true">·</span>
+            <a href="index.html#parcours">Parcours</a>
+            <span class="site-footer__sep" aria-hidden="true">·</span>
+            <a href="index.html#projets">Projets</a>
+            <span class="site-footer__sep" aria-hidden="true">·</span>
+            <a href="index.html#contact">Contact</a>
+          </nav>
+        </div>
+        <p class="site-footer__meta">
+          BTS SIO option SLAM — Lycée Édouard Gand, Amiens — session 2026
+        </p>
+        <p class="site-footer__context">
+          Veille n°1 — synthèse pédagogique sur la bioinformatique.
+        </p>
+      </div>
+    </footer>
+
+    <script src="js/main.js" defer></script>
+  </body>
+</html>

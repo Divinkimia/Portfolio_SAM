@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Présentation du site Lafleur — PHP, navigation catalogue fleurs, BTS SIO SLAM."
+    />
+    <title>Lafleur — Présentation — Samuel Ikenge</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="stylesheet" href="../../css/styles.css" media="screen" />
+    <link rel="stylesheet" href="../../css/project-presentation.css" media="screen" />
+  </head>
+  <body class="project-pres-body">
+    <header class="site-header" id="top">
+      <nav class="navbar" aria-label="Navigation principale">
+        <a href="../../index.html#accueil" class="navbar__brand">
+          <span class="navbar__logo navbar__logo--photo" aria-hidden="true">
+            <img
+              class="navbar__avatar-img"
+              src="../../assets/navbar-portrait.jpg"
+              alt=""
+              width="36"
+              height="36"
+              decoding="async"
+            />
+          </span>
+          <span class="navbar__title">
+            Samuel Ikenge
+            <span class="navbar__subtitle">BTS SIO SLAM</span>
+          </span>
+        </a>
+        <button
+          class="navbar__toggle"
+          aria-label="Ouvrir le menu"
+          aria-expanded="false"
+          aria-controls="navbar-menu"
+        >
+          <span></span><span></span><span></span>
+        </button>
+        <ul class="navbar__menu" id="navbar-menu">
+          <li><a href="../../index.html#accueil">Accueil</a></li>
+          <li><a href="../../index.html#parcours">Parcours</a></li>
+          <li><a href="../../index.html#competences">Compétences</a></li>
+          <li><a href="../../index.html#veille">Veille technologique</a></li>
+          <li><a href="../../index.html#certification">Épreuve E5</a></li>
+          <li><a href="../../index.html#projets">Projets</a></li>
+          <li><a href="../../index.html#contact">Contact</a></li>
+        </ul>
+        <button
+          class="theme-switch"
+          type="button"
+          aria-label="Changer de thème (clair / sombre)"
+        >
+          <span class="theme-switch__icon" aria-hidden="true">
+            <i class="fa-solid fa-moon theme-switch__icon--moon"></i>
+            <i class="fa-solid fa-sun theme-switch__icon--sun"></i>
+          </span>
+        </button>
+      </nav>
+    </header>
+
+    <main class="project-pres project-pres--lafleur-page" data-project-pres="lafleur">
+      <section class="project-pres__hero project-pres__hero--lafleur" aria-labelledby="pres-lafleur-title">
+        <div class="project-pres__hero-bg" aria-hidden="true"></div>
+        <div class="project-pres__hero-petals--lafleur" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <div class="project-pres__hero-decor" aria-hidden="true">
+          <span class="project-pres__blob project-pres__blob--1"></span>
+          <span class="project-pres__blob project-pres__blob--2"></span>
+        </div>
+        <div class="container project-pres__hero-layout">
+          <div class="project-pres__hero-copy" data-reveal>
+            <p class="project-pres__badge">
+              <span class="project-pres__badge-dot" aria-hidden="true"></span>
+              PHP · Navigation · Catalogue (scolaire)
+            </p>
+            <h1 id="pres-lafleur-title" class="project-pres__title">Lafleur</h1>
+            <p class="project-pres__lead">
+              Mini-site autour de la société <strong>Lafleur</strong> : accueil avec identité visuelle,
+              <strong>menu</strong> vers les familles de produits (bulbes, rosiers, plantes à massifs) et
+              préparation d’un parcours catalogue — thème vert &amp; rose pour rappeler le vivant, en
+              restant lisible avec les couleurs du portfolio.
+            </p>
+            <div class="project-pres__actions">
+              <a href="acceuil.php" class="btn btn--primary">
+                <i class="fa-solid fa-play"></i>
+                Page d’accueil
+              </a>
+              <a href="../../index.html#projets" class="btn btn--ghost">
+                <i class="fa-solid fa-arrow-left"></i>
+                Retour aux projets
+              </a>
+            </div>
+            <div class="project-chip-row" aria-label="Technologies">
+              <span class="project-chip"><i class="fa-brands fa-php"></i> PHP</span>
+              <span class="project-chip"><i class="fa-solid fa-file-code"></i> include</span>
+              <span class="project-chip"><i class="fa-solid fa-bars"></i> Menu</span>
+            </div>
+          </div>
+          <aside class="project-pres__hero-aside" data-reveal data-reveal-delay="100">
+            <div class="project-pres__viz-lafleur" aria-hidden="true">
+              <i class="fa-solid fa-seedling"></i>
+              <i class="fa-solid fa-cloud-sun"></i>
+              <i class="fa-solid fa-leaf"></i>
+              <i class="fa-solid fa-store"></i>
+            </div>
+            <p class="project-pres__viz-caption">Nature · vitrine · navigation</p>
+          </aside>
+        </div>
+      </section>
+
+      <div class="project-pres__stats" data-reveal data-reveal-delay="40">
+        <div class="project-pres__stat">
+          <span class="project-pres__stat-num" data-count-to="3">0</span>
+          <span class="project-pres__stat-label">Familles de produits dans le menu (exemple)</span>
+        </div>
+        <div class="project-pres__stat">
+          <span class="project-pres__stat-num" data-count-to="2">0</span>
+          <span class="project-pres__stat-label">Fichiers PHP de base dans ce dossier</span>
+        </div>
+        <div class="project-pres__stat">
+          <span class="project-pres__stat-num" data-count-to="1">0</span>
+          <span class="project-pres__stat-label">Include du menu sur l’accueil</span>
+        </div>
+        <div class="project-pres__stat">
+          <span class="project-pres__stat-num" data-count-to="100">0</span>
+          <span class="project-pres__stat-label">% d’accent sur la clarté des liens</span>
+        </div>
+      </div>
+
+      <nav class="project-pres__toc-wrap" aria-label="Sous-navigation de la page">
+        <div class="project-pres__toc project-pres__toc--lafleur">
+          <span class="project-pres__toc-label">Parcourir :</span>
+          <a href="#contexte"><i class="fa-solid fa-seedling" aria-hidden="true"></i> Contexte</a>
+          <a href="#structure"><i class="fa-solid fa-folder-tree" aria-hidden="true"></i> Structure</a>
+          <a href="#navigation"><i class="fa-solid fa-compass" aria-hidden="true"></i> Navigation</a>
+          <a href="#evolution"><i class="fa-solid fa-arrow-trend-up" aria-hidden="true"></i> Évolution</a>
+          <a href="#installation"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i> Install</a>
+        </div>
+      </nav>
+
+      <section id="contexte" class="project-pres__section project-pres__section--alt project-pres__section--rich">
+        <div class="container" data-reveal>
+          <div class="project-pres__section-head">
+            <div class="project-pres__section-line" aria-hidden="true"></div>
+            <h2>Contexte</h2>
+          </div>
+          <p>
+            <strong>Lafleur</strong> est un exercice classique de <strong>page d’accueil</strong> et de
+            <strong>menu</strong> pour un commerce de fleurs : slogan, visuel, coordonnées, puis liens
+            vers les rubriques du catalogue. Le code reste volontairement <strong>court</strong> pour
+            montrer la mécanique <code>include</code> et la navigation avant d’ajouter bases de données
+            ou panier.
+          </p>
+          <div class="project-pres__bento">
+            <article class="project-pres__bento-card project-pres__tilt-card">
+              <h3><i class="fa-solid fa-image" aria-hidden="true"></i> Accueil</h3>
+              <p>
+                <code>acceuil.php</code> affiche le titre « Dites-le avec Lafleur », une image et le
+                numéro du service commercial — contenu statique adapté à l’oral.
+              </p>
+            </article>
+            <article class="project-pres__bento-card project-pres__tilt-card">
+              <h3><i class="fa-solid fa-list" aria-hidden="true"></i> Menu</h3>
+              <p>
+                <code>menu.php</code> centralise les liens : accueil et trois entrées de catalogue
+                (identifiants de catégorie en paramètre d’URL).
+              </p>
+            </article>
+            <article class="project-pres__bento-card project-pres__bento-card--wide project-pres__tilt-card">
+              <h3><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Dépôt actuel</h3>
+              <p>
+                Ce dossier contient les fichiers listés ci-dessus ; les pages détaillées du catalogue
+                (par exemple <code>listePdt.php</code>) peuvent être développées dans la continuité du
+                même projet pour une démo complète liste / détail.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="structure" class="project-pres__section project-pres__section--rich">
+        <div class="container" data-reveal data-reveal-delay="40">
+          <div class="project-pres__section-head">
+            <div class="project-pres__section-line" aria-hidden="true"></div>
+            <h2>Structure des fichiers</h2>
+          </div>
+          <ul class="project-pres__list">
+            <li><code>acceuil.php</code> — page principale ; inclut le menu via <code>include('menu.php')</code>.</li>
+            <li><code>menu.php</code> — fragment HTML réutilisable (liens et liste des catégories).</li>
+            <li><code>Images/</code> — visuels utilisés par l’accueil (chemins relatifs).</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="navigation" class="project-pres__section project-pres__section--alt project-pres__section--rich">
+        <div class="container" data-reveal data-reveal-delay="40">
+          <div class="project-pres__section-head">
+            <div class="project-pres__section-line" aria-hidden="true"></div>
+            <h2>Navigation</h2>
+          </div>
+          <p>
+            Chaque entrée du menu pointe vers une URL du type
+            <code>listePdt.php?idCateg=…</code> : c’est le schéma habituel pour filtrer une liste par
+            catégorie côté serveur. Pour l’instant, l’essentiel est de montrer au jury la
+            <strong>cohérence des paramètres</strong> et la <strong>séparation</strong> menu / contenu.
+          </p>
+          <blockquote class="project-pres__pullquote">
+            Un menu commun évite de dupliquer le HTML sur chaque page : on factorise, comme en
+            composants plus modernes.
+            <footer>— Périmètre pédagogique</footer>
+          </blockquote>
+        </div>
+      </section>
+
+      <section id="evolution" class="project-pres__section project-pres__section--rich">
+        <div class="container" data-reveal data-reveal-delay="40">
+          <div class="project-pres__section-head">
+            <div class="project-pres__section-line" aria-hidden="true"></div>
+            <h2>Évolution possible</h2>
+          </div>
+          <p>
+            Étendre le site avec une base MySQL (produits, stocks), un formulaire de commande ou une
+            session utilisateur — en réutilisant la même idée de navigation que sur
+            <strong>France Mobilier</strong> (MVC, filtres). Cette page de présentation relie le projet
+            Lafleur au reste du portfolio.
+          </p>
+        </div>
+      </section>
+
+      <section id="installation" class="project-pres__section project-pres__section--alt project-pres__section--rich">
+        <div class="container" data-reveal data-reveal-delay="40">
+          <div class="project-pres__section-head">
+            <div class="project-pres__section-line" aria-hidden="true"></div>
+            <h2>Lancer localement</h2>
+          </div>
+          <ol class="project-pres__list" style="list-style: decimal; padding-left: 1.25rem">
+            <li>
+              Avec <strong>XAMPP</strong> : placer le dossier <code>Lafleur2-main</code> sous
+              <code>htdocs</code>, puis ouvrir
+              <code>http://localhost/Lafleur2-main/acceuil.php</code> (adapter le chemin si besoin).
+            </li>
+            <li>
+              Ou en ligne de commande, depuis ce dossier :
+              <code>php -S localhost:8080</code> puis ouvrir
+              <code>http://localhost:8080/acceuil.php</code>.
+            </li>
+          </ol>
+          <p class="project-note">
+            <i class="fa-solid fa-circle-info" style="margin-right: 0.35rem; color: var(--color-accent)"></i>
+            Le nom de fichier <code>acceuil.php</code> reprend la graphie du dépôt d’origine.
+          </p>
+        </div>
+      </section>
+
+      <section class="project-pres__section project-pres__section--rich" aria-labelledby="cta-lafleur">
+        <div class="container" data-reveal>
+          <div class="project-pres__closing" id="cta-lafleur">
+            <h2>Lafleur</h2>
+            <p>
+              Un socle PHP simple pour parler navigation, inclusion et identité de marque — complété par
+              cette présentation alignée sur le design du portfolio.
+            </p>
+            <div class="project-pres__actions project-pres__actions--center">
+              <a href="acceuil.php" class="btn btn--primary">
+                <i class="fa-solid fa-seedling"></i>
+                Voir l’accueil
+              </a>
+              <a href="../../index.html#projets" class="btn btn--ghost">
+                <i class="fa-solid fa-table-cells-large"></i>
+                Autres projets
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <button class="scroll-top" type="button" aria-label="Revenir en haut de la page">
+      <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <footer class="site-footer" role="contentinfo">
+      <div class="site-footer__band" aria-hidden="true"></div>
+      <div class="container site-footer__wrap">
+        <div class="site-footer__main">
+          <div class="site-footer__mark-block">
+            <span class="site-footer__initials" aria-hidden="true">SI</span>
+            <div class="site-footer__titles">
+              <p class="site-footer__name">Samuel Ikenge</p>
+              <p class="site-footer__tagline">Conception &amp; développement d’applications</p>
+            </div>
+          </div>
+          <nav class="site-footer__quick" aria-label="Liens utiles — pied de page">
+            <a href="../../index.html#accueil">Accueil</a>
+            <span class="site-footer__sep" aria-hidden="true">·</span>
+            <a href="../../index.html#parcours">Parcours</a>
+            <span class="site-footer__sep" aria-hidden="true">·</span>
+            <a href="../../index.html#projets">Projets</a>
+            <span class="site-footer__sep" aria-hidden="true">·</span>
+            <a href="../../index.html#contact">Contact</a>
+          </nav>
+        </div>
+        <p class="site-footer__meta">
+          BTS SIO option SLAM — Lycée Édouard Gand, Amiens — session 2026
+        </p>
+        <p class="site-footer__context">
+          Fiche projet — Cas Lafleur (usage pédagogique).
+        </p>
+      </div>
+    </footer>
+
+    <script src="../../js/main.js" defer></script>
+    <script src="../../js/project-presentation.js" defer></script>
+  </body>
+</html>

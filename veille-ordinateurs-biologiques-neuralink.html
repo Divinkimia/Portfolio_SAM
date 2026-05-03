@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Veille technologique n°2 : ordinateurs biologiques et avancées récentes de Neuralink."
+    />
+    <title>Veille n°2 - Ordinateurs biologiques et Neuralink</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+      integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="stylesheet" href="css/styles.css" media="screen" />
+    <link rel="stylesheet" href="css/print.css" media="print" />
+  </head>
+  <body>
+    <header class="site-header" id="top">
+      <nav class="navbar" aria-label="Navigation principale">
+        <a href="index.html#veille" class="navbar__brand">
+          <span class="navbar__logo navbar__logo--photo" aria-hidden="true">
+            <img
+              class="navbar__avatar-img"
+              src="assets/navbar-portrait.jpg"
+              alt=""
+              width="36"
+              height="36"
+              decoding="async"
+            />
+          </span>
+          <span class="navbar__title">
+            Samuel Ikenge
+            <span class="navbar__subtitle">BTS SIO SLAM</span>
+          </span>
+        </a>
+        <button
+          class="navbar__toggle"
+          aria-label="Ouvrir le menu"
+          aria-expanded="false"
+          aria-controls="navbar-menu"
+        >
+          <span></span><span></span><span></span>
+        </button>
+        <ul class="navbar__menu" id="navbar-menu">
+          <li><a href="index.html#accueil">Accueil</a></li>
+          <li><a href="index.html#veille">Veille</a></li>
+          <li><a href="index.html#projets">Projets</a></li>
+          <li><a href="#sources">Sources</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <section class="section hero" id="veille-ordinateur-biologique">
+        <div class="container hero__grid">
+          <div class="hero__content" data-animate="fade-up">
+            <p class="hero__badge">
+              <span class="hero__badge-dot"></span>
+              Veille technologique n°2
+            </p>
+            <h1 class="hero__title">Ordinateurs biologiques<br />et Neuralink</h1>
+            <p class="hero__subtitle">
+              Cette veille présente l'évolution récente de l'informatique biologique
+              (organoïdes, biohybrides, interfaces cerveau-machine) et les progrès publiés par
+              l'entreprise Neuralink sur ses essais cliniques.
+            </p>
+            <div class="hero__actions">
+              <a href="index.html#veille" class="btn btn--primary">
+                <i class="fa-solid fa-arrow-left"></i>
+                Retour a la veille
+              </a>
+              <a href="#chronologie" class="btn btn--ghost">
+                <i class="fa-solid fa-timeline"></i>
+                Voir la chronologie
+              </a>
+            </div>
+          </div>
+
+          <aside class="hero__visual" data-animate="fade-left" aria-label="Résumé de la veille">
+            <article class="card">
+              <h3>Résumé rapide</h3>
+              <ul class="icon-list">
+                <li><i class="fa-solid fa-brain"></i><span>Traitement de données par tissus neuronaux</span></li>
+                <li><i class="fa-solid fa-microchip"></i><span>Systèmes hybrides silicium + cellules</span></li>
+                <li><i class="fa-solid fa-hand-point-up"></i><span>Objectif : restaurer l'autonomie numérique</span></li>
+                <li><i class="fa-solid fa-scale-balanced"></i><span>Enjeux éthiques et réglementaires majeurs</span></li>
+              </ul>
+            </article>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section section--alt">
+        <div class="container section__header" data-animate="fade-up">
+          <h2>1) Ordinateur biologique : de quoi parle-t-on ?</h2>
+          <p>
+            Un ordinateur biologique exploite des éléments vivants (cellules, neurones, organoïdes)
+            pour traiter de l'information, souvent en combinaison avec de l'électronique classique.
+          </p>
+        </div>
+        <div class="container grid-3">
+          <article class="card" data-animate="fade-right">
+            <h3>Principe général</h3>
+            <ul class="timeline__list">
+              <li>Créer une interface entre signaux biologiques et signaux numériques.</li>
+              <li>Stimuler, enregistrer et interpréter l'activité neuronale.</li>
+              <li>Fermer la boucle avec un retour d'information pour l'apprentissage.</li>
+            </ul>
+          </article>
+          <article class="card" data-animate="fade-up">
+            <h3>Pourquoi ce domaine avance</h3>
+            <ul class="timeline__list">
+              <li>Progrès des cultures cellulaires et des organoïdes cérébraux.</li>
+              <li>Miniaturisation des capteurs et microélectrodes.</li>
+              <li>Meilleures méthodes de traitement des signaux et d'IA.</li>
+            </ul>
+          </article>
+          <article class="card" data-animate="fade-left">
+            <h3>Limites actuelles</h3>
+            <ul class="timeline__list">
+              <li>Standardisation difficile des protocoles biologiques.</li>
+              <li>Reproductibilité et validation scientifique exigeantes.</li>
+              <li>Contraintes éthiques sur l'usage de tissus neuronaux.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container section__header" data-animate="fade-up">
+          <h2>2) Avancées récentes des ordinateurs biologiques</h2>
+          <p>
+            Ces dernières années, la littérature décrit un passage de prototypes exploratoires vers
+            des plateformes expérimentales plus structurées.
+          </p>
+        </div>
+        <div class="container grid-2" data-animate="fade-up">
+          <article class="card">
+            <img
+              src="https://commons.wikimedia.org/wiki/Special:FilePath/Intestinal_organoid.PNG"
+              alt="Image d'organoïde en culture cellulaire"
+              loading="lazy"
+              decoding="async"
+              style="width: 100%; height: auto; border-radius: 12px; margin-bottom: 0.85rem;"
+            />
+            <p class="timeline__subtitle">
+              Exemple d'organoïde (Wikimedia Commons) illustrant la base biologique de ces approches.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Repères clés (2022-2025)</h3>
+            <ul class="timeline__list">
+              <li>
+                <strong>2022 :</strong> publication "DishBrain" (Neuron) montrant un apprentissage
+                adaptatif sur une tâche de type jeu.
+              </li>
+              <li>
+                <strong>2023 :</strong> formalisation du champ "Organoid Intelligence" et
+                structuration d'une communauté scientifique dédiée.
+              </li>
+              <li>
+                <strong>2024 :</strong> multiplication des travaux sur l'intégration
+                organoïdes-capteurs et sur les méthodes de biocomputing.
+              </li>
+              <li>
+                <strong>2025 :</strong> annonces industrielles autour de plateformes "biocomputing"
+                encore en phase d'évaluation scientifique et industrielle.
+              </li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="section section--alt" id="chronologie">
+        <div class="container section__header" data-animate="fade-up">
+          <h2>3) Neuralink : réussites et progrès récents</h2>
+          <p>
+            Synthèse basée sur les mises à jour officielles Neuralink, complétée par des sources
+            externes sur le cadre réglementaire.
+          </p>
+        </div>
+        <div class="container grid-2" data-animate="fade-up">
+          <article class="card">
+            <img
+              src="https://commons.wikimedia.org/wiki/Special:FilePath/Neuralink_logo.svg"
+              alt="Logo de l'entreprise Neuralink"
+              loading="lazy"
+              decoding="async"
+              style="width: 100%; max-width: 320px; height: auto; display: block; margin: 0 auto 1rem;"
+            />
+            <h3>Chronologie synthétique</h3>
+            <ul class="timeline__list">
+              <li><strong>Mai 2023 :</strong> autorisation FDA pour lancer l'étude PRIME (premier essai humain).</li>
+              <li><strong>Janvier 2024 :</strong> premier implant humain annoncé par Neuralink.</li>
+              <li><strong>2024 :</strong> progression des usages (contrôle curseur, jeux, activités numériques).</li>
+              <li><strong>2024 :</strong> deuxième participant de l'étude PRIME, avec mesures pour limiter la rétraction des fils.</li>
+              <li><strong>Septembre 2024 :</strong> annonce d'un statut "Breakthrough Device" pour "Blindsight".</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Réussites mises en avant</h3>
+            <ul class="timeline__list">
+              <li>Implantation intracorticale totalement sans fil (système Link/N1).</li>
+              <li>Contrôle mental d'un curseur avec performances améliorées chez des participants.</li>
+              <li>Extensions d'usage : conception assistée par ordinateur, jeux, interaction numérique.</li>
+              <li>Améliorations techniques itératives après les premiers retours cliniques.</li>
+            </ul>
+            <h3 style="margin-top: 1rem;">Points de vigilance</h3>
+            <ul class="timeline__list">
+              <li>Effectifs cliniques encore faibles : prudence sur la généralisation.</li>
+              <li>Besoin de recul sur la sécurité et la stabilité à long terme.</li>
+              <li>Différence entre "désignation accélérée" et "validation clinique complète".</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container section__header" data-animate="fade-up">
+          <h2>4) Enjeux pour le métier informatique</h2>
+        </div>
+        <div class="container grid-3">
+          <article class="card" data-animate="fade-right">
+            <h3>Ingénierie des données</h3>
+            <p>
+              Les systèmes biohybrides produisent des flux de signaux complexes : filtrage,
+              synchronisation, qualité des données et traçabilité deviennent centraux.
+            </p>
+          </article>
+          <article class="card" data-animate="fade-up">
+            <h3>Logiciels temps réel</h3>
+            <p>
+              Les interfaces cerveau-machine exigent des logiciels robustes, à faible latence,
+              avec supervision continue et mécanismes de sécurité stricts.
+            </p>
+          </article>
+          <article class="card" data-animate="fade-left">
+            <h3>Éthique & conformité</h3>
+            <p>
+              Les données neurales et biologiques sont ultra-sensibles : conformité, consentement,
+              gouvernance et cybersécurité doivent être intégrés dès la conception.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section section--alt" id="sources">
+        <div class="container section__header" data-animate="fade-up">
+          <h2>Méthodologie et sources</h2>
+          <p>
+            Cette veille a été réalisée via recherche web approfondie, aide de synthèse avec ChatGPT
+            et recoupement avec Perplexity, puis vérification sur des publications/organismes reconnus.
+          </p>
+        </div>
+        <div class="container table-wrapper" data-animate="fade-up">
+          <table class="synthesis-table">
+            <thead>
+              <tr>
+                <th>Source</th>
+                <th>Apport</th>
+                <th>Lien</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Frontiers in Science (2023)</td>
+                <td>Article fondateur sur l'"Organoid Intelligence"</td>
+                <td>
+                  <a href="https://www.frontiersin.org/articles/10.3389/fsci.2023.1017235/full" target="_blank" rel="noopener noreferrer">Consulter</a>
+                </td>
+              </tr>
+              <tr>
+                <td>Nature Reviews Bioengineering (2024)</td>
+                <td>État de l'art "Biocomputing with organoid intelligence"</td>
+                <td>
+                  <a href="https://www.nature.com/articles/s44222-024-00200-6" target="_blank" rel="noopener noreferrer">Consulter</a>
+                </td>
+              </tr>
+              <tr>
+                <td>Neuron (2022)</td>
+                <td>Travail "DishBrain" sur apprentissage in vitro</td>
+                <td>
+                  <a href="https://www.cell.com/neuron/fulltext/S0896-6273(22)00806-6" target="_blank" rel="noopener noreferrer">Consulter</a>
+                </td>
+              </tr>
+              <tr>
+                <td>Neuralink (mises à jour PRIME)</td>
+                <td>Données officielles sur essais cliniques et progrès techniques</td>
+                <td>
+                  <a href="https://neuralink.com/updates/prime-study-progress-update/" target="_blank" rel="noopener noreferrer">Update 1</a>
+                  /
+                  <a href="https://neuralink.com/updates/prime-study-progress-update-second-participant/" target="_blank" rel="noopener noreferrer">Update 2</a>
+                </td>
+              </tr>
+              <tr>
+                <td>FDA (Breakthrough Device Program)</td>
+                <td>Cadre réglementaire du statut d'accélération</td>
+                <td>
+                  <a href="https://www.fda.gov/medical-devices/how-study-and-market-your-device/breakthrough-devices-program" target="_blank" rel="noopener noreferrer">Consulter</a>
+                </td>
+              </tr>
+              <tr>
+                <td>Perplexity + ChatGPT</td>
+                <td>Aide à la synthèse et au recoupement (non source primaire)</td>
+                <td>
+                  <a href="https://www.perplexity.ai/" target="_blank" rel="noopener noreferrer">Perplexity</a>
+                  /
+                  <a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPT</a>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer" role="contentinfo">
+      <div class="site-footer__band" aria-hidden="true"></div>
+      <div class="container site-footer__wrap">
+        <div class="site-footer__main">
+          <div class="site-footer__mark-block">
+            <span class="site-footer__initials" aria-hidden="true">SI</span>
+            <div class="site-footer__titles">
+              <p class="site-footer__name">Samuel Ikenge</p>
+              <p class="site-footer__tagline">Conception &amp; développement d’applications</p>
+            </div>
+          </div>
+          <nav class="site-footer__quick" aria-label="Liens utiles — pied de page">
+            <a href="index.html#accueil">Accueil</a>
+            <span class="site-footer__sep" aria-hidden="true">·</span>
+            <a href="index.html#parcours">Parcours</a>
+            <span class="site-footer__sep" aria-hidden="true">·</span>
+            <a href="index.html#projets">Projets</a>
+            <span class="site-footer__sep" aria-hidden="true">·</span>
+            <a href="index.html#contact">Contact</a>
+          </nav>
+        </div>
+        <p class="site-footer__meta">
+          BTS SIO option SLAM — Lycée Édouard Gand, Amiens — session 2026
+        </p>
+        <p class="site-footer__context">
+          Veille n°2 — ordinateurs biologiques &amp; Neuralink (état des lieux).
+        </p>
+      </div>
+    </footer>
+
+    <script src="js/main.js" defer></script>
+  </body>
+</html>

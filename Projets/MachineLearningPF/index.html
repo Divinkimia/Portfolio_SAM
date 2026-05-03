@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classificateur d'images — ML5.js & MobileNet | Apprentissage automatique</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="app-logo">
+                <div class="app-logo-icon"><i class="fas fa-brain"></i></div>
+                <h1 class="app-title">Classificateur d'images</h1>
+            </div>
+            <p class="app-subtitle">Classification d'objets par IA · MobileNet · ML5.js · 1000+ classes
+            <a href="presentation.html" class="app-presentation-link" title="Voir la présentation du projet">Présentation</a>
+        </p>
+        </header>
+
+        <main class="main-grid">
+            <!-- Zone gauche : Image -->
+            <section class="card-ml">
+                <div class="card-header-ml">
+                    <i class="fas fa-image"></i> Source d'image
+                </div>
+                <div class="card-body-ml">
+                    <div class="drop-zone" id="dropZone">
+                        <div class="drop-zone-icon"><i class="fas fa-cloud-arrow-up"></i></div>
+                        <p class="drop-zone-text">
+                            <strong>Glissez-déposez</strong> une image ici ou
+                        </p>
+                        <input type="file" id="fileInput" class="input-file" accept="image/*">
+                        <button type="button" class="btn-ml primary" id="btnUpload">
+                            <i class="fas fa-upload"></i> Parcourir
+                        </button>
+                    </div>
+
+                    <div class="image-preview-container" id="previewContainer" style="display: none;">
+                        <img id="imagePreview" class="image-preview" alt="Aperçu">
+                        <div class="source-buttons">
+                            <button type="button" class="btn-ml" id="btnWebcam">
+                                <i class="fas fa-camera"></i> Webcam
+                            </button>
+                            <button type="button" class="btn-ml" id="btnReset">
+                                <i class="fas fa-times"></i> Réinitialiser
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="samples-section">
+                        <p class="samples-title">Images de test</p>
+                        <div class="samples-grid" id="samplesGrid"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Zone droite : Résultats -->
+            <section class="card-ml">
+                <div class="card-header-ml">
+                    <i class="fas fa-chart-bar"></i> Prédictions
+                </div>
+                <div class="card-body-ml">
+                    <div id="statusMessage" class="status-message loading">
+                        <div class="loading-inline">
+                            <div class="spinner"></div>
+                            <span>Chargement du modèle MobileNet...</span>
+                        </div>
+                    </div>
+
+                    <div id="identityCard" class="identity-card" style="display: none;">
+                        <div class="identity-card__header">
+                            <i class="fas fa-user-check"></i>
+                            <span>Vérification d'identité (démo locale)</span>
+                        </div>
+                        <p id="identityStatus" class="identity-card__status">
+                            Chargement du module de reconnaissance...
+                        </p>
+                    </div>
+
+                    <div id="statsRow" class="stats-row" style="display: none;">
+                        <span class="stat-badge">
+                            <i class="fas fa-clock"></i>
+                            <span id="inferenceTime">-- ms</span>
+                        </span>
+                        <span class="stat-badge">
+                            <i class="fas fa-layer-group"></i>
+                            <span>Meilleures 5 prédictions</span>
+                        </span>
+                    </div>
+
+                    <div id="resultsContainer" class="results-section" style="display: none;">
+                        <div id="resultsList"></div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal Webcam -->
+    <div id="webcamModal" class="webcam-modal">
+        <div class="webcam-modal-inner">
+            <div class="webcam-container">
+                <video id="webcamVideo" autoplay playsinline></video>
+                <div class="webcam-overlay">
+                    <button type="button" class="btn-ml primary" id="btnCapture">
+                        <i class="fas fa-camera"></i> Capturer & Classifier
+                    </button>
+                    <button type="button" class="btn-ml" id="btnCloseWebcam">
+                        <i class="fas fa-times"></i> Fermer
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/ml5@latest/dist/ml5.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

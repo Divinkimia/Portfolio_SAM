@@ -1,0 +1,3262 @@
+/* Pages de présentation de projets — alignées sur styles.css */
+
+/*
+ * Défilement : styles.css impose scroll-behavior: smooth sur html, ce qui peut faire « rater »
+ * le premier geste molette / trackpad (le navigateur tente d’animer sans déplacement réel).
+ * Sur les pages de présentation, on force un défilement natif immédiat.
+ */
+html:has(.project-pres-body) {
+  scroll-behavior: auto;
+}
+
+/* Thèmes par projet — s’appuient sur --color-primary (#2563eb) et --color-accent (#38bdf8) */
+.project-pres[data-project-pres="meteo"] {
+  --pp-highlight: #38bdf8;
+  --pp-mix: #0ea5e9;
+  --pp-soft: rgba(56, 189, 248, 0.14);
+  --pp-softer: rgba(14, 165, 233, 0.08);
+  --pp-ring: rgba(56, 189, 248, 0.4);
+}
+
+.project-pres[data-project-pres="ml"] {
+  --pp-highlight: #818cf8;
+  --pp-mix: #a78bfa;
+  --pp-soft: rgba(129, 140, 248, 0.16);
+  --pp-softer: rgba(167, 139, 250, 0.08);
+  --pp-ring: rgba(129, 140, 248, 0.45);
+}
+
+.project-pres[data-project-pres="radar"] {
+  --pp-highlight: #2dd4bf;
+  --pp-mix: #34d399;
+  --pp-soft: rgba(45, 212, 191, 0.12);
+  --pp-softer: rgba(52, 211, 153, 0.08);
+  --pp-ring: rgba(45, 212, 191, 0.4);
+}
+
+.project-pres[data-project-pres="shoes"] {
+  --pp-highlight: #f472b6;
+  --pp-mix: #818cf8;
+  --pp-soft: rgba(244, 114, 182, 0.12);
+  --pp-softer: rgba(129, 140, 248, 0.1);
+  --pp-ring: rgba(244, 114, 182, 0.35);
+}
+
+.project-pres[data-project-pres="mobilier"] {
+  --pp-highlight: #d97706;
+  --pp-mix: #b45309;
+  --pp-soft: rgba(217, 119, 6, 0.14);
+  --pp-softer: rgba(180, 83, 9, 0.08);
+  --pp-ring: rgba(217, 119, 6, 0.38);
+}
+
+.project-pres[data-project-pres="lafleur"] {
+  --pp-highlight: #22c55e;
+  --pp-mix: #ec4899;
+  --pp-soft: rgba(34, 197, 94, 0.14);
+  --pp-softer: rgba(236, 72, 153, 0.08);
+  --pp-ring: rgba(34, 197, 94, 0.35);
+}
+
+.project-pres[data-project-pres="iss"] {
+  --pp-highlight: #22d3ee;
+  --pp-mix: #a855f7;
+  --pp-soft: rgba(34, 211, 238, 0.14);
+  --pp-softer: rgba(168, 85, 247, 0.08);
+  --pp-ring: rgba(34, 211, 238, 0.42);
+}
+
+.project-pres[data-project-pres="csv"] {
+  --pp-highlight: #34d399;
+  --pp-mix: #10b981;
+  --pp-soft: rgba(52, 211, 153, 0.16);
+  --pp-softer: rgba(16, 185, 129, 0.09);
+  --pp-ring: rgba(16, 185, 129, 0.42);
+}
+
+.project-pres {
+  padding-bottom: clamp(3rem, 8vw, 5rem);
+}
+
+.project-pres__hero {
+  padding: clamp(2.5rem, 6vw, 4.5rem) min(3rem, 5vw) clamp(2rem, 4vw, 3rem);
+}
+
+.project-pres__hero-inner {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.project-pres__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.82rem;
+  color: var(--color-text-muted);
+  margin-bottom: 1rem;
+}
+
+.project-pres__badge-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.6);
+}
+
+.project-pres__title {
+  font-size: clamp(1.85rem, 4vw, 2.45rem);
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0 0 1rem;
+  color: var(--color-text);
+}
+
+.project-pres__lead {
+  font-size: 1.05rem;
+  color: var(--color-text-muted);
+  margin: 0 0 1.75rem;
+  max-width: 62ch;
+}
+
+.project-pres__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.project-pres__actions--center {
+  justify-content: center;
+}
+
+.project-pres__toc-wrap {
+  position: sticky;
+  top: 56px;
+  z-index: 30;
+  margin-top: -0.5rem;
+  padding-block: 0.65rem;
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  background: linear-gradient(to bottom, rgba(2, 6, 23, 0.88), rgba(2, 6, 23, 0.72));
+  border-bottom: 1px solid var(--color-border);
+}
+
+:root[data-theme="light"] .project-pres__toc-wrap {
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.94), rgba(246, 247, 251, 0.9));
+}
+
+.project-pres__toc {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.75rem;
+  width: min(1120px, 100% - 2.5rem);
+  margin-inline: auto;
+  font-size: 0.82rem;
+}
+
+.project-pres__toc-label {
+  color: var(--color-text-muted);
+  margin-right: 0.35rem;
+}
+
+.project-pres__toc a {
+  color: var(--color-text-muted);
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--radius-full);
+  border: 1px solid transparent;
+  text-decoration: none;
+  transition:
+    color var(--transition-fast),
+    background var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.project-pres__toc a:hover {
+  color: var(--color-text);
+  background: var(--pp-soft);
+  border-color: var(--pp-ring);
+}
+
+.project-pres__stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  width: min(1120px, 100% - 2.5rem);
+  margin: -1rem auto 0;
+  padding: 1.5rem min(3rem, 5vw) 2.25rem;
+  position: relative;
+  z-index: 2;
+}
+
+@media (min-width: 720px) {
+  .project-pres__stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.project-pres__stat {
+  position: relative;
+  overflow: hidden;
+  padding: 1.15rem 1.1rem;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(155deg, var(--color-surface) 0%, var(--pp-softer) 100%);
+  border: 1px solid var(--color-border);
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.28);
+  text-align: center;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.project-pres__stat::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--pp-highlight, var(--color-accent)) 70%, transparent),
+    transparent
+  );
+  opacity: 0.75;
+  pointer-events: none;
+}
+
+.project-pres__stat:hover {
+  transform: translateY(-3px);
+  border-color: var(--pp-ring);
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.38);
+}
+
+:root[data-theme="light"] .project-pres__stat {
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+}
+
+.project-pres__stat-num {
+  display: block;
+  font-size: clamp(1.65rem, 3.5vw, 2.1rem);
+  font-weight: 700;
+  line-height: 1.1;
+  background: linear-gradient(120deg, var(--color-accent), var(--pp-highlight));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.project-pres__stat-label {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+  line-height: 1.35;
+}
+
+.project-pres__bento {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+@media (min-width: 800px) {
+  .project-pres__bento {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .project-pres__bento .project-pres__bento-card--wide {
+    grid-column: span 2;
+  }
+}
+
+.project-pres__bento-card {
+  padding: 1.35rem 1.4rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.project-pres__bento-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  border-radius: 4px 0 0 4px;
+  background: linear-gradient(180deg, var(--color-primary), var(--pp-highlight));
+}
+
+.project-pres__bento-card:hover {
+  border-color: var(--pp-ring);
+  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.22);
+}
+
+.project-pres__bento-card h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.02rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.project-pres__bento-card h3 i {
+  color: var(--pp-highlight);
+  opacity: 0.95;
+}
+
+.project-pres__bento-card p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--color-text-muted);
+  line-height: 1.65;
+}
+
+.project-pres__timeline {
+  margin-top: 1.75rem;
+  padding-left: 0;
+  list-style: none;
+  counter-reset: pres-step;
+}
+
+.project-pres__timeline li {
+  position: relative;
+  padding: 1rem 0 1rem 3rem;
+  border-left: 2px solid var(--color-border);
+  margin-left: 0.65rem;
+}
+
+.project-pres__timeline li:last-child {
+  border-left-color: transparent;
+}
+
+.project-pres__timeline li::before {
+  counter-increment: pres-step;
+  content: counter(pres-step);
+  position: absolute;
+  left: -0.65rem;
+  top: 1rem;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #f8fafc;
+  background: linear-gradient(135deg, var(--color-primary), var(--pp-highlight));
+  box-shadow: 0 0 0 4px var(--color-surface);
+}
+
+.project-pres__timeline strong {
+  color: var(--color-text);
+}
+
+.project-pres__pullquote {
+  margin: 1.75rem 0 0;
+  padding: 1.35rem 1.5rem 1.35rem 1.25rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--pp-ring);
+  background: linear-gradient(125deg, var(--pp-soft), transparent 55%);
+  font-size: 1.02rem;
+  font-style: italic;
+  line-height: 1.65;
+  color: var(--color-text);
+  position: relative;
+}
+
+.project-pres__pullquote::before {
+  content: "“";
+  position: absolute;
+  left: 0.85rem;
+  top: 0.35rem;
+  font-size: 2.5rem;
+  line-height: 1;
+  color: var(--pp-highlight);
+  opacity: 0.45;
+  font-family: Georgia, serif;
+}
+
+.project-pres__pullquote footer {
+  margin-top: 0.85rem;
+  font-size: 0.82rem;
+  font-style: normal;
+  color: var(--color-text-muted);
+}
+
+.project-pres__pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 1rem;
+}
+
+.project-pres__pill {
+  font-size: 0.76rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: var(--radius-full);
+  background: var(--pp-soft);
+  border: 1px solid var(--pp-ring);
+  color: var(--color-text);
+}
+
+.project-pres__closing {
+  margin-top: 2rem;
+  padding: 2.25rem min(3rem, 5vw);
+  border-radius: var(--radius-lg);
+  text-align: center;
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.22), var(--pp-soft) 45%, rgba(15, 23, 42, 0.4));
+  border: 1px solid var(--pp-ring);
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.35);
+}
+
+.project-pres__closing h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.35rem;
+}
+
+.project-pres__closing p {
+  margin: 0 0 1.25rem;
+  color: var(--color-text-muted);
+  max-width: 46ch;
+  margin-inline: auto;
+}
+
+:root[data-theme="light"] .project-pres__closing {
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.1), rgba(238, 242, 255, 0.9));
+  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
+}
+
+.project-pres__section--rich {
+  padding-block: clamp(2.75rem, 5vw, 3.75rem);
+}
+
+.project-pres__section {
+  padding-block: 2.5rem;
+}
+
+.project-pres__section--alt {
+  background: var(--color-surface-alt);
+  border-block: 1px solid var(--color-border);
+}
+
+.project-pres__section h2 {
+  font-size: 1.35rem;
+  margin: 0 0 0.75rem;
+}
+
+.project-pres__section > .container > p:first-of-type {
+  color: var(--color-text-muted);
+  margin-top: 0;
+}
+
+.project-pres__grid2 {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 1.75rem;
+}
+
+@media (max-width: 720px) {
+  .project-pres__grid2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.project-pres__list {
+  margin: 1rem 0 0;
+  padding-left: 1.2rem;
+  color: var(--color-text-muted);
+}
+
+.project-pres__list li {
+  margin-bottom: 0.45rem;
+}
+
+.project-code {
+  margin: 1.25rem 0 0;
+  padding: 1.1rem 1.25rem;
+  border-radius: var(--radius-md);
+  background: var(--color-chip-strong);
+  border: 1px solid var(--color-border);
+  overflow-x: auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.8rem;
+  line-height: 1.55;
+  color: var(--color-text);
+}
+
+.project-code__label {
+  display: block;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-text-muted);
+  margin-bottom: 0.65rem;
+}
+
+.project-code pre {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* Highlight.js (thèmes vs / vs2015) : garder le fond du cadre portfolio, couleurs sur les jetons */
+.project-code pre code.hljs {
+  display: block;
+  margin: 0;
+  padding: 0;
+  background: transparent !important;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.project-pres__terminal code.hljs {
+  display: block;
+  margin: 0;
+  padding: 0;
+  background: transparent !important;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+/* Pseudo-code : coloration type Visual Studio Code (Dark+ / Light+) */
+.project-code__pre {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  font-family: inherit;
+}
+
+.project-code__syntax {
+  display: block;
+  font-family:
+    "Cascadia Code",
+    ui-monospace,
+    "SF Mono",
+    Menlo,
+    Monaco,
+    Consolas,
+    monospace;
+  font-size: 0.82rem;
+  line-height: 1.65;
+  tab-size: 2;
+}
+
+/* Thème sombre — proche de VS Code Dark+ */
+.project-code .syntax-kw {
+  color: #569cd6;
+  font-weight: 500;
+}
+
+.project-code .syntax-fn {
+  color: #dcdcaa;
+}
+
+.project-code .syntax-var {
+  color: #9cdcfe;
+}
+
+.project-code .syntax-param {
+  color: #9cdcfe;
+}
+
+.project-code .syntax-str {
+  color: #ce9178;
+}
+
+.project-code .syntax-tpl {
+  color: #ce9178;
+}
+
+.project-code .syntax-tpl-delim {
+  color: #ce9178;
+}
+
+.project-code .syntax-tpl-brace {
+  color: #569cd6;
+  font-weight: 600;
+}
+
+.project-code .syntax-prop {
+  color: #9cdcfe;
+}
+
+.project-code .syntax-method {
+  color: #dcdcaa;
+}
+
+.project-code .syntax-comment {
+  color: #6a9955;
+  font-style: italic;
+}
+
+/* Thème clair — proche de VS Code Light+ */
+:root[data-theme="light"] .project-code .syntax-kw {
+  color: #0000ff;
+  font-weight: 600;
+}
+
+:root[data-theme="light"] .project-code .syntax-fn {
+  color: #795e26;
+}
+
+:root[data-theme="light"] .project-code .syntax-var,
+:root[data-theme="light"] .project-code .syntax-param {
+  color: #001080;
+  font-style: normal;
+  opacity: 1;
+}
+
+:root[data-theme="light"] .project-code .syntax-str,
+:root[data-theme="light"] .project-code .syntax-tpl {
+  color: #a31515;
+}
+
+:root[data-theme="light"] .project-code .syntax-tpl-delim {
+  color: #a31515;
+}
+
+:root[data-theme="light"] .project-code .syntax-tpl-brace {
+  color: #0431fa;
+  font-weight: 600;
+}
+
+:root[data-theme="light"] .project-code .syntax-prop {
+  color: #001080;
+}
+
+:root[data-theme="light"] .project-code .syntax-method {
+  color: #795e26;
+}
+
+:root[data-theme="light"] .project-code .syntax-comment {
+  color: #008000;
+}
+
+.project-note {
+  font-size: 0.88rem;
+  color: var(--color-text-muted);
+  margin-top: 1rem;
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-md);
+  border: 1px dashed var(--color-border);
+  background: var(--color-surface-soft);
+}
+
+.project-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.project-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.78rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface-soft);
+  color: var(--color-text-muted);
+}
+
+.project-pres .project-chip i {
+  font-size: 0.88em;
+  color: var(--color-accent);
+  opacity: 0.95;
+}
+
+.project-demo-frame {
+  margin-top: 1.5rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  overflow: hidden;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-elevated);
+}
+
+.project-demo-frame__bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.85rem;
+  background: var(--color-surface-soft);
+  border-bottom: 1px solid var(--color-border);
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+}
+
+.project-demo-frame__dots {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.project-demo-frame__dots span {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--color-border);
+}
+
+.project-demo-frame iframe {
+  display: block;
+  width: 100%;
+  min-height: 420px;
+  border: 0;
+  background: #fff;
+}
+
+:root[data-theme="light"] .project-demo-frame iframe {
+  background: #f8fafc;
+}
+
+.project-demo-frame--ml-sim {
+  background: radial-gradient(circle at 20% 0%, rgba(37, 99, 235, 0.2), transparent 50%),
+    var(--color-surface);
+}
+
+.project-demo-frame__bar--ml-sim {
+  justify-content: space-between;
+}
+
+.ml-sim {
+  padding: 1rem;
+}
+
+.ml-sim__controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(180px, 320px) auto;
+  gap: 0.85rem;
+  align-items: center;
+  margin-bottom: 0.9rem;
+}
+
+.ml-sim__controls label {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+}
+
+.ml-sim__controls input[type="range"] {
+  width: 100%;
+}
+
+.ml-sim__btn {
+  white-space: nowrap;
+}
+
+.ml-sim__canvas {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  border: 1px solid var(--color-border);
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.9), rgba(2, 6, 23, 0.95));
+}
+
+.ml-sim__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  align-items: center;
+  margin-top: 0.85rem;
+}
+
+.ml-sim__chip {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 0.2rem 0.6rem;
+  font-size: 0.75rem;
+  border: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  background: var(--color-chip);
+}
+
+.ml-sim__chip--a {
+  border-color: rgba(56, 189, 248, 0.45);
+  color: #bae6fd;
+}
+
+.ml-sim__chip--b {
+  border-color: rgba(244, 114, 182, 0.45);
+  color: #fbcfe8;
+}
+
+.ml-sim__chip--pending {
+  border-color: rgba(251, 191, 36, 0.45);
+  color: #fde68a;
+}
+
+.ml-sim__stats {
+  margin-left: auto;
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+:root[data-theme="light"] .ml-sim__canvas {
+  background: linear-gradient(180deg, rgba(241, 245, 249, 0.92), rgba(226, 232, 240, 0.95));
+}
+
+@media (max-width: 760px) {
+  .ml-sim__controls {
+    grid-template-columns: 1fr;
+  }
+
+  .ml-sim__stats {
+    margin-left: 0;
+    width: 100%;
+  }
+}
+
+.project-pres__card-title {
+  margin-top: 0;
+  font-size: 1.05rem;
+}
+
+.project-pres__card-text {
+  color: var(--color-text-muted);
+  margin: 0;
+  font-size: 0.92rem;
+}
+
+.project-pres__icon-accent {
+  color: var(--color-accent);
+}
+
+.project-pres__note-tight {
+  margin-top: 1.25rem;
+}
+
+/* =========================================================
+   Ambiance & animations — pages projet
+   ========================================================= */
+
+.project-pres-body {
+  /* clip évite le double contexte de défilement que overflow-x: hidden peut créer sur WebKit */
+  overflow-x: clip;
+}
+
+@supports not (overflow: clip) {
+  .project-pres-body {
+    overflow-x: hidden;
+  }
+}
+
+.project-pres[data-project-pres] {
+  position: relative;
+}
+
+/* Hero commun — colonne (sinon kicker + grille + dash s’alignent en ligne et cassent la mise en page) */
+.project-pres__hero {
+  position: relative;
+  overflow-x: hidden;
+  overflow-y: visible;
+  min-height: min(72vh, 640px);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+}
+
+.project-pres__hero-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 20%, rgba(37, 99, 235, 0.22), transparent 55%),
+    radial-gradient(ellipse 70% 50% at 85% 75%, rgba(56, 189, 248, 0.14), transparent 50%);
+}
+
+.project-pres__hero--meteo {
+  min-height: min(68vh, 680px);
+}
+
+.project-pres__hero--meteo .project-pres__hero-bg {
+  background:
+    radial-gradient(ellipse 75% 55% at 15% 30%, rgba(56, 189, 248, 0.28), transparent 55%),
+    radial-gradient(ellipse 65% 45% at 90% 70%, rgba(37, 99, 235, 0.18), transparent 50%);
+}
+
+.project-pres__hero--ml .project-pres__hero-bg {
+  background:
+    radial-gradient(ellipse 70% 50% at 80% 15%, rgba(129, 140, 248, 0.22), transparent 55%),
+    radial-gradient(ellipse 60% 45% at 10% 80%, rgba(37, 99, 235, 0.2), transparent 50%);
+}
+
+.project-pres__hero--radar .project-pres__hero-bg {
+  background:
+    radial-gradient(ellipse 80% 55% at 50% 100%, rgba(34, 197, 94, 0.12), transparent 50%),
+    radial-gradient(ellipse 50% 40% at 70% 20%, rgba(37, 99, 235, 0.2), transparent 55%);
+}
+
+/* Radar — mode clair : mêmes bleus que le portfolio (moins de vert bas de page) */
+:root[data-theme="light"] .project-pres__hero--radar .project-pres__hero-bg {
+  background:
+    radial-gradient(ellipse 78% 50% at 50% 95%, rgba(37, 99, 235, 0.07), transparent 52%),
+    radial-gradient(ellipse 55% 42% at 72% 18%, rgba(56, 189, 248, 0.14), transparent 55%),
+    radial-gradient(ellipse 60% 45% at 18% 30%, rgba(37, 99, 235, 0.06), transparent 55%);
+}
+
+.project-pres__hero--shoes .project-pres__hero-bg {
+  background:
+    radial-gradient(ellipse 70% 50% at 25% 25%, rgba(236, 72, 153, 0.12), transparent 55%),
+    radial-gradient(ellipse 65% 45% at 85% 60%, rgba(37, 99, 235, 0.18), transparent 50%);
+}
+
+.project-pres__hero--mobilier .project-pres__hero-bg {
+  background:
+    radial-gradient(ellipse 72% 52% at 18% 28%, rgba(217, 119, 6, 0.2), transparent 55%),
+    radial-gradient(ellipse 62% 48% at 88% 72%, rgba(37, 99, 235, 0.16), transparent 52%);
+}
+
+.project-pres__hero--lafleur .project-pres__hero-bg {
+  background:
+    radial-gradient(ellipse 68% 50% at 22% 22%, rgba(34, 197, 94, 0.18), transparent 55%),
+    radial-gradient(ellipse 64% 46% at 82% 68%, rgba(236, 72, 153, 0.12), transparent 52%);
+}
+
+.project-pres__hero--iss .project-pres__hero-bg {
+  background:
+    radial-gradient(ellipse 75% 55% at 15% 25%, rgba(34, 211, 238, 0.16), transparent 55%),
+    radial-gradient(ellipse 70% 50% at 90% 75%, rgba(168, 85, 247, 0.14), transparent 52%),
+    radial-gradient(ellipse 50% 40% at 50% 100%, rgba(15, 23, 42, 0.9), transparent 70%);
+}
+
+.project-pres__hero-decor {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.project-pres__blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(48px);
+  opacity: 0.55;
+  transition: transform 0.35s ease-out;
+}
+
+.project-pres__blob--1 {
+  width: min(420px, 55vw);
+  height: min(420px, 55vw);
+  top: -8%;
+  left: -12%;
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.55), rgba(56, 189, 248, 0.25));
+}
+
+.project-pres__blob--2 {
+  width: min(360px, 48vw);
+  height: min(360px, 48vw);
+  bottom: -5%;
+  right: -8%;
+  background: linear-gradient(315deg, rgba(56, 189, 248, 0.4), rgba(99, 102, 241, 0.2));
+}
+
+.project-pres__hero-layout {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  grid-template-columns: 1fr;
+  align-items: center;
+  width: min(1120px, 100% - 2.5rem);
+  margin-inline: auto;
+  padding-block: 2rem;
+}
+
+@media (min-width: 900px) {
+  .project-pres__hero-layout {
+    grid-template-columns: minmax(0, 1.05fr) minmax(280px, 0.95fr);
+  }
+
+  /* Météo : colonne texte un peu plus large, scène météo à droite */
+  .project-pres__hero-layout--meteo {
+    grid-template-columns: minmax(0, 1.12fr) minmax(300px, 440px);
+    align-items: stretch;
+    gap: 2rem 2.75rem;
+  }
+}
+
+.project-pres__hero-layout > * {
+  min-width: 0;
+}
+
+.project-pres__hero-copy {
+  max-width: 62ch;
+  min-width: 0;
+}
+
+.project-pres__title {
+  background: linear-gradient(120deg, var(--color-text) 0%, var(--color-text) 45%, var(--color-accent) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.project-pres[data-project-pres="meteo"] .project-pres__title {
+  background: linear-gradient(115deg, var(--color-text) 0%, var(--color-text) 32%, #38bdf8 62%, #0ea5e9 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.project-pres[data-project-pres="ml"] .project-pres__title {
+  background: linear-gradient(115deg, var(--color-text) 0%, var(--color-text) 30%, #818cf8 55%, #a78bfa 95%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.project-pres[data-project-pres="radar"] .project-pres__title {
+  background: linear-gradient(115deg, var(--color-text) 0%, var(--color-text) 35%, #2dd4bf 58%, #34d399 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.project-pres[data-project-pres="shoes"] .project-pres__title {
+  background: linear-gradient(115deg, var(--color-text) 0%, var(--color-text) 32%, #f472b6 55%, #818cf8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.project-pres[data-project-pres="mobilier"] .project-pres__title {
+  background: linear-gradient(115deg, var(--color-text) 0%, var(--color-text) 34%, #f59e0b 52%, #d97706 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.project-pres[data-project-pres="lafleur"] .project-pres__title {
+  background: linear-gradient(115deg, var(--color-text) 0%, var(--color-text) 32%, #22c55e 52%, #ec4899 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.project-pres[data-project-pres="iss"] .project-pres__title {
+  background: linear-gradient(115deg, var(--color-text) 0%, var(--color-text) 28%, #22d3ee 48%, #a855f7 92%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+:root[data-theme="light"] .project-pres__title {
+  background: linear-gradient(120deg, #0f172a 0%, #0f172a 50%, #1d4ed8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+:root[data-theme="light"] .project-pres[data-project-pres="meteo"] .project-pres__title {
+  background: linear-gradient(115deg, #0f172a 0%, #0f172a 35%, #0284c7 70%, #2563eb 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+:root[data-theme="light"] .project-pres[data-project-pres="ml"] .project-pres__title {
+  background: linear-gradient(115deg, #0f172a 0%, #0f172a 35%, #4f46e5 65%, #7c3aed 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+:root[data-theme="light"] .project-pres[data-project-pres="radar"] .project-pres__title {
+  background: linear-gradient(115deg, #0f172a 0%, #0f172a 35%, #0d9488 65%, #059669 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+:root[data-theme="light"] .project-pres[data-project-pres="shoes"] .project-pres__title {
+  background: linear-gradient(115deg, #0f172a 0%, #0f172a 35%, #db2777 60%, #4f46e5 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+:root[data-theme="light"] .project-pres[data-project-pres="mobilier"] .project-pres__title {
+  background: linear-gradient(115deg, #0f172a 0%, #0f172a 35%, #d97706 58%, #b45309 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+:root[data-theme="light"] .project-pres[data-project-pres="lafleur"] .project-pres__title {
+  background: linear-gradient(115deg, #0f172a 0%, #0f172a 35%, #16a34a 55%, #db2777 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+:root[data-theme="light"] .project-pres[data-project-pres="iss"] .project-pres__title {
+  background: linear-gradient(115deg, #0f172a 0%, #0f172a 32%, #0891b2 52%, #7c3aed 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.project-pres[data-project-pres="csv"] .project-pres__title {
+  background: linear-gradient(115deg, var(--color-text) 0%, var(--color-text) 32%, #34d399 58%, #059669 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+:root[data-theme="light"] .project-pres[data-project-pres="csv"] .project-pres__title {
+  background: linear-gradient(115deg, #0f172a 0%, #0f172a 34%, #059669 58%, #047857 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+/* --- Présentation projet : relief, dynamisme, cohérence (toutes fiches) --- */
+.project-pres__hero-bg {
+  will-change: filter;
+}
+
+.project-pres__hero-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.42;
+  background-image:
+    linear-gradient(rgba(148, 163, 184, 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.09) 1px, transparent 1px);
+  background-size: 44px 44px;
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 25% 20%, #000 10%, transparent 72%);
+  mask-image: radial-gradient(ellipse 85% 75% at 25% 20%, #000 10%, transparent 72%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .project-pres__hero-bg {
+    animation: pp-hero-ambient 22s ease-in-out infinite alternate;
+  }
+
+  @keyframes pp-hero-ambient {
+    0% {
+      filter: brightness(1) saturate(1);
+    }
+    100% {
+      filter: brightness(1.06) saturate(1.08);
+    }
+  }
+
+  .project-pres__badge-dot {
+    animation: pp-badge-pulse 2.75s ease-out infinite;
+  }
+
+  @keyframes pp-badge-pulse {
+    0%,
+    100% {
+      box-shadow: 0 0 0 0 color-mix(in srgb, var(--pp-highlight, var(--color-accent)) 45%, transparent);
+    }
+    55% {
+      box-shadow: 0 0 0 10px transparent;
+    }
+  }
+}
+
+@media (min-width: 900px) {
+  .project-pres__hero-copy {
+    padding: 1.65rem 1.85rem 1.85rem;
+    border-radius: calc(var(--radius-lg) + 4px);
+    border: 1px solid var(--color-border);
+    background: color-mix(in srgb, var(--color-surface) 58%, transparent);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    box-shadow:
+      0 4px 0 color-mix(in srgb, var(--pp-highlight, var(--color-accent)) 22%, transparent),
+      0 28px 65px rgba(2, 6, 23, 0.55);
+  }
+
+  @supports (color: color-mix(in srgb, red, blue)) {
+    .project-pres__hero-copy {
+      border: 1px solid color-mix(in srgb, var(--pp-ring, rgba(56, 189, 248, 0.35)) 55%, var(--color-border));
+    }
+  }
+
+  :root[data-theme="light"] .project-pres__hero-copy {
+    background: color-mix(in srgb, #ffffff 82%, transparent);
+    box-shadow:
+      0 3px 0 color-mix(in srgb, var(--color-primary) 22%, transparent),
+      0 22px 48px rgba(15, 23, 42, 0.1);
+  }
+}
+
+.project-pres__toc a.is-active {
+  color: var(--color-text) !important;
+  border-color: var(--pp-ring) !important;
+  background: linear-gradient(135deg, var(--pp-soft), color-mix(in srgb, var(--pp-softer) 80%, transparent)) !important;
+  box-shadow: 0 0 0 1px var(--pp-ring);
+}
+
+.project-pres__section--alt {
+  background:
+    radial-gradient(ellipse 70% 55% at 100% 0%, var(--pp-softer, rgba(56, 189, 248, 0.06)), transparent 52%),
+    radial-gradient(ellipse 50% 40% at 0% 100%, color-mix(in srgb, var(--color-primary) 8%, transparent), transparent 55%),
+    var(--color-surface-alt);
+}
+
+.project-pres__bento-card {
+  background: linear-gradient(
+    155deg,
+    color-mix(in srgb, var(--color-surface) 94%, var(--pp-highlight, var(--color-accent))),
+    var(--color-surface)
+  );
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.project-pres .project-chip {
+  border-color: var(--color-border);
+  background: linear-gradient(145deg, var(--pp-soft, var(--color-surface-soft)), var(--color-surface-soft));
+  transition:
+    transform 0.22s ease,
+    border-color 0.22s ease,
+    box-shadow 0.22s ease;
+}
+
+@supports (color: color-mix(in srgb, red, blue)) {
+  .project-pres .project-chip {
+    border-color: color-mix(in srgb, var(--pp-ring, var(--color-border)) 45%, var(--color-border));
+  }
+}
+
+.project-pres .project-chip:hover {
+  transform: translateY(-2px);
+  border-color: var(--pp-ring);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.28);
+}
+
+:root[data-theme="light"] .project-pres .project-chip:hover {
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.1);
+}
+
+.project-pres--csv-page .project-pres__hero-bg {
+  background:
+    radial-gradient(ellipse 72% 52% at 18% 25%, rgba(16, 185, 129, 0.2), transparent 56%),
+    radial-gradient(ellipse 68% 48% at 88% 72%, rgba(37, 99, 235, 0.14), transparent 52%);
+}
+
+/* Révélation scroll */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-reveal].is-inview {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Cartes inclinables */
+.project-pres__tilt-card {
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+  transform: perspective(900px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+  transition:
+    transform 0.2s ease-out,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.project-pres__tilt-card:hover {
+  box-shadow:
+    0 20px 50px rgba(15, 23, 42, 0.35),
+    0 0 0 1px rgba(56, 189, 248, 0.15);
+}
+
+:root[data-theme="light"] .project-pres__tilt-card:hover {
+  box-shadow:
+    0 18px 40px rgba(15, 23, 42, 0.12),
+    0 0 0 1px rgba(37, 99, 235, 0.12);
+}
+
+/* Code : halo */
+.project-code {
+  position: relative;
+  transition: box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.project-code::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(120deg, rgba(37, 99, 235, 0.35), transparent 40%, rgba(56, 189, 248, 0.25));
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.project-code:hover::before {
+  opacity: 1;
+}
+
+.project-pres__code-gap {
+  margin-top: 1.5rem;
+}
+
+/* Chips animés */
+.project-chip {
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+
+.project-chip:hover {
+  transform: translateY(-2px);
+  border-color: rgba(56, 189, 248, 0.45);
+  background: rgba(37, 99, 235, 0.12);
+}
+
+:root[data-theme="light"] .project-chip:hover {
+  border-color: rgba(37, 99, 235, 0.35);
+  background: rgba(37, 99, 235, 0.06);
+}
+
+/* --- Visuels 3D / décor par projet --- */
+
+/* ---------- Météo : scène climat (ciel, soleil, nuages, pluie, vent) ---------- */
+
+.project-pres__hero-aside--meteo {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.project-pres__meteo-icon-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.65rem;
+  margin: 1rem 0 1.15rem;
+}
+
+.project-pres__meteo-icon-strip span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+  padding: 0.35rem 0.7rem;
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  background: rgba(37, 99, 235, 0.08);
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.project-pres__meteo-icon-strip span i {
+  color: var(--color-accent);
+  font-size: 0.95rem;
+}
+
+.project-pres__meteo-icon-strip span:hover {
+  border-color: rgba(56, 189, 248, 0.45);
+  background: rgba(56, 189, 248, 0.1);
+  transform: translateY(-1px);
+}
+
+.project-pres__weather-stage {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  margin-inline: auto;
+  height: min(380px, 52vh);
+  min-height: 280px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  box-shadow:
+    0 24px 56px rgba(15, 23, 42, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.project-pres__weather-sky {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    185deg,
+    #0c4a6e 0%,
+    #0369a1 22%,
+    #38bdf8 48%,
+    #7dd3fc 62%,
+    #94a3b8 88%,
+    #475569 100%
+  );
+  z-index: 0;
+}
+
+:root[data-theme="light"] .project-pres__weather-sky {
+  background: linear-gradient(
+    185deg,
+    #bae6fd 0%,
+    #7dd3fc 28%,
+    #38bdf8 55%,
+    #cbd5e1 85%,
+    #94a3b8 100%
+  );
+}
+
+.project-pres__weather-sun {
+  position: absolute;
+  top: 10%;
+  right: 12%;
+  width: clamp(52px, 14vw, 72px);
+  height: clamp(52px, 14vw, 72px);
+  border-radius: 50%;
+  z-index: 1;
+  background: radial-gradient(circle at 35% 30%, #fef9c3, #fbbf24 45%, #d97706 100%);
+  box-shadow:
+    0 0 28px rgba(251, 191, 36, 0.85),
+    0 0 60px rgba(251, 191, 36, 0.35);
+  animation: project-pres-sun-pulse 5s ease-in-out infinite;
+}
+
+.project-pres__weather-sun::after {
+  content: "";
+  position: absolute;
+  inset: -35%;
+  border-radius: 50%;
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgba(254, 243, 199, 0.35) 0deg 8deg,
+    transparent 8deg 16deg
+  );
+  opacity: 0.55;
+  animation: project-pres-sun-rays 24s linear infinite;
+}
+
+.project-pres__weather-cloud {
+  position: absolute;
+  z-index: 2;
+  color: rgba(241, 245, 249, 0.92);
+  filter: drop-shadow(0 8px 16px rgba(15, 23, 42, 0.35));
+  pointer-events: none;
+}
+
+.project-pres__weather-cloud i {
+  display: block;
+  line-height: 1;
+}
+
+.project-pres__weather-cloud--1 {
+  top: 18%;
+  left: 6%;
+  font-size: clamp(2.5rem, 9vw, 3.75rem);
+  animation: project-pres-cloud-drift 14s ease-in-out infinite;
+}
+
+.project-pres__weather-cloud--2 {
+  top: 32%;
+  right: 8%;
+  font-size: clamp(2rem, 7vw, 3rem);
+  opacity: 0.88;
+  animation: project-pres-cloud-drift 18s ease-in-out infinite reverse;
+  animation-delay: -4s;
+}
+
+.project-pres__weather-cloud--3 {
+  top: 8%;
+  left: 38%;
+  font-size: clamp(1.6rem, 5vw, 2.25rem);
+  opacity: 0.75;
+  animation: project-pres-cloud-drift 11s ease-in-out infinite;
+  animation-delay: -2s;
+}
+
+.project-pres__weather-cloud--bolt {
+  top: 42%;
+  left: 22%;
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
+  color: #fde047;
+  z-index: 3;
+  animation: project-pres-bolt 3.2s ease-in-out infinite;
+  opacity: 0.9;
+}
+
+.project-pres__weather-wind {
+  position: absolute;
+  bottom: 28%;
+  left: 0;
+  right: 0;
+  height: 38%;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.45;
+}
+
+.project-pres__weather-wind svg {
+  width: 100%;
+  height: 100%;
+}
+
+.project-pres__weather-wind path {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.5);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 8 14;
+  animation: project-pres-wind-dash 2.8s linear infinite;
+}
+
+.project-pres__weather-wind path:nth-child(2) {
+  animation-delay: -0.9s;
+  opacity: 0.7;
+}
+
+.project-pres__weather-wind path:nth-child(3) {
+  animation-delay: -1.6s;
+  opacity: 0.5;
+}
+
+.project-pres__weather-canvas {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 58%;
+  width: 100%;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.project-pres__weather-horizon {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 22%;
+  z-index: 3;
+  background: linear-gradient(to top, rgba(15, 23, 42, 0.55), transparent);
+  pointer-events: none;
+}
+
+@keyframes project-pres-sun-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+  50% {
+    transform: scale(1.06);
+    filter: brightness(1.08);
+  }
+}
+
+@keyframes project-pres-sun-rays {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes project-pres-cloud-drift {
+  0%,
+  100% {
+    transform: translateX(0) translateY(0);
+  }
+  50% {
+    transform: translateX(12px) translateY(-6px);
+  }
+}
+
+@keyframes project-pres-bolt {
+  0%,
+  45%,
+  55%,
+  100% {
+    opacity: 0.15;
+    transform: scale(0.92);
+  }
+  48%,
+  52% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes project-pres-wind-dash {
+  to {
+    stroke-dashoffset: -120;
+  }
+}
+
+/* ML : conteneur Three.js */
+.project-pres__three-host {
+  width: 100%;
+  max-width: 360px;
+  margin-inline: auto;
+  aspect-ratio: 1 / 0.92;
+  min-height: 240px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(160deg, rgba(15, 23, 42, 0.65), rgba(30, 58, 138, 0.25));
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-elevated);
+  overflow: hidden;
+}
+
+.project-pres__three-host canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.project-pres__viz-caption {
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+  margin-top: 0.65rem;
+}
+
+/* France Mobilier & Lafleur — bloc icônes dans le hero */
+.project-pres__viz-mobilier,
+.project-pres__viz-lafleur {
+  width: 100%;
+  max-width: 300px;
+  margin-inline: auto;
+  min-height: 220px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  background: linear-gradient(155deg, var(--color-surface-soft), var(--pp-softer));
+  box-shadow: var(--shadow-elevated);
+  display: grid;
+  gap: 1rem;
+  place-items: center;
+  padding: 1.5rem 1.25rem;
+}
+
+.project-pres__viz-mobilier {
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: auto auto;
+}
+
+.project-pres__viz-mobilier i {
+  font-size: clamp(2rem, 5vw, 2.65rem);
+  color: var(--pp-highlight);
+  filter: drop-shadow(0 6px 14px rgba(217, 119, 6, 0.22));
+}
+
+.project-pres__viz-mobilier i:nth-child(3) {
+  grid-column: 1 / -1;
+  justify-self: center;
+}
+
+.project-pres__viz-lafleur {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.project-pres__viz-lafleur i {
+  font-size: clamp(1.85rem, 4.5vw, 2.45rem);
+  color: var(--pp-highlight);
+  filter: drop-shadow(0 6px 14px rgba(34, 197, 94, 0.2));
+}
+
+.project-pres__viz-lafleur i:nth-child(2),
+.project-pres__viz-lafleur i:nth-child(4) {
+  color: var(--pp-mix);
+}
+
+/* Radar : disque + balayage */
+.project-pres__viz-radar {
+  position: relative;
+  width: 100%;
+  max-width: 320px;
+  margin-inline: auto;
+  aspect-ratio: 1;
+}
+
+.project-pres__radar-plate {
+  position: absolute;
+  inset: 8%;
+  border-radius: 50%;
+  background:
+    repeating-conic-gradient(from 0deg, rgba(56, 189, 248, 0.06) 0deg 10deg, transparent 10deg 20deg),
+    radial-gradient(circle, rgba(15, 23, 42, 0.2) 0%, rgba(37, 99, 235, 0.15) 55%, transparent 70%);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.35);
+}
+
+.project-pres__radar-sweep {
+  position: absolute;
+  inset: 8%;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, transparent 0deg, rgba(56, 189, 248, 0.45) 36deg, transparent 72deg);
+  animation: project-pres-radar-sweep 3.2s linear infinite;
+  -webkit-mask: radial-gradient(circle, transparent 52%, #000 53%);
+  mask: radial-gradient(circle, transparent 52%, #000 53%);
+}
+
+.project-pres__radar-blips {
+  position: absolute;
+  inset: 8%;
+  pointer-events: none;
+}
+
+.project-pres__radar-blips span {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #38bdf8;
+  box-shadow: 0 0 12px #38bdf8;
+  animation: project-pres-blip 2.4s ease-in-out infinite;
+}
+
+.project-pres__radar-blips span:nth-child(1) {
+  top: 28%;
+  left: 42%;
+  animation-delay: 0s;
+}
+.project-pres__radar-blips span:nth-child(2) {
+  top: 55%;
+  left: 68%;
+  animation-delay: 0.5s;
+}
+.project-pres__radar-blips span:nth-child(3) {
+  top: 62%;
+  left: 32%;
+  animation-delay: 1s;
+}
+
+/* Radar viz — mode clair : disque plus lisible sur fond clair */
+:root[data-theme="light"] .project-pres__radar-plate {
+  background:
+    repeating-conic-gradient(from 0deg, rgba(37, 99, 235, 0.05) 0deg 10deg, transparent 10deg 20deg),
+    radial-gradient(circle, rgba(248, 250, 252, 0.95) 0%, rgba(241, 245, 249, 0.85) 55%, transparent 70%);
+  border: 1px solid rgba(37, 99, 235, 0.2);
+  box-shadow:
+    inset 0 0 32px rgba(37, 99, 235, 0.08),
+    0 8px 28px rgba(15, 23, 42, 0.06);
+}
+
+:root[data-theme="light"] .project-pres__radar-sweep {
+  background: conic-gradient(from 0deg, transparent 0deg, rgba(37, 99, 235, 0.28) 36deg, transparent 72deg);
+}
+
+:root[data-theme="light"] .project-pres__radar-blips span {
+  background: #2563eb;
+  box-shadow: 0 0 12px rgba(37, 99, 235, 0.55);
+}
+
+@keyframes project-pres-radar-sweep {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes project-pres-blip {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+/* Sio Shoes : pile 3D */
+.project-pres__viz-shoes {
+  perspective: 1000px;
+  width: 100%;
+  max-width: 300px;
+  margin-inline: auto;
+  min-height: 220px;
+  display: grid;
+  place-items: center;
+}
+
+.project-pres__stack-3d {
+  position: relative;
+  width: 200px;
+  height: 130px;
+  transform-style: preserve-3d;
+  animation: project-pres-stack-idle 8s ease-in-out infinite;
+}
+
+.project-pres__stack-face {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background: linear-gradient(145deg, var(--color-surface), var(--color-surface-alt));
+  box-shadow: var(--shadow-elevated);
+}
+
+.project-pres__stack-face:nth-child(1) {
+  transform: translateZ(28px) rotateX(-12deg);
+}
+.project-pres__stack-face:nth-child(2) {
+  transform: translateZ(8px) translateY(-12px) rotateX(-8deg);
+  opacity: 0.92;
+}
+.project-pres__stack-face:nth-child(3) {
+  transform: translateZ(-14px) translateY(-24px) rotateX(-4deg);
+  opacity: 0.85;
+}
+
+.project-pres__stack-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 4;
+  font-size: 2.25rem;
+  color: var(--color-accent);
+  text-shadow: 0 0 20px rgba(56, 189, 248, 0.5);
+}
+
+@keyframes project-pres-stack-idle {
+  0%,
+  100% {
+    transform: rotateY(-18deg) rotateX(6deg);
+  }
+  50% {
+    transform: rotateY(18deg) rotateX(-4deg);
+  }
+}
+
+/* Section ligne décorative */
+.project-pres__section-head {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.1rem;
+}
+
+.project-pres__section-line {
+  flex: 0 0 56px;
+  width: 56px;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--color-accent), rgba(56, 189, 248, 0.15));
+  opacity: 0.85;
+  transform: scaleX(0.2);
+  transform-origin: left center;
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.container[data-reveal].is-inview .project-pres__section-line {
+  transform: scaleX(1);
+}
+
+.project-pres__section-head h2 {
+  margin: 0;
+  flex: 1;
+}
+
+/* Démo frame : brillance */
+.project-demo-frame {
+  position: relative;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.project-demo-frame:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 24px 50px rgba(15, 23, 42, 0.45),
+    0 0 0 1px rgba(56, 189, 248, 0.12);
+}
+
+/* =========================================================
+   Page Application Météo — présentation « pro »
+   ========================================================= */
+
+.project-pres--meteo-page {
+  --meteo-pro-glow: rgba(56, 189, 248, 0.35);
+}
+
+.project-pres--meteo-page .project-pres__title,
+.project-pres--meteo-page .project-pres__section-head h2,
+.project-pres--meteo-page .project-pres__closing h2 {
+  font-family: "Outfit", var(--font-family-base);
+  letter-spacing: -0.02em;
+}
+
+/* Évite la coupure du titre en dégradé (WebKit + ancien overflow du hero) */
+.project-pres[data-project-pres="meteo"] .project-pres__title {
+  line-height: 1.1;
+  padding-inline: 0.06em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.project-pres__meteo-kicker {
+  position: relative;
+  z-index: 1;
+  width: min(1120px, 100% - 2.5rem);
+  margin: 0 auto;
+  padding: 0.35rem min(3rem, 5vw) 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+
+.project-pres__meteo-kicker i {
+  color: var(--color-accent);
+  font-size: 1.1rem;
+  filter: drop-shadow(0 0 12px var(--meteo-pro-glow));
+}
+
+.project-pres__meteo-dash-row {
+  position: relative;
+  z-index: 1;
+  width: min(1120px, 100% - 2.5rem);
+  margin: clamp(0.75rem, 2vw, 1.35rem) auto 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+@media (min-width: 800px) {
+  .project-pres__meteo-dash-row {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.project-pres__meteo-dash-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+  padding: 1rem 1.1rem;
+  border-radius: var(--radius-md);
+  background: linear-gradient(145deg, rgba(15, 23, 42, 0.85), rgba(37, 99, 235, 0.12));
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 12px 36px rgba(15, 23, 42, 0.35);
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.project-pres__meteo-dash-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(56, 189, 248, 0.45);
+  box-shadow: 0 18px 44px rgba(15, 23, 42, 0.45);
+}
+
+:root[data-theme="light"] .project-pres__meteo-dash-card {
+  background: linear-gradient(145deg, #ffffff, rgba(238, 242, 255, 0.95));
+  border-color: rgba(37, 99, 235, 0.15);
+  box-shadow: 0 10px 32px rgba(15, 23, 42, 0.08);
+}
+
+.project-pres__meteo-dash-card i {
+  font-size: 1.35rem;
+  color: var(--color-accent);
+  opacity: 0.95;
+}
+
+.project-pres__meteo-dash-val {
+  font-size: 1.35rem;
+  font-weight: 700;
+  font-family: "Outfit", var(--font-family-base);
+  background: linear-gradient(120deg, #e5e7eb, #38bdf8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+:root[data-theme="light"] .project-pres__meteo-dash-val {
+  background: linear-gradient(120deg, #0f172a, #0284c7);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.project-pres__meteo-dash-label {
+  font-size: 0.72rem;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.project-pres__stats--meteo-pro {
+  margin-top: 0.5rem;
+  padding-top: 2.5rem;
+  padding-bottom: 2.75rem;
+  background:
+    radial-gradient(ellipse 90% 80% at 50% 0%, rgba(56, 189, 248, 0.08), transparent 55%),
+    linear-gradient(180deg, transparent, rgba(15, 23, 42, 0.35));
+  border-block: 1px solid rgba(56, 189, 248, 0.12);
+}
+
+.project-pres__stat--pro {
+  text-align: left;
+  padding: 1.35rem 1.25rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(160deg, rgba(15, 23, 42, 0.92), rgba(30, 58, 138, 0.15));
+  border: 1px solid rgba(56, 189, 248, 0.18);
+}
+
+.project-pres__stat--pro .project-pres__stat-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-size: 1.15rem;
+  color: #f0f9ff;
+  background: linear-gradient(135deg, #2563eb, #0ea5e9);
+  box-shadow: 0 8px 24px rgba(37, 99, 235, 0.4);
+}
+
+.project-pres__stat--pro .project-pres__stat-num {
+  text-align: left;
+  font-size: clamp(1.5rem, 3vw, 1.85rem);
+}
+
+.project-pres__stat--pro .project-pres__stat-label {
+  text-align: left;
+  line-height: 1.45;
+}
+
+.project-pres__toc--meteo a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.project-pres__toc--meteo a i {
+  font-size: 0.85rem;
+  opacity: 0.85;
+  color: var(--color-accent);
+}
+
+.project-pres__meteo-split {
+  display: grid;
+  gap: 2rem;
+}
+
+@media (min-width: 960px) {
+  .project-pres__meteo-split {
+    grid-template-columns: minmax(200px, 260px) minmax(0, 1fr);
+    align-items: start;
+    gap: 2.5rem 3rem;
+  }
+}
+
+.project-pres__meteo-icon-wall {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.65rem;
+  padding: 1.25rem;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(160deg, rgba(37, 99, 235, 0.12), rgba(15, 23, 42, 0.5));
+  border: 1px solid rgba(56, 189, 248, 0.2);
+}
+
+.project-pres__meteo-icon-wall span {
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: rgba(15, 23, 42, 0.45);
+  border: 1px solid rgba(148, 163, 184, 0.15);
+  color: rgba(56, 189, 248, 0.65);
+  font-size: 1.15rem;
+  transition:
+    color 0.2s ease,
+    transform 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.project-pres__meteo-icon-wall span:hover {
+  color: #38bdf8;
+  transform: scale(1.08);
+  border-color: rgba(56, 189, 248, 0.4);
+}
+
+.project-pres__meteo-bento-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 0.65rem;
+  font-size: 1.1rem;
+  color: #e0f2fe;
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.5), rgba(14, 165, 233, 0.35));
+  border: 1px solid rgba(56, 189, 248, 0.3);
+}
+
+.project-pres__meteo-steps {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (min-width: 900px) {
+  .project-pres__meteo-steps {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.project-pres__meteo-step {
+  padding: 1.35rem 1.15rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-elevated);
+  transition:
+    transform 0.22s ease,
+    border-color 0.22s ease;
+}
+
+.project-pres__meteo-step:hover {
+  transform: translateY(-4px);
+  border-color: rgba(56, 189, 248, 0.35);
+}
+
+.project-pres__meteo-step-num {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--color-accent);
+  margin-bottom: 0.5rem;
+}
+
+.project-pres__meteo-step i {
+  font-size: 1.5rem;
+  color: var(--color-accent);
+  margin-bottom: 0.65rem;
+  display: block;
+}
+
+.project-pres__meteo-step h3 {
+  margin: 0 0 0.45rem;
+  font-size: 0.98rem;
+}
+
+.project-pres__meteo-step p {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--color-text-muted);
+  line-height: 1.55;
+}
+
+.project-pres__meteo-tech-grid {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+@media (min-width: 720px) {
+  .project-pres__meteo-tech-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.project-pres__meteo-tech-card {
+  padding: 1.35rem 1.2rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(56, 189, 248, 0.18);
+  background: linear-gradient(165deg, var(--color-surface-soft), rgba(37, 99, 235, 0.06));
+}
+
+.project-pres__meteo-tech-card i {
+  font-size: 1.45rem;
+  color: var(--color-accent);
+  margin-bottom: 0.65rem;
+}
+
+.project-pres__meteo-tech-card h3 {
+  margin: 0 0 0.45rem;
+  font-size: 0.98rem;
+}
+
+.project-pres__meteo-tech-card p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--color-text-muted);
+  line-height: 1.55;
+}
+
+.project-pres__meteo-code-shell {
+  margin-top: 1.5rem;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  background: rgba(15, 23, 42, 0.5);
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.4);
+}
+
+.project-pres__meteo-code-shell .project-code {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.project-pres__meteo-code-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.55rem 1rem;
+  background: rgba(15, 23, 42, 0.75);
+  border-bottom: 1px solid rgba(56, 189, 248, 0.15);
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+}
+
+.project-pres__meteo-code-bar i {
+  color: var(--color-accent);
+}
+
+.project-pres__meteo-demo-grid {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+
+@media (min-width: 720px) {
+  .project-pres__meteo-demo-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.project-pres__meteo-panel {
+  padding: 1.5rem 1.35rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  position: relative;
+  overflow: hidden;
+}
+
+.project-pres__meteo-panel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #2563eb, #38bdf8, #0ea5e9);
+}
+
+.project-pres__meteo-panel h3 {
+  margin: 0 0 0.65rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.05rem;
+}
+
+.project-pres__meteo-panel h3 i {
+  color: var(--color-accent);
+}
+
+.project-pres__meteo-cta-pro {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  padding: 2.5rem min(2rem, 5vw);
+  text-align: center;
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  background:
+    radial-gradient(ellipse 80% 120% at 20% 20%, rgba(56, 189, 248, 0.2), transparent 50%),
+    radial-gradient(ellipse 60% 80% at 90% 80%, rgba(37, 99, 235, 0.25), transparent 45%),
+    linear-gradient(165deg, rgba(15, 23, 42, 0.95), rgba(30, 58, 138, 0.35));
+  box-shadow: 0 28px 70px rgba(15, 23, 42, 0.55);
+}
+
+.project-pres__meteo-cta-pro::after {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.06) 0%, transparent 55%);
+  pointer-events: none;
+}
+
+.project-pres__meteo-cta-pro h2,
+.project-pres__meteo-cta-pro p,
+.project-pres__meteo-cta-pro .project-pres__actions {
+  position: relative;
+  z-index: 1;
+}
+
+.project-pres__meteo-cta-icons {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.project-pres__meteo-cta-icons i {
+  font-size: 1.5rem;
+  color: rgba(56, 189, 248, 0.85);
+  filter: drop-shadow(0 0 14px rgba(56, 189, 248, 0.35));
+}
+
+/* ---------- Mode clair — page Météo (lisibilité & cohérence) ---------- */
+
+:root[data-theme="light"] .project-pres__stats--meteo-pro {
+  background:
+    radial-gradient(ellipse 90% 80% at 50% 0%, rgba(56, 189, 248, 0.14), transparent 55%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.4), rgba(241, 245, 249, 0.95));
+  border-block-color: rgba(37, 99, 235, 0.12);
+}
+
+:root[data-theme="light"] .project-pres__stat--pro {
+  background: linear-gradient(165deg, #ffffff 0%, #f0f9ff 55%, #e0f2fe 100%);
+  border-color: rgba(37, 99, 235, 0.14);
+  box-shadow:
+    0 4px 6px rgba(15, 23, 42, 0.04),
+    0 12px 32px rgba(37, 99, 235, 0.08);
+}
+
+:root[data-theme="light"] .project-pres__stat--pro .project-pres__stat-icon {
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.22);
+}
+
+:root[data-theme="light"] .project-pres__stat--pro .project-pres__stat-num {
+  background: linear-gradient(120deg, #0369a1, #2563eb);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+:root[data-theme="light"] .project-pres__stat--pro .project-pres__stat-label {
+  color: #475569;
+}
+
+:root[data-theme="light"] .project-pres__meteo-icon-wall {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.98), rgba(224, 242, 254, 0.75));
+  border-color: rgba(37, 99, 235, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+:root[data-theme="light"] .project-pres__meteo-icon-wall span {
+  background: #ffffff;
+  border-color: rgba(37, 99, 235, 0.12);
+  color: #0284c7;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+}
+
+:root[data-theme="light"] .project-pres__meteo-icon-wall span:hover {
+  color: #0369a1;
+  border-color: rgba(56, 189, 248, 0.45);
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.12);
+}
+
+:root[data-theme="light"] .project-pres__meteo-bento-icon {
+  color: #0369a1;
+  background: linear-gradient(135deg, rgba(224, 242, 254, 0.98), rgba(186, 230, 253, 0.65));
+  border-color: rgba(37, 99, 235, 0.18);
+}
+
+:root[data-theme="light"] .project-pres__meteo-code-shell {
+  border-color: rgba(37, 99, 235, 0.16);
+  background: #ffffff;
+  box-shadow: 0 12px 40px rgba(15, 23, 42, 0.07);
+}
+
+:root[data-theme="light"] .project-pres__meteo-code-shell .project-pres__meteo-code-bar {
+  background: #f1f5f9;
+  border-bottom-color: rgba(37, 99, 235, 0.12);
+  color: #475569;
+}
+
+:root[data-theme="light"] .project-pres__meteo-code-shell .project-pres__meteo-code-bar i {
+  color: #0284c7;
+}
+
+:root[data-theme="light"] .project-pres__meteo-code-shell .project-code {
+  background: #f8fafc;
+  color: #0f172a;
+  border: 0;
+}
+
+:root[data-theme="light"] .project-pres__meteo-code-shell .project-code__label {
+  color: #64748b;
+}
+
+:root[data-theme="light"] .project-pres__meteo-code-shell .project-code pre {
+  color: #0f172a;
+}
+
+:root[data-theme="light"] .project-pres__meteo-cta-pro {
+  border-color: rgba(37, 99, 235, 0.18);
+  background:
+    radial-gradient(ellipse 80% 120% at 20% 20%, rgba(56, 189, 248, 0.18), transparent 52%),
+    radial-gradient(ellipse 60% 80% at 90% 80%, rgba(37, 99, 235, 0.1), transparent 48%),
+    linear-gradient(165deg, #f8fafc 0%, #eff6ff 45%, #e0f2fe 100%);
+  box-shadow: 0 16px 44px rgba(15, 23, 42, 0.08);
+}
+
+:root[data-theme="light"] .project-pres__meteo-cta-pro::after {
+  opacity: 0.5;
+}
+
+:root[data-theme="light"] .project-pres__meteo-cta-pro h2 {
+  color: #0f172a;
+}
+
+:root[data-theme="light"] .project-pres__meteo-cta-pro p {
+  color: #475569;
+}
+
+:root[data-theme="light"] .project-pres__meteo-cta-icons i {
+  color: #0284c7;
+  filter: none;
+  opacity: 0.92;
+}
+
+:root[data-theme="light"] .project-pres__meteo-cta-pro .btn--primary {
+  box-shadow: 0 10px 26px rgba(37, 99, 235, 0.22);
+}
+
+:root[data-theme="light"] .project-pres__meteo-cta-pro .btn--ghost {
+  background: #ffffff;
+  border-color: rgba(37, 99, 235, 0.28);
+  color: #0f172a;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+}
+
+:root[data-theme="light"] .project-pres__meteo-cta-pro .btn--ghost:hover {
+  border-color: rgba(37, 99, 235, 0.45);
+  background: #f8fafc;
+}
+
+:root[data-theme="light"] .project-pres__meteo-step {
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.07);
+}
+
+/* Guide installation — page Application Météo */
+.project-pres__meteo-guide-steps {
+  margin: 1.5rem 0 2rem;
+  padding-left: 1.35rem;
+  max-width: min(72ch, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+  list-style: decimal;
+}
+
+.project-pres__meteo-guide-steps > li {
+  padding-left: 0.35rem;
+}
+
+.project-pres__meteo-guide-steps > li::marker {
+  font-weight: 700;
+  color: var(--color-accent);
+}
+
+.project-pres__terminal {
+  margin: 0.55rem 0 0;
+  padding: 0.9rem 1.1rem;
+  border-radius: var(--radius-md);
+  background: rgba(2, 6, 23, 0.75);
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  overflow-x: auto;
+  color: #e2e8f0;
+}
+
+:root[data-theme="light"] .project-pres__terminal {
+  background: #f1f5f9;
+  border-color: rgba(37, 99, 235, 0.2);
+  color: #0f172a;
+}
+
+.project-pres__guide-hint {
+  display: block;
+  margin-top: 0.5rem;
+  font-size: 0.86rem;
+  color: var(--color-text-muted);
+  line-height: 1.45;
+}
+
+.project-pres__guide-warn {
+  margin: 0.85rem 0 0;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(251, 191, 36, 0.35);
+  background: rgba(251, 191, 36, 0.08);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.project-pres__guide-warn i {
+  color: #fbbf24;
+  margin-right: 0.4rem;
+}
+
+.project-pres__guide-sublist {
+  margin: 0.6rem 0 0;
+  padding-left: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  font-size: 0.95rem;
+}
+
+.project-pres__guide-sublist a {
+  color: var(--color-accent);
+}
+
+.project-pres__meteo-demo-grid--guide {
+  margin-top: 2rem;
+}
+
+.project-pres__actions--stack {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.project-pres__actions--stack .btn {
+  justify-content: center;
+}
+
+@media (max-width: 899px) {
+  .project-pres__hero-layout--meteo {
+    grid-template-columns: 1fr;
+  }
+
+  .project-pres__meteo-icon-wall {
+    max-width: 280px;
+    margin-inline: auto;
+  }
+}
+
+/* =========================================================
+   Pages présentation — identité unique par projet
+   (disposition TOC, calques hero, animations — inspiré Météo)
+   ========================================================= */
+
+/* --- Météo : halo animé hero (exclusif) --- */
+.project-pres--meteo-page .project-pres__hero--meteo {
+  position: relative;
+}
+
+.project-pres--meteo-page .project-pres__hero--meteo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 100% 80% at 50% -20%, rgba(56, 189, 248, 0.12), transparent 45%),
+    radial-gradient(ellipse 60% 40% at 100% 50%, rgba(37, 99, 235, 0.08), transparent 50%);
+  animation: pres-meteo-hero-breathe 10s ease-in-out infinite;
+}
+
+@keyframes pres-meteo-hero-breathe {
+  0%,
+  100% {
+    opacity: 0.85;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* --- ML : réseau neuronal + TOC « nœuds » + anneau 3D --- */
+.project-pres--ml-page .project-pres__hero--ml {
+  position: relative;
+}
+
+.project-pres__hero-net--ml {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.35;
+  background-image:
+    linear-gradient(rgba(129, 140, 248, 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(129, 140, 248, 0.12) 1px, transparent 1px);
+  background-size: 28px 28px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 20%, transparent 70%);
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 20%, transparent 70%);
+  animation: pres-ml-net-drift 22s linear infinite;
+}
+
+@keyframes pres-ml-net-drift {
+  to {
+    background-position: 28px 28px;
+  }
+}
+
+.project-pres--ml-page .project-pres__three-host {
+  position: relative;
+  box-shadow:
+    0 0 0 1px rgba(129, 140, 248, 0.35),
+    0 0 40px rgba(129, 140, 248, 0.15),
+    inset 0 0 60px rgba(99, 102, 241, 0.08);
+}
+
+.project-pres--ml-page .project-pres__three-host::after {
+  content: "";
+  position: absolute;
+  inset: -8%;
+  border-radius: 50%;
+  border: 1px dashed rgba(167, 139, 250, 0.35);
+  animation: pres-ml-orbit-spin 24s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes pres-ml-orbit-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.project-pres__toc--ml {
+  justify-content: center;
+  gap: 0.5rem 0.65rem;
+}
+
+.project-pres__toc--ml .project-pres__toc-label {
+  flex-basis: 100%;
+  text-align: center;
+  margin-right: 0;
+  margin-bottom: 0.15rem;
+}
+
+.project-pres__toc--ml a {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 5.75rem;
+  padding: 0.55rem 0.65rem 0.6rem;
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(129, 140, 248, 0.12), rgba(15, 23, 42, 0.35));
+  border: 1px solid rgba(129, 140, 248, 0.28);
+  font-size: 0.78rem;
+  text-align: center;
+  line-height: 1.25;
+}
+
+.project-pres__toc--ml a i {
+  font-size: 1.05rem;
+  color: #a78bfa;
+  opacity: 0.95;
+}
+
+.project-pres__toc--ml a:hover {
+  border-color: rgba(167, 139, 250, 0.55);
+  box-shadow: 0 0 24px rgba(129, 140, 248, 0.25);
+  transform: translateY(-2px);
+}
+
+:root[data-theme="light"] .project-pres__toc--ml a {
+  background: linear-gradient(180deg, rgba(238, 242, 255, 0.95), #ffffff);
+  border-color: rgba(79, 70, 229, 0.2);
+}
+
+/* --- Radar : barre type HUD + balayage --- */
+.project-pres--radar-page .project-pres__hero--radar {
+  position: relative;
+}
+
+.project-pres__hero-scan--radar {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.project-pres__hero-scan--radar::after {
+  content: "";
+  position: absolute;
+  left: -50%;
+  top: -40%;
+  width: 40%;
+  height: 180%;
+  background: linear-gradient(
+    105deg,
+    transparent 0%,
+    rgba(45, 212, 191, 0.07) 45%,
+    rgba(52, 211, 153, 0.12) 50%,
+    rgba(45, 212, 191, 0.07) 55%,
+    transparent 100%
+  );
+  animation: pres-radar-sweep 5.5s ease-in-out infinite;
+}
+
+@keyframes pres-radar-sweep {
+  0% {
+    transform: translateX(-20%) rotate(8deg);
+    opacity: 0.4;
+  }
+  50% {
+    transform: translateX(220%) rotate(8deg);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateX(-20%) rotate(8deg);
+    opacity: 0.4;
+  }
+}
+
+/* Bandeau sous-hero Radar — même logique que .project-pres__meteo-kicker (continuité portfolio) */
+.project-pres__radar-kicker {
+  position: relative;
+  z-index: 1;
+  width: min(1120px, 100% - 2.5rem);
+  margin: 0 auto;
+  padding: 0.35rem min(3rem, 5vw) 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+
+.project-pres__radar-kicker i {
+  color: var(--color-accent);
+  font-size: 1.05rem;
+  opacity: 0.95;
+}
+
+:root[data-theme="light"] .project-pres__radar-kicker i {
+  color: var(--color-primary);
+}
+
+/* TOC Radar : comme Météo / ISS — pas de « pilule » sombre ; liens pill sur fond = barre sticky globale */
+.project-pres__toc--radar {
+  justify-content: center;
+  gap: 0.45rem 0.55rem;
+}
+
+.project-pres__toc--radar .project-pres__toc-label {
+  flex-basis: 100%;
+  text-align: center;
+  margin-right: 0;
+  margin-bottom: 0.12rem;
+  font-size: 0.76rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.project-pres__toc--radar a {
+  display: inline-flex;
+  align-items: center;
+  border-radius: var(--radius-full);
+  padding: 0.38rem 0.88rem;
+  border: 1px solid rgba(56, 189, 248, 0.32);
+  background: color-mix(in srgb, var(--color-primary) 14%, transparent);
+  color: var(--color-text-muted);
+  text-decoration: none;
+  font-size: 0.82rem;
+  transition:
+    color var(--transition-fast),
+    background var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.project-pres__toc--radar a i {
+  margin-right: 0.35rem;
+  color: var(--color-accent);
+  font-size: 0.84rem;
+  opacity: 0.95;
+}
+
+.project-pres__toc--radar a:hover {
+  color: var(--color-text);
+  background: var(--pp-soft);
+  border-color: var(--pp-ring);
+}
+
+:root[data-theme="light"] .project-pres__toc--radar a {
+  border-color: rgba(37, 99, 235, 0.22);
+  background: rgba(37, 99, 235, 0.06);
+  color: #64748b;
+}
+
+:root[data-theme="light"] .project-pres__toc--radar a i {
+  color: #1d4ed8;
+}
+
+:root[data-theme="light"] .project-pres__toc--radar a:hover {
+  background: rgba(37, 99, 235, 0.1);
+  border-color: rgba(29, 78, 216, 0.32);
+  color: #0f172a;
+}
+
+:root[data-theme="light"] .project-pres__toc--radar a:hover i {
+  color: #1d4ed8;
+}
+
+/* Balayage hero Radar — mode clair : tons bleu portfolio */
+:root[data-theme="light"] .project-pres__hero-scan--radar::after {
+  background: linear-gradient(
+    105deg,
+    transparent 0%,
+    rgba(37, 99, 235, 0.05) 45%,
+    rgba(56, 189, 248, 0.1) 50%,
+    rgba(37, 99, 235, 0.05) 55%,
+    transparent 100%
+  );
+}
+
+/* --- Shoes : vitrine + TOC « étagère » --- */
+.project-pres--shoes-page .project-pres__hero--shoes {
+  position: relative;
+}
+
+.project-pres__hero-spot--shoes {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 50% 45% at 75% 30%,
+    rgba(244, 114, 182, 0.14),
+    transparent 55%
+  );
+  animation: pres-shoes-spot 8s ease-in-out infinite alternate;
+}
+
+@keyframes pres-shoes-spot {
+  0% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+.project-pres--shoes-page .project-pres__stack-3d {
+  animation: pres-shoes-stack 5s ease-in-out infinite;
+}
+
+@keyframes pres-shoes-stack {
+  0%,
+  100% {
+    transform: perspective(880px) rotateX(10deg) rotateY(-12deg) translateY(0);
+  }
+  50% {
+    transform: perspective(880px) rotateX(12deg) rotateY(-10deg) translateY(-6px);
+  }
+}
+
+.project-pres__toc--shoes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 0.5rem 0.65rem;
+  align-items: stretch;
+}
+
+.project-pres__toc--shoes .project-pres__toc-label {
+  grid-column: 1 / -1;
+  margin-bottom: 0.15rem;
+}
+
+.project-pres__toc--shoes a {
+  position: relative;
+  padding: 0.55rem 0.75rem;
+  border-radius: 12px;
+  border: 1px solid rgba(244, 114, 182, 0.28);
+  background: linear-gradient(135deg, rgba(244, 114, 182, 0.08), rgba(129, 140, 248, 0.06));
+  text-align: left;
+  padding-left: 2.25rem;
+}
+
+.project-pres__toc--shoes a i {
+  position: absolute;
+  left: 0.65rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #f472b6;
+  font-size: 0.95rem;
+}
+
+.project-pres__toc--shoes > a:nth-of-type(even) {
+  transform: translateY(5px);
+}
+
+.project-pres__toc--shoes a:hover {
+  border-color: rgba(244, 114, 182, 0.5);
+  z-index: 1;
+}
+
+:root[data-theme="light"] .project-pres__toc--shoes a {
+  background: #ffffff;
+  border-color: rgba(219, 39, 119, 0.2);
+}
+
+/* --- Mobilier : plan / blueprint --- */
+.project-pres--mobilier-page .project-pres__hero--mobilier {
+  position: relative;
+}
+
+.project-pres__hero-blueprint--mobilier {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.22;
+  background-image:
+    linear-gradient(rgba(217, 119, 6, 0.35) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(217, 119, 6, 0.35) 1px, transparent 1px);
+  background-size: 40px 40px;
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 40% 35%, #000 15%, transparent 70%);
+  mask-image: radial-gradient(ellipse 85% 75% at 40% 35%, #000 15%, transparent 70%);
+}
+
+.project-pres__toc--mobilier {
+  font-family: ui-monospace, Menlo, Monaco, Consolas, monospace;
+  border: 1px dashed rgba(217, 119, 6, 0.45);
+  border-radius: 4px;
+  padding: 0.65rem 0.85rem;
+  background: rgba(15, 23, 42, 0.45);
+  gap: 0.4rem 0.55rem;
+}
+
+.project-pres__toc--mobilier .project-pres__toc-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(251, 191, 36, 0.85);
+}
+
+.project-pres__toc--mobilier a {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 2px;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  padding: 0.35rem 0.65rem;
+}
+
+.project-pres__toc--mobilier a i {
+  margin-right: 0.4rem;
+  color: #fbbf24;
+  font-size: 0.8rem;
+}
+
+.project-pres__toc--mobilier a:hover {
+  background: rgba(217, 119, 6, 0.12);
+  border-color: rgba(251, 191, 36, 0.35);
+}
+
+:root[data-theme="light"] .project-pres__toc--mobilier {
+  background: rgba(255, 251, 235, 0.85);
+  border-color: rgba(180, 83, 9, 0.25);
+}
+
+/* --- Lafleur : pétales / organic TOC --- */
+.project-pres--lafleur-page .project-pres__hero--lafleur {
+  position: relative;
+}
+
+.project-pres__hero-petals--lafleur {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.project-pres__hero-petals--lafleur span {
+  position: absolute;
+  width: 14px;
+  height: 22px;
+  border-radius: 50% 50% 50% 0;
+  background: linear-gradient(160deg, rgba(236, 72, 153, 0.35), rgba(34, 197, 94, 0.2));
+  animation: pres-lafleur-petal 12s ease-in-out infinite;
+  opacity: 0.65;
+}
+
+.project-pres__hero-petals--lafleur span:nth-child(1) {
+  left: 12%;
+  top: 18%;
+  animation-delay: 0s;
+}
+
+.project-pres__hero-petals--lafleur span:nth-child(2) {
+  right: 18%;
+  top: 28%;
+  animation-delay: -3s;
+}
+
+.project-pres__hero-petals--lafleur span:nth-child(3) {
+  left: 22%;
+  bottom: 22%;
+  animation-delay: -6s;
+}
+
+.project-pres__hero-petals--lafleur span:nth-child(4) {
+  right: 10%;
+  bottom: 15%;
+  animation-delay: -9s;
+}
+
+@keyframes pres-lafleur-petal {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(-15deg);
+  }
+  50% {
+    transform: translate(12px, -18px) rotate(25deg);
+  }
+}
+
+.project-pres__toc--lafleur {
+  justify-content: center;
+  gap: 0.55rem;
+}
+
+.project-pres__toc--lafleur .project-pres__toc-label {
+  flex-basis: 100%;
+  text-align: center;
+  margin-right: 0;
+  margin-bottom: 0.15rem;
+}
+
+.project-pres__toc--lafleur a {
+  border-radius: 999px 999px 999px 4px;
+  padding: 0.45rem 1rem 0.5rem;
+  border: 1px solid rgba(34, 197, 94, 0.35);
+  background: linear-gradient(135deg, rgba(34, 197, 94, 0.1), rgba(236, 72, 153, 0.08));
+  transform: rotate(-1deg);
+}
+
+.project-pres__toc--lafleur a:nth-of-type(even) {
+  border-radius: 999px 4px 999px 999px;
+  transform: rotate(1.5deg);
+}
+
+.project-pres__toc--lafleur a i {
+  margin-right: 0.35rem;
+  color: #22c55e;
+  font-size: 0.85rem;
+}
+
+.project-pres__toc--lafleur a:hover {
+  transform: rotate(0deg) scale(1.02);
+  border-color: rgba(236, 72, 153, 0.45);
+}
+
+:root[data-theme="light"] .project-pres__toc--lafleur a {
+  background: #ffffff;
+  border-color: rgba(22, 163, 74, 0.28);
+}
+
+/* --- ISS : espace · orbite · TOC « télémétrie » --- */
+.project-pres--iss-page .project-pres__hero--iss {
+  position: relative;
+}
+
+.project-pres__hero-stars--iss {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.55;
+  background-image:
+    radial-gradient(1px 1px at 8% 12%, rgba(255, 255, 255, 0.55) 50%, transparent 52%),
+    radial-gradient(1px 1px at 22% 38%, rgba(255, 255, 255, 0.35) 50%, transparent 52%),
+    radial-gradient(1px 1px at 44% 18%, rgba(255, 255, 255, 0.45) 50%, transparent 52%),
+    radial-gradient(1px 1px at 62% 44%, rgba(255, 255, 255, 0.3) 50%, transparent 52%),
+    radial-gradient(1px 1px at 78% 22%, rgba(255, 255, 255, 0.5) 50%, transparent 52%),
+    radial-gradient(1px 1px at 88% 58%, rgba(255, 255, 255, 0.35) 50%, transparent 52%),
+    radial-gradient(1px 1px at 15% 72%, rgba(255, 255, 255, 0.4) 50%, transparent 52%),
+    radial-gradient(1px 1px at 35% 88%, rgba(255, 255, 255, 0.32) 50%, transparent 52%),
+    radial-gradient(1px 1px at 70% 82%, rgba(255, 255, 255, 0.38) 50%, transparent 52%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 40%, #000 25%, transparent 75%);
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 40%, #000 25%, transparent 75%);
+}
+
+.project-pres__viz-iss {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 260px;
+}
+
+.project-pres__iss-orbit-scene {
+  position: relative;
+  width: min(240px, 70vw);
+  height: min(240px, 70vw);
+  margin-inline: auto;
+}
+
+.project-pres__iss-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px dashed rgba(34, 211, 238, 0.45);
+  box-shadow: 0 0 24px rgba(168, 85, 247, 0.12);
+  animation: pres-iss-orbit-spin 22s linear infinite;
+}
+
+.project-pres__iss-ring--1 {
+  inset: 0;
+}
+
+.project-pres__iss-ring--2 {
+  inset: 1.5rem;
+  border-color: rgba(168, 85, 247, 0.35);
+  animation-duration: 32s;
+  animation-direction: reverse;
+}
+
+.project-pres__iss-ring--3 {
+  inset: 3rem;
+  border-color: rgba(56, 189, 248, 0.22);
+  animation-duration: 44s;
+}
+
+.project-pres__iss-core {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-size: clamp(2.25rem, 5vw, 2.85rem);
+  color: #22d3ee;
+  text-shadow: 0 0 28px rgba(34, 211, 238, 0.45);
+  z-index: 2;
+}
+
+.project-pres__iss-core i {
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.35));
+}
+
+@keyframes pres-iss-orbit-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.project-pres__toc--iss {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
+  gap: 0.45rem 0.6rem;
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  border: 1px solid rgba(34, 211, 238, 0.28);
+  background: rgba(15, 23, 42, 0.55);
+  font-family: ui-monospace, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.76rem;
+}
+
+.project-pres__toc--iss .project-pres__toc-label {
+  grid-column: 1 / -1;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(34, 211, 238, 0.75);
+  margin-bottom: 0.2rem;
+}
+
+.project-pres__toc--iss a {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.55rem;
+  border-radius: 6px;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  background: rgba(2, 6, 23, 0.35);
+  color: var(--color-text-muted);
+}
+
+.project-pres__toc--iss a i {
+  color: #22d3ee;
+  font-size: 0.8rem;
+  opacity: 0.9;
+}
+
+.project-pres__toc--iss a:hover {
+  border-color: rgba(168, 85, 247, 0.45);
+  background: rgba(34, 211, 238, 0.08);
+  color: var(--color-text);
+}
+
+:root[data-theme="light"] .project-pres__toc--iss {
+  background: rgba(255, 255, 255, 0.92);
+  border-color: rgba(8, 145, 178, 0.22);
+}
+
+:root[data-theme="light"] .project-pres__toc--iss a {
+  background: #f8fafc;
+  border-color: rgba(148, 163, 184, 0.25);
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .project-pres__weather-sun,
+  .project-pres__weather-sun::after,
+  .project-pres__weather-cloud--1,
+  .project-pres__weather-cloud--2,
+  .project-pres__weather-cloud--3,
+  .project-pres__weather-cloud--bolt,
+  .project-pres__weather-wind path,
+  .project-pres__radar-sweep,
+  .project-pres__radar-blips span,
+  .project-pres__stack-3d,
+  .project-pres--meteo-page .project-pres__hero--meteo::before,
+  .project-pres__hero-net--ml,
+  .project-pres--ml-page .project-pres__three-host::after,
+  .project-pres__hero-scan--radar::after,
+  .project-pres__hero-spot--shoes,
+  .project-pres--shoes-page .project-pres__stack-3d,
+  .project-pres__hero-petals--lafleur span,
+  .project-pres__iss-ring--1,
+  .project-pres__iss-ring--2,
+  .project-pres__iss-ring--3,
+  .project-pres__hero-bg,
+  .project-pres__badge-dot,
+  [data-reveal] {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .project-pres__weather-cloud--bolt {
+    opacity: 0.85;
+  }
+
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+
+  .project-pres__blob {
+    transition: none;
+  }
+}
+

@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Présentation Sio Shoes (KmshoesVF) — Symfony 7, panier session, Stripe Checkout, back-office, BTS SIO SLAM."
+    />
+    <title>Sio Shoes — Présentation — Samuel Ikenge</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="stylesheet" href="../../../../css/styles.css" media="screen" />
+    <link rel="stylesheet" href="../../../../css/project-presentation.css" media="screen" />
+  </head>
+  <body class="project-pres-body">
+    <header class="site-header" id="top">
+      <nav class="navbar" aria-label="Navigation principale">
+        <a href="../../../../index.html#accueil" class="navbar__brand">
+          <span class="navbar__logo navbar__logo--photo" aria-hidden="true">
+            <img
+              class="navbar__avatar-img"
+              src="../../../../assets/navbar-portrait.jpg"
+              alt=""
+              width="36"
+              height="36"
+              decoding="async"
+            />
+          </span>
+          <span class="navbar__title">
+            Samuel Ikenge
+            <span class="navbar__subtitle">BTS SIO SLAM</span>
+          </span>
+        </a>
+        <button
+          class="navbar__toggle"
+          aria-label="Ouvrir le menu"
+          aria-expanded="false"
+          aria-controls="navbar-menu"
+        >
+          <span></span><span></span><span></span>
+        </button>
+        <ul class="navbar__menu" id="navbar-menu">
+          <li><a href="../../../../index.html#accueil">Accueil</a></li>
+          <li><a href="../../../../index.html#parcours">Parcours</a></li>
+          <li><a href="../../../../index.html#competences">Compétences</a></li>
+          <li><a href="../../../../index.html#veille">Veille technologique</a></li>
+          <li><a href="../../../../index.html#certification">Épreuve E5</a></li>
+          <li><a href="../../../../index.html#projets">Projets</a></li>
+          <li><a href="../../../../index.html#contact">Contact</a></li>
+        </ul>
+        <button
+          class="theme-switch"
+          type="button"
+          aria-label="Changer de thème (clair / sombre)"
+        >
+          <span class="theme-switch__icon" aria-hidden="true">
+            <i class="fa-solid fa-moon theme-switch__icon--moon"></i>
+            <i class="fa-solid fa-sun theme-switch__icon--sun"></i>
+          </span>
+        </button>
+      </nav>
+    </header>
+
+    <main class="project-pres project-pres--shoes-page" data-project-pres="shoes">
+      <section class="project-pres__hero project-pres__hero--shoes" aria-labelledby="pres-shoes-title">
+        <div class="project-pres__hero-bg" aria-hidden="true"></div>
+        <div class="project-pres__hero-spot--shoes" aria-hidden="true"></div>
+        <div class="project-pres__hero-decor" aria-hidden="true">
+          <span class="project-pres__blob project-pres__blob--1"></span>
+          <span class="project-pres__blob project-pres__blob--2"></span>
+        </div>
+        <div class="container project-pres__hero-layout">
+          <div class="project-pres__hero-copy" data-reveal>
+            <p class="project-pres__badge">
+              <span class="project-pres__badge-dot" aria-hidden="true"></span>
+              Symfony 7 · PHP 8.2+ · Doctrine · Stripe · KnpPaginator
+            </p>
+            <h1 id="pres-shoes-title" class="project-pres__title">Sio Shoes — vitrine e-commerce</h1>
+            <p class="project-pres__lead">
+              Application Symfony dans le dossier <strong>KmshoesVF</strong> : vitrine paginée, recherche,
+              filtres par catégorie et sous-catégorie, panier en session, commande avec
+              <strong>Stripe Checkout</strong> et back-office séparé (<code>/editor</code> pour les
+              produits, <code>/admin</code> pour les catégories). L’identité visuelle reprend le
+              <strong>bleu portfolio</strong> avec des touches <strong>rose &amp; indigo</strong> pour
+              l’univers boutique.
+            </p>
+            <div class="project-pres__actions">
+              <a href="../public/index.php" class="btn btn--primary">
+                <i class="fa-solid fa-store"></i>
+                Entrée application (PHP)
+              </a>
+              <a href="../../../../index.html#projets" class="btn btn--ghost">
+                <i class="fa-solid fa-arrow-left"></i>
+                Retour aux projets
+              </a>
+            </div>
+            <p class="project-note project-pres__note-tight">
+              Le lien ci-dessus suppose un serveur web configuré pour Symfony (par ex.
+              <code>symfony server:start</code> ou équivalent depuis le dossier
+              <code>KmshoesVF</code>). Sans serveur, le fichier ne pourra pas s’exécuter.
+            </p>
+            <div class="project-chip-row" aria-label="Périmètre">
+              <span class="project-chip">Session panier</span>
+              <span class="project-chip">ROLE_EDITOR / ROLE_ADMIN</span>
+              <span class="project-chip">Dompdf (doc PDF)</span>
+              <span class="project-chip">Import données démo</span>
+            </div>
+          </div>
+          <div class="project-pres__hero-aside" data-reveal data-reveal-delay="110">
+            <div class="project-pres__viz-shoes" aria-hidden="true">
+              <div class="project-pres__stack-3d">
+                <div class="project-pres__stack-face"></div>
+                <div class="project-pres__stack-face"></div>
+                <div class="project-pres__stack-face"></div>
+                <span class="project-pres__stack-icon"><i class="fa-solid fa-shoe-prints"></i></span>
+              </div>
+            </div>
+            <p class="project-pres__viz-caption">Bloc « vitrine » en perspective — comme une stack produit</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="project-pres__stats" data-reveal data-reveal-delay="40">
+        <div class="project-pres__stat">
+          <span class="project-pres__stat-num" data-count-to="12">0</span>
+          <span class="project-pres__stat-label">Produits par page (pagination accueil &amp; filtres)</span>
+        </div>
+        <div class="project-pres__stat">
+          <span class="project-pres__stat-num" data-count-to="100">0</span>
+          <span class="project-pres__stat-label">Seuil (€) pour la livraison offerte au checkout</span>
+        </div>
+        <div class="project-pres__stat">
+          <span class="project-pres__stat-num" data-count-to="5">0</span>
+          <span class="project-pres__stat-label">Statuts de commande (pending → paid, …)</span>
+        </div>
+        <div class="project-pres__stat">
+          <span class="project-pres__stat-num" data-count-to="2">0</span>
+          <span class="project-pres__stat-label">Zones back-office (/editor · /admin)</span>
+        </div>
+      </div>
+
+      <nav class="project-pres__toc-wrap" aria-label="Sous-navigation de la page">
+        <div class="project-pres__toc project-pres__toc--shoes">
+          <span class="project-pres__toc-label">Parcourir :</span>
+          <a href="#fonctionnel"><i class="fa-solid fa-list-check" aria-hidden="true"></i> Fonctionnel</a>
+          <a href="#structure"><i class="fa-solid fa-folder-tree" aria-hidden="true"></i> Dépôt</a>
+          <a href="#modele"><i class="fa-solid fa-cubes" aria-hidden="true"></i> Modèle</a>
+          <a href="#code"><i class="fa-solid fa-code" aria-hidden="true"></i> Code</a>
+          <a href="#ux"><i class="fa-solid fa-palette" aria-hidden="true"></i> UX</a>
+          <a href="#lancement"><i class="fa-solid fa-rocket" aria-hidden="true"></i> Lancement</a>
+        </div>
+      </nav>
+
+      <section id="fonctionnel" class="project-pres__section project-pres__section--alt project-pres__section--rich">
+        <div class="container" data-reveal>
+          <div class="project-pres__section-head">
+            <div class="project-pres__section-line" aria-hidden="true"></div>
+            <h2>Fonctionnalités (parcours réel du code)</h2>
+          </div>
+          <p>
+            Le cœur du site est <code>HomeController</code> : accueil
+            paginé (12 articles), blocs « nouveautés » et « les plus vus », fiche produit avec
+            incrémentation des vues, filtres par catégorie ou sous-catégorie, et recherche par nom
+            (<code>/search?q=</code>). Le tout s’appuie sur les
+            repositories Doctrine et sur <strong>KnpPaginator</strong>.
+          </p>
+          <div class="project-pres__grid2">
+            <article class="card project-pres__tilt-card">
+              <h3 class="project-pres__card-title">
+                <i class="fa-solid fa-store project-pres__icon-accent"></i>
+                Vitrine &amp; recherche
+              </h3>
+              <p class="project-pres__card-text">
+                Liste paginée, recherche <code>ProductRepository::searchByName</code>, filtres
+                <code>filterByCategory</code> et par sous-catégorie — même gabarit Twig
+                <code>home/filter.html.twig</code> pour garder une UX homogène.
+              </p>
+            </article>
+            <article class="card project-pres__tilt-card">
+              <h3 class="project-pres__card-title">
+                <i class="fa-solid fa-cart-shopping project-pres__icon-accent"></i>
+                Panier (session)
+              </h3>
+              <p class="project-pres__card-text">
+                <code>CartService</code> stocke un tableau <code>productId =&gt; quantité</code> en
+                session (<code>cart</code>), recalcule le sous-total et borne les quantités au stock
+                disponible dans <code>getCartItems()</code>.
+              </p>
+            </article>
+            <article class="card project-pres__tilt-card">
+              <h3 class="project-pres__card-title">
+                <i class="fa-solid fa-credit-card project-pres__icon-accent"></i>
+                Checkout &amp; Stripe
+              </h3>
+              <p class="project-pres__card-text">
+                <code>/checkout</code> réservé aux utilisateurs connectés. Frais de port
+                <strong>5,90&nbsp;€</strong> sauf si le sous-total atteint <strong>100&nbsp;€</strong>.
+                Création d’une <code>Order</code> en <code>pending</code>, session Stripe Checkout,
+                puis passage à <code>paid</code> et décrément du stock au retour succès.
+              </p>
+            </article>
+            <article class="card project-pres__tilt-card">
+              <h3 class="project-pres__card-title">
+                <i class="fa-solid fa-user-lock project-pres__icon-accent"></i>
+                Comptes &amp; commandes
+              </h3>
+              <p class="project-pres__card-text">
+                Inscription, connexion Symfony Security, espace compte et historique des commandes
+                (<code>OrderController</code>). Le checkout redirige vers la connexion avec
+                <code>_target_path</code> pour reprendre le parcours.
+              </p>
+            </article>
+            <article class="card project-pres__tilt-card">
+              <h3 class="project-pres__card-title">
+                <i class="fa-solid fa-pen-ruler project-pres__icon-accent"></i>
+                Back-office
+              </h3>
+              <p class="project-pres__card-text">
+                Préfixe <code>editor/product</code> : CRUD produits, upload d’images, historique
+                d’ajouts de stock (<code>AddProductHistory</code>). Côté admin :
+                <code>/admin/category</code> et <code>admin/sub/category</code> pour l’arborescence
+                — droits <code>ROLE_EDITOR</code> (produits) et <code>ROLE_ADMIN</code> (catégories).
+              </p>
+            </article>
+            <article class="card project-pres__tilt-card">
+              <h3 class="project-pres__card-title">
+                <i class="fa-solid fa-wrench project-pres__icon-accent"></i>
+                Outils CLI
+              </h3>
+              <p class="project-pres__card-text">
+                Commandes Symfony : import de données démo, création d’un utilisateur admin, génération
+                d’une documentation PDF via <strong>Dompdf</strong>
+                (<code>app:generate-documentation-pdf</code> → <code>DOCUMENTATION.pdf</code>).
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="structure" class="project-pres__section project-pres__section--rich">
+        <div class="container" data-reveal data-reveal-delay="30">
+          <div class="project-pres__section-head">
+            <div class="project-pres__section-line" aria-hidden="true"></div>
+            <h2>Structure du dépôt KmshoesVF</h2>
+          </div>
+          <p>
+            Le projet suit l’arborescence Symfony standard : logique métier dans <code>src/</code>,
+            vues dans <code>templates/</code> (layouts réutilisables), point d’entrée web dans
+            <code>public/</code>, configuration et migrations à la racine du projet applicatif (un
+            niveau au-dessus du dossier <code>Presentation/</code> de cette page).
+          </p>
+          <div class="project-code" role="region" aria-label="Arborescence simplifiée" data-code-lang="plaintext">
+            <span class="project-code__label">Extraits de dossiers</span>
+            <pre>KmshoesVF/
+├── config/          # services, security, routes
+├── migrations/      # schéma Doctrine versionné
+├── public/          # index.php, assets, uploads/images
+├── src/
+│   ├── Controller/  # Home, Cart, Checkout, Product, Category, …
+│   ├── Entity/      # Product, Category, SubCategory, Order, OrderItem, User, …
+│   ├── Form/        # ProductType, CategoryType, RegistrationFormType, …
+│   ├── Repository/  # requêtes personnalisées (search, filtres, « plus vus »)
+│   └── Service/     # CartService, StripeService
+├── templates/
+│   ├── base.html.twig
+│   ├── home/, cart/, checkout/, layouts/
+│   └── …
+└── var/             # cache &amp; logs (dev)</pre>
+          </div>
+          <ul class="project-pres__list">
+            <li>
+              <strong>Routes publiques</strong> : <code>/</code>, fiche produit, filtres, recherche,
+              panier (<code>/cart</code>).
+            </li>
+            <li>
+              <strong>Checkout</strong> : préfixe <code>/checkout</code> — création de session Stripe
+              en POST sur <code>/checkout/stripe/create</code>.
+            </li>
+            <li>
+              <strong>Sécurité</strong> (extrait <code>config/packages/security.yaml</code>) :
+              <code>^/admin</code> → <code>ROLE_ADMIN</code> ;
+              <code>^/editor</code> → <code>ROLE_EDITOR</code> ;
+              <code>^/checkout</code> → utilisateur authentifié.
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="modele" class="project-pres__section project-pres__section--alt project-pres__section--rich">
+        <div class="container" data-reveal data-reveal-delay="40">
+          <div class="project-pres__section-head">
+            <div class="project-pres__section-line" aria-hidden="true"></div>
+            <h2>Modèle de données Doctrine</h2>
+          </div>
+          <p>
+            Le schéma reflète un catalogue flexible : un <strong>Product</strong> peut être rattaché à
+            plusieurs <strong>SubCategory</strong> (relation ManyToMany), elles-mêmes liées à une
+            <strong>Category</strong>. Les commandes portent le nom de table SQL <code>order</code>
+            (mot réservé) via l’annotation de table Doctrine.
+          </p>
+          <ul class="project-pres__list">
+            <li>
+              <strong>Product</strong> : prix, stock, image, compteur de vues (<code>viewCount</code>),
+              historique <strong>AddProductHistory</strong> pour tracer les réapprovisionnements.
+            </li>
+            <li>
+              <strong>Order</strong> : utilisateur, sous-total, frais de port, total, statut, identifiant
+              de session Stripe — <strong>OrderItem</strong> duplique prix unitaire et quantité au moment
+              de la commande.
+            </li>
+            <li>
+              <strong>User</strong> : email unique, rôles stockés en JSON, prénom / nom — compatible
+              <code>PasswordAuthenticatedUserInterface</code>.
+            </li>
+            <li>
+              Statuts de commande exposés en constantes de classe :
+              <code>pending</code>, <code>paid</code>, <code>shipped</code>, <code>delivered</code>,
+              <code>cancelled</code>.
+            </li>
+          </ul>
+          <blockquote class="project-pres__pullquote">
+            Le panier reste volontairement hors base : il vit en session jusqu’à la création d’une
+            commande « pending » au moment où l’on redirige vers Stripe — ce qui simplifie les annulations
+            et le parcours de test.
+            <footer>— Choix techniques visibles dans <code>CheckoutController</code></footer>
+          </blockquote>
+        </div>
+      </section>
+
+      <section id="code" class="project-pres__section project-pres__section--rich">
+        <div class="container" data-reveal data-reveal-delay="50">
+          <div class="project-pres__section-head">
+            <div class="project-pres__section-line" aria-hidden="true"></div>
+            <h2>Extraits alignés sur le dépôt</h2>
+          </div>
+          <p>
+            Deux fragments inspirés de <code>src/Service/CartService.php</code> et du flux de
+            <code>CheckoutController</code> : ils montrent la clé de session, l’hydratation du panier
+            avec contrôle de stock, et la persistance d’une commande avant paiement.
+          </p>
+          <div class="project-code" role="region" aria-label="Extrait CartService" data-code-lang="php">
+            <span class="project-code__label">CartService — session &amp; stock</span>
+            <pre>private const CART_SESSION_KEY = 'cart';
+
+public function add(int $productId, int $quantity = 1): void
+{
+    $cart = $this-&gt;getCart();
+    $cart[$productId] = ($cart[$productId] ?? 0) + $quantity;
+    $this-&gt;saveCart($cart);
+}
+
+// Dans getCartItems() : chargement du Product, quantité min( demandée, stock )
+</pre>
+          </div>
+          <div class="project-code project-pres__code-gap" role="region" aria-label="Extrait checkout Stripe" data-code-lang="php">
+            <span class="project-code__label">Checkout — commande puis Stripe Checkout</span>
+            <pre>#[Route('/stripe/create', name: 'app_checkout_stripe_create', methods: ['POST'])]
+public function createStripeSession(/* … */): Response
+{
+    $order = new Order();
+    $order-&gt;setUser($this-&gt;getUser());
+    $order-&gt;setStatus(Order::STATUS_PENDING);
+    // … OrderItem pour chaque ligne du panier, persist + flush
+    $session = $stripeService-&gt;createCheckoutSession(
+        $cartItems, $subtotal, $shippingCost, $total, $order-&gt;getId(), …
+    );
+    $order-&gt;setStripeSessionId($session-&gt;id);
+    return $this-&gt;redirect($session-&gt;url);
+}</pre>
+          </div>
+        </div>
+      </section>
+
+      <section id="ux" class="project-pres__section project-pres__section--alt project-pres__section--rich">
+        <div class="container" data-reveal data-reveal-delay="40">
+          <div class="project-pres__section-head">
+            <div class="project-pres__section-line" aria-hidden="true"></div>
+            <h2>UX, Twig &amp; cohérence avec le portfolio</h2>
+          </div>
+          <p>
+            Côté templates, <code>base.html.twig</code> centralise les styles et scripts ; les vues
+            métiers incluent <code>layouts/nav.html.twig</code>, les messages flash
+            (<code>_flash_message.html.twig</code>) et des composants réutilisables comme la carte
+            produit (<code>_product_card.html.twig</code>) et la pagination Knp. Cette page de
+            présentation, elle, réutilise les feuilles du portfolio principal pour rester visuellement
+            dans le même univers que le site vitrine Samuel Ikenge.
+          </p>
+          <div class="project-pres__bento">
+            <article class="project-pres__bento-card project-pres__tilt-card">
+              <h3><i class="fa-solid fa-bell" aria-hidden="true"></i> Retours utilisateur</h3>
+              <p>
+                Les <code>addFlash</code> du contrôleur couvrent panier vide, connexion requise, succès
+                ou annulation Stripe — le même schéma que sur une appli Symfony « standard », facile à
+                montrer à l’oral.
+              </p>
+            </article>
+            <article class="project-pres__bento-card project-pres__tilt-card">
+              <h3><i class="fa-solid fa-tags" aria-hidden="true"></i> Identité boutique</h3>
+              <p>
+                Fonds sombres, cartes contrastées, accent rose / indigo sur les CTA e-commerce : le
+                parallèle avec le portfolio est assumé sans copier la page d’accueil à l’identique.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="lancement" class="project-pres__section project-pres__section--rich">
+        <div class="container" data-reveal data-reveal-delay="35">
+          <div class="project-pres__section-head">
+            <div class="project-pres__section-line" aria-hidden="true"></div>
+            <h2>Lancer le projet en local</h2>
+          </div>
+          <p>
+            Depuis la racine <strong>KmshoesVF</strong> (pas le dossier <code>Presentation/</code>) :
+            installer les dépendances PHP, configurer la base et les clés, puis servir l’application.
+          </p>
+          <ul class="project-pres__list">
+            <li>
+              <code>composer install</code> — le projet cible <strong>PHP 8.2+</strong> et
+              <strong>Symfony 7.3</strong>.
+            </li>
+            <li>
+              Fichier <code>.env.local</code> : URL de l’app (<code>APP_URL</code>) pour les URLs de
+              retour Stripe, clé secrète <code>STRIPE_SECRET_KEY</code> (mode test).
+            </li>
+            <li>
+              Base de données : <code>DATABASE_URL</code>, puis
+              <code>php bin/console doctrine:migrations:migrate</code> (ou schéma à jour selon ton flux).
+            </li>
+            <li>
+              <code>symfony server:start</code> ou serveur Apache / PHP intégré pointant vers
+              <code>public/</code> — puis ouvrir l’URL affichée (souvent <code>127.0.0.1:8000</code>).
+            </li>
+            <li>
+              Commandes utiles : <code>php bin/console app:import-demo-data</code>,
+              <code>php bin/console app:create-admin</code>,
+              <code>php bin/console app:generate-documentation-pdf</code> pour régénérer la doc PDF.
+            </li>
+          </ul>
+          <p class="project-note project-pres__note-tight">
+            Le bouton « Ouvrir l’application » ci-dessous pointe vers <code>../public/index.php</code>
+            : il ne fonctionne que si un serveur exécute déjà Symfony depuis le dossier parent de
+            <code>Presentation/</code>.
+          </p>
+        </div>
+      </section>
+
+      <section class="project-pres__section project-pres__section--alt project-pres__section--rich" aria-labelledby="cta-shoes">
+        <div class="container" data-reveal>
+          <div class="project-pres__closing" id="cta-shoes">
+            <h2>Entrer dans la boutique</h2>
+            <p>
+              Démarre le serveur depuis <strong>KmshoesVF</strong>, importe les données démo si besoin,
+              puis enchaîne vitrine → panier → connexion → checkout Stripe en mode test : le parcours
+              correspond au code décrit dans les sections ci-dessus.
+            </p>
+            <div class="project-pres__actions project-pres__actions--center">
+              <a href="../public/index.php" class="btn btn--primary">
+                <i class="fa-solid fa-bag-shopping"></i>
+                Ouvrir l’application
+              </a>
+              <a href="../../../../index.html#projets" class="btn btn--ghost">
+                <i class="fa-solid fa-table-cells-large"></i>
+                Voir les autres projets
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <button
+      class="scroll-top"
+      type="button"
+      aria-label="Revenir en haut de la page"
+    >
+      <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <footer class="site-footer" role="contentinfo">
+      <div class="site-footer__band" aria-hidden="true"></div>
+      <div class="container site-footer__wrap">
+        <div class="site-footer__main">
+          <div class="site-footer__mark-block">
+            <span class="site-footer__initials" aria-hidden="true">SI</span>
+            <div class="site-footer__titles">
+              <p class="site-footer__name">Samuel Ikenge</p>
+              <p class="site-footer__tagline">Conception &amp; développement d’applications</p>
+            </div>
+          </div>
+          <nav class="site-footer__quick" aria-label="Liens utiles — pied de page">
+            <a href="../../../../index.html#accueil">Accueil</a>
+            <span class="site-footer__sep" aria-hidden="true">·</span>
+            <a href="../../../../index.html#parcours">Parcours</a>
+            <span class="site-footer__sep" aria-hidden="true">·</span>
+            <a href="../../../../index.html#projets">Projets</a>
+            <span class="site-footer__sep" aria-hidden="true">·</span>
+            <a href="../../../../index.html#contact">Contact</a>
+          </nav>
+        </div>
+        <p class="site-footer__meta">
+          BTS SIO option SLAM — Lycée Édouard Gand, Amiens — session 2026
+        </p>
+        <p class="site-footer__context">
+          Fiche projet — SIO Shoes / Symfony (usage pédagogique).
+        </p>
+      </div>
+    </footer>
+
+    <script src="../../../../js/main.js" defer></script>
+    <script src="../../../../js/project-presentation.js" defer></script>
+  </body>
+</html>

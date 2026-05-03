@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Présentation du projet Machine Learning navigateur — MobileNet, ML5.js, BTS SIO SLAM."
+    />
+    <title>Machine Learning (navigateur) — Présentation — Samuel Ikenge</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="stylesheet" href="../../css/styles.css" media="screen" />
+    <link rel="stylesheet" href="../../css/project-presentation.css" media="screen" />
+  </head>
+  <body class="project-pres-body">
+    <header class="site-header" id="top">
+      <nav class="navbar" aria-label="Navigation principale">
+        <a href="../../index.html#accueil" class="navbar__brand">
+          <span class="navbar__logo navbar__logo--photo" aria-hidden="true">
+            <img
+              class="navbar__avatar-img"
+              src="../../assets/navbar-portrait.jpg"
+              alt=""
+              width="36"
+              height="36"
+              decoding="async"
+            />
+          </span>
+          <span class="navbar__title">
+            Samuel Ikenge
+            <span class="navbar__subtitle">BTS SIO SLAM</span>
+          </span>
+        </a>
+        <button
+          class="navbar__toggle"
+          aria-label="Ouvrir le menu"
+          aria-expanded="false"
+          aria-controls="navbar-menu"
+        >
+          <span></span><span></span><span></span>
+        </button>
+        <ul class="navbar__menu" id="navbar-menu">
+          <li><a href="../../index.html#accueil">Accueil</a></li>
+          <li><a href="../../index.html#parcours">Parcours</a></li>
+          <li><a href="../../index.html#competences">Compétences</a></li>
+          <li><a href="../../index.html#veille">Veille technologique</a></li>
+          <li><a href="../../index.html#certification">Épreuve E5</a></li>
+          <li><a href="../../index.html#projets">Projets</a></li>
+          <li><a href="../../index.html#contact">Contact</a></li>
+        </ul>
+        <button
+          class="theme-switch"
+          type="button"
+          aria-label="Changer de thème (clair / sombre)"
+        >
+          <span class="theme-switch__icon" aria-hidden="true">
+            <i class="fa-solid fa-moon theme-switch__icon--moon"></i>
+            <i class="fa-solid fa-sun theme-switch__icon--sun"></i>
+          </span>
+        </button>
+      </nav>
+    </header>
+
+    <main class="project-pres project-pres--ml-page" data-project-pres="ml">
+      <section class="project-pres__hero project-pres__hero--ml" aria-labelledby="pres-ml-title">
+        <div class="project-pres__hero-bg" aria-hidden="true"></div>
+        <div class="project-pres__hero-net--ml" aria-hidden="true"></div>
+        <div class="project-pres__hero-decor" aria-hidden="true">
+          <span class="project-pres__blob project-pres__blob--1"></span>
+          <span class="project-pres__blob project-pres__blob--2"></span>
+        </div>
+        <div class="container project-pres__hero-layout">
+          <div class="project-pres__hero-copy" data-reveal>
+            <p class="project-pres__badge">
+              <span class="project-pres__badge-dot" aria-hidden="true"></span>
+              IA légère · JavaScript · ML5.js
+            </p>
+            <h1 id="pres-ml-title" class="project-pres__title">Classification d’images dans le navigateur</h1>
+            <p class="project-pres__lead">
+              Ce projet met en avant une <strong>palette indigo &amp; violet</strong> qui prolonge le
+              bleu du portfolio sans le copier : on reste dans la même famille de couleurs froides,
+              avec un peu plus de profondeur « réseau de neurones ». L’objectif : montrer qu’on peut
+              faire de l’IA sans serveur Python lourd — tout tourne dans le navigateur.
+            </p>
+            <div class="project-pres__actions">
+              <a href="index.html" class="btn btn--primary">
+                <i class="fa-solid fa-flask"></i>
+                Lancer l’expérience
+              </a>
+              <a href="../../index.html#projets" class="btn btn--ghost">
+                <i class="fa-solid fa-arrow-left"></i>
+                Retour aux projets
+              </a>
+            </div>
+            <div class="project-chip-row" aria-label="Mots-clés">
+              <span class="project-chip">MobileNet</span>
+              <span class="project-chip">TensorFlow.js (via ML5)</span>
+              <span class="project-chip">Canvas &amp; médias</span>
+            </div>
+          </div>
+          <div class="project-pres__hero-aside" data-reveal data-reveal-delay="120">
+            <div id="project-pres-three" class="project-pres__three-host" role="img" aria-label="Visualisation 3D décorative"></div>
+            <p class="project-pres__viz-caption">WebGL — double icosphère &amp; anneau (aperçu vivant)</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="project-pres__stats" data-reveal data-reveal-delay="40">
+        <div class="project-pres__stat">
+          <span class="project-pres__stat-num" data-count-to="5">0</span>
+          <span class="project-pres__stat-label">Prédictions affichées (Top-5)</span>
+        </div>
+        <div class="project-pres__stat">
+          <span class="project-pres__stat-num" data-count-to="1000">0</span>
+          <span class="project-pres__stat-label">Classes ImageNet (ordre de grandeur)</span>
+        </div>
+        <div class="project-pres__stat">
+          <span class="project-pres__stat-num" data-count-to="2">0</span>
+          <span class="project-pres__stat-label">Bibliothèques clés (ML5 + moteur TF.js)</span>
+        </div>
+        <div class="project-pres__stat">
+          <span class="project-pres__stat-num" data-count-to="1">0</span>
+          <span class="project-pres__stat-label">Environnement d’exécution (le navigateur)</span>
+        </div>
+      </div>
+
+      <nav class="project-pres__toc-wrap" aria-label="Sous-navigation de la page">
+        <div class="project-pres__toc project-pres__toc--ml">
+          <span class="project-pres__toc-label">Parcourir :</span>
+          <a href="#contexte"><i class="fa-solid fa-brain" aria-hidden="true"></i> Contexte</a>
+          <a href="#chaine"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i> Chaîne</a>
+          <a href="#technique"><i class="fa-solid fa-gears" aria-hidden="true"></i> Technique</a>
+          <a href="#demo"><i class="fa-solid fa-play" aria-hidden="true"></i> Démo</a>
+          <a href="#limites"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> Limites</a>
+        </div>
+      </nav>
+
+      <section id="contexte" class="project-pres__section project-pres__section--alt project-pres__section--rich">
+        <div class="container" data-reveal>
+          <div class="project-pres__section-head">
+            <div class="project-pres__section-line" aria-hidden="true"></div>
+            <h2>Contexte &amp; intention</h2>
+          </div>
+          <p>
+            En BTS SIO, l’IA n’est pas un gadget : c’est un sujet de <strong>veille</strong> et de
+            <strong>responsabilité</strong>. Ce mini-projet sert à prouver que je comprends le
+            pipeline « image → tenseur → probabilités », tout en restant honnête sur les limites du
+            modèle (biais, erreurs grossières sur des photos floues).
+          </p>
+          <div class="project-pres__bento">
+            <article class="project-pres__bento-card project-pres__tilt-card">
+              <h3><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> Effet « waouh »</h3>
+              <p>
+                Glisser une image et voir les étiquettes apparaître en direct crée une discussion
+                naturelle avec le jury : on parle immédiatement de précision, de confiance et de
+                cas limites.
+              </p>
+            </article>
+            <article class="project-pres__bento-card project-pres__tilt-card">
+              <h3><i class="fa-solid fa-palette" aria-hidden="true"></i> Couleurs</h3>
+              <p>
+                Les cartes et accents utilisent des <strong>violet / indigo</strong> compatibles avec
+                le bleu institutionnel du portfolio : même température de couleur, ambiance tech
+                cohérente.
+              </p>
+            </article>
+          </div>
+          <blockquote class="project-pres__pullquote">
+            Montrer l’IA sans la sur-vendre : un bon oral commence par « voici ce que le modèle sait
+            faire… et voici ce qu’il ne sait pas faire ».
+            <footer>— Pédagogie projet ML</footer>
+          </blockquote>
+        </div>
+      </section>
+
+      <section id="chaine" class="project-pres__section project-pres__section--rich">
+        <div class="container" data-reveal data-reveal-delay="40">
+          <div class="project-pres__section-head">
+            <div class="project-pres__section-line" aria-hidden="true"></div>
+            <h2>Chaîne de traitement</h2>
+          </div>
+          <div class="project-pres__grid2">
+            <article class="card project-pres__tilt-card">
+              <h3 class="project-pres__card-title">1. Entrée</h3>
+              <p class="project-pres__card-text">
+                Fichier glissé-déposé, sélecteur de fichier ou flux vidéo capturé sur un canevas.
+              </p>
+            </article>
+            <article class="card project-pres__tilt-card">
+              <h3 class="project-pres__card-title">2. Inférence</h3>
+              <p class="project-pres__card-text">
+                Passage dans le réseau convolutif embarqué ; mesure du temps utile pour l’oral.
+              </p>
+            </article>
+            <article class="card project-pres__tilt-card">
+              <h3 class="project-pres__card-title">3. Restitution</h3>
+              <p class="project-pres__card-text">
+                Liste des libellés, pourcentages, éventuelle traduction pour le public francophone.
+              </p>
+            </article>
+            <article class="card project-pres__tilt-card">
+              <h3 class="project-pres__card-title">4. Limites</h3>
+              <p class="project-pres__card-text">
+                Biais du jeu d’entraînement, images ambiguës, nécessité de contextualiser les
+                résultats.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="technique" class="project-pres__section project-pres__section--alt project-pres__section--rich">
+        <div class="container" data-reveal data-reveal-delay="50">
+          <div class="project-pres__section-head">
+            <div class="project-pres__section-line" aria-hidden="true"></div>
+            <h2>Choix techniques</h2>
+          </div>
+          <p>
+            ML5.js offre une porte d’entrée lisible vers TensorFlow.js : on charge MobileNet, on
+            passe une balise <code>&lt;img&gt;</code> ou un canvas, et on récupère un tableau de
+            scores. C’est volontairement moins verbeux qu’une API TensorFlow pure — parfait pour un
+            portfolio étudiant.
+          </p>
+          <div class="project-code" role="region" aria-label="Exemple illustratif" data-code-lang="javascript">
+            <span class="project-code__label">Schéma logique (à adapter à votre fichier)</span>
+            <pre>let classifieur;
+
+async function initialiser() {
+  classifieur = await ml5.imageClassifier("MobileNet");
+  document.querySelector("#statut").textContent = "Modèle prêt";
+}
+
+async function analyser(img) {
+  const prédictions = await classifieur.classify(img, 5);
+  afficherBarresDeConfiance(prédictions);
+}</pre>
+          </div>
+        </div>
+      </section>
+
+      <section id="demo" class="project-pres__section project-pres__section--rich">
+        <div class="container" data-reveal data-reveal-delay="40">
+          <div class="project-pres__section-head">
+            <div class="project-pres__section-line" aria-hidden="true"></div>
+            <h2>Démonstration intégrée</h2>
+          </div>
+          <p>
+            Cette démo est volontairement différente d’un simple aperçu d’application : elle montre
+            visuellement la logique de décision d’un classifieur binaire et l’impact du seuil de
+            confiance sur les résultats.
+          </p>
+          <div class="project-demo-frame project-demo-frame--ml-sim">
+            <div class="project-demo-frame__bar project-demo-frame__bar--ml-sim">
+              <div class="project-demo-frame__dots" aria-hidden="true" role="presentation">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+              <span>simulateur-classification.html — démonstration interactive</span>
+            </div>
+            <div class="ml-sim" data-ml-sim>
+              <div class="ml-sim__controls">
+                <label for="ml-threshold">Seuil de confiance : <strong id="ml-threshold-value">0.50</strong></label>
+                <input
+                  id="ml-threshold"
+                  type="range"
+                  min="0.35"
+                  max="0.85"
+                  step="0.01"
+                  value="0.50"
+                />
+                <button type="button" class="btn btn--ghost ml-sim__btn" id="ml-regenerate">
+                  <i class="fa-solid fa-rotate-right" aria-hidden="true"></i>
+                  Régénérer l'échantillon
+                </button>
+              </div>
+              <canvas
+                id="ml-sim-canvas"
+                class="ml-sim__canvas"
+                width="900"
+                height="420"
+                role="img"
+                aria-label="Visualisation d'un nuage de points classés automatiquement"
+              ></canvas>
+              <div class="ml-sim__legend">
+                <span class="ml-sim__chip ml-sim__chip--a">Classe A</span>
+                <span class="ml-sim__chip ml-sim__chip--b">Classe B</span>
+                <span class="ml-sim__chip ml-sim__chip--pending">Zone d'incertitude</span>
+                <span class="ml-sim__stats" id="ml-sim-stats" aria-live="polite"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="limites" class="project-pres__section project-pres__section--alt project-pres__section--rich">
+        <div class="container" data-reveal data-reveal-delay="40">
+          <div class="project-pres__section-head">
+            <div class="project-pres__section-line" aria-hidden="true"></div>
+            <h2>Limites &amp; honnêteté technique</h2>
+          </div>
+          <p>
+            Les modèles pré-entraînés peuvent se tromper sur des objets peu représentés dans
+            ImageNet, ou confondre des contextes proches. Je documente ces cas pour montrer une
+            attitude professionnelle : l’outil aide, il ne « pense » pas à notre place.
+          </p>
+          <ul class="project-pres__list">
+            <li>Photos trop sombres ou floues → scores instables.</li>
+            <li>Angles de vue extrêmes → erreurs de classe.</li>
+            <li>Traduction des libellés : vérifier le sens pour le public francophone.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="project-pres__section project-pres__section--rich" aria-labelledby="cta-ml">
+        <div class="container" data-reveal>
+          <div class="project-pres__closing" id="cta-ml">
+            <h2>Tester l’expérience complète</h2>
+            <p>
+              Passez en plein écran pour voir les barres de confiance et la webcam : la scène 3D
+              ci-dessus n’est qu’un décor, la vraie magie est dans l’application.
+            </p>
+            <div class="project-pres__actions project-pres__actions--center">
+              <a href="index.html" class="btn btn--primary" target="_blank" rel="noopener">
+                <i class="fa-solid fa-rocket"></i>
+                Ouvrir en plein onglet
+              </a>
+              <a href="../../index.html#projets" class="btn btn--ghost">
+                <i class="fa-solid fa-table-cells-large"></i>
+                Autres projets
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <button
+      class="scroll-top"
+      type="button"
+      aria-label="Revenir en haut de la page"
+    >
+      <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <footer class="site-footer" role="contentinfo">
+      <div class="site-footer__band" aria-hidden="true"></div>
+      <div class="container site-footer__wrap">
+        <div class="site-footer__main">
+          <div class="site-footer__mark-block">
+            <span class="site-footer__initials" aria-hidden="true">SI</span>
+            <div class="site-footer__titles">
+              <p class="site-footer__name">Samuel Ikenge</p>
+              <p class="site-footer__tagline">Conception &amp; développement d’applications</p>
+            </div>
+          </div>
+          <nav class="site-footer__quick" aria-label="Liens utiles — pied de page">
+            <a href="../../index.html#accueil">Accueil</a>
+            <span class="site-footer__sep" aria-hidden="true">·</span>
+            <a href="../../index.html#parcours">Parcours</a>
+            <span class="site-footer__sep" aria-hidden="true">·</span>
+            <a href="../../index.html#projets">Projets</a>
+            <span class="site-footer__sep" aria-hidden="true">·</span>
+            <a href="../../index.html#contact">Contact</a>
+          </nav>
+        </div>
+        <p class="site-footer__meta">
+          BTS SIO option SLAM — Lycée Édouard Gand, Amiens — session 2026
+        </p>
+        <p class="site-footer__context">
+          Fiche projet — Machine Learning (usage pédagogique).
+        </p>
+      </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+    <script src="../../js/main.js" defer></script>
+    <script src="../../js/project-presentation.js" defer></script>
+  </body>
+</html>

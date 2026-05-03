@@ -1,0 +1,88 @@
+<header class="kim-header">
+    <nav class="navbar navbar-expand-lg navbar-light bg-white">
+        <div class="container">
+            <a class="navbar-brand" href="{{ path('app_home') }}">KIM SHOES®</a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain" aria-controls="navbarMain" aria-expanded="false" aria-label="Menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarMain">
+                <form action="{{ path('app_home_search') }}" method="get" class="d-flex search-form position-relative mx-lg-3 my-2 my-lg-0 flex-grow-1 flex-lg-grow-0">
+                    <span class="search-icon position-absolute">🔍</span>
+                    <input class="form-control" name="q" type="search" placeholder="Rechercher..." value="{{ app.request.query.get('q') }}" aria-label="Rechercher">
+                </form>
+
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ path('app_home') }}">Accueil</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Catégories</a>
+                        <ul class="dropdown-menu dropdown-menu-lg-end">
+                            {% for category in categories %}
+                                <li>
+                                    <a class="dropdown-item fw-600" href="{{ path('app_home_product_filter_by_category', {id: category.id}) }}">{{ category.name }}</a>
+                                </li>
+                                {% for subCategory in category.subCategories %}
+                                    <li>
+                                        <a class="dropdown-item ps-4" href="{{ path('app_home_product_filter', {id: subCategory.id}) }}">{{ subCategory.name }}</a>
+                                    </li>
+                                {% endfor %}
+                                {% if not loop.last %}<li><hr class="dropdown-divider"></li>{% endif %}
+                            {% endfor %}
+                        </ul>
+                    </li>
+                    {% if is_granted('ROLE_ADMIN') %}
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Admin</a>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li><h6 class="dropdown-header">Catalogue</h6></li>
+                                <li><a class="dropdown-item" href="{{ path('app_category') }}">Catégories</a></li>
+                                <li><a class="dropdown-item" href="{{ path('app_sub_category_index') }}">Sous-catégories</a></li>
+                                <li><a class="dropdown-item" href="{{ path('app_product_index') }}">Produits</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><h6 class="dropdown-header">Ventes</h6></li>
+                                <li><a class="dropdown-item" href="{{ path('app_order_index') }}">Commandes</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><h6 class="dropdown-header">Utilisateurs</h6></li>
+                                <li><a class="dropdown-item" href="{{ path('app_user') }}">Gestion des utilisateurs</a></li>
+                                <li><a class="dropdown-item" href="{{ path('app_admin_change_password') }}">Modifier mon mot de passe</a></li>
+                            </ul>
+                        </li>
+                    {% endif %}
+                </ul>
+
+                <ul class="navbar-nav header-icons">
+                    {% if app.user %}
+                        <li class="nav-item">
+                            <a class="nav-link position-relative" href="{{ path('app_account') }}" title="Mon compte">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                            </a>
+                        </li>
+                    {% endif %}
+                    <li class="nav-item">
+                        <a class="nav-link position-relative" href="{{ path('app_cart') }}" title="Panier">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+                            {% if cart_count > 0 %}
+                                <span class="cart-count">{{ cart_count }}</span>
+                            {% endif %}
+                        </a>
+                    </li>
+                    {% if app.user %}
+                        <li class="nav-item">
+                            <a class="nav-link text-danger" href="{{ path('app_logout') }}" title="Déconnexion">Déconnexion</a>
+                        </li>
+                    {% else %}
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ path('app_login') }}">Connexion</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ path('app_register') }}">Inscription</a>
+                        </li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </nav>
+</header>

@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Présentation du projet JS CSV : conversion PDF, Excel, TXT vers CSV avec aperçu et téléchargement."
+    />
+    <title>JS CSV — Présentation — Samuel Ikenge</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="stylesheet" href="../../css/styles.css" media="screen" />
+    <link rel="stylesheet" href="../../css/project-presentation.css" media="screen" />
+  </head>
+  <body class="project-pres-body">
+    <header class="site-header" id="top">
+      <nav class="navbar" aria-label="Navigation principale">
+        <a href="../../index.html#accueil" class="navbar__brand">
+          <span class="navbar__logo navbar__logo--photo" aria-hidden="true">
+            <img
+              class="navbar__avatar-img"
+              src="../../assets/navbar-portrait.jpg"
+              alt=""
+              width="36"
+              height="36"
+              decoding="async"
+            />
+          </span>
+          <span class="navbar__title">
+            Samuel Ikenge
+            <span class="navbar__subtitle">BTS SIO SLAM</span>
+          </span>
+        </a>
+        <button
+          class="navbar__toggle"
+          aria-label="Ouvrir le menu"
+          aria-expanded="false"
+          aria-controls="navbar-menu"
+        >
+          <span></span><span></span><span></span>
+        </button>
+        <ul class="navbar__menu" id="navbar-menu">
+          <li><a href="../../index.html#accueil">Accueil</a></li>
+          <li><a href="../../index.html#parcours">Parcours</a></li>
+          <li><a href="../../index.html#competences">Compétences</a></li>
+          <li><a href="../../index.html#veille">Veille technologique</a></li>
+          <li><a href="../../index.html#certification">Épreuve E5</a></li>
+          <li><a href="../../index.html#projets">Projets</a></li>
+          <li><a href="../../index.html#contact">Contact</a></li>
+        </ul>
+        <button
+          class="theme-switch"
+          type="button"
+          aria-label="Changer de thème (clair / sombre)"
+        >
+          <span class="theme-switch__icon" aria-hidden="true">
+            <i class="fa-solid fa-moon theme-switch__icon--moon"></i>
+            <i class="fa-solid fa-sun theme-switch__icon--sun"></i>
+          </span>
+        </button>
+      </nav>
+    </header>
+
+    <main class="project-pres project-pres--csv-page" data-project-pres="csv">
+      <section class="project-pres__hero project-pres__hero--radar" aria-labelledby="pres-csv-title">
+        <div class="project-pres__hero-bg" aria-hidden="true"></div>
+        <div class="project-pres__hero-decor" aria-hidden="true">
+          <span class="project-pres__blob project-pres__blob--1"></span>
+          <span class="project-pres__blob project-pres__blob--2"></span>
+        </div>
+        <div class="container project-pres__hero-layout">
+          <div class="project-pres__hero-copy" data-reveal>
+            <p class="project-pres__badge">
+              <span class="project-pres__badge-dot" aria-hidden="true"></span>
+              JavaScript · PDF.js · SheetJS · Conversion CSV
+            </p>
+            <h1 id="pres-csv-title" class="project-pres__title">Convertisseur multi-format vers CSV</h1>
+            <p class="project-pres__lead">
+              Cette application transforme des fichiers <strong>PDF, Excel, TXT ou CSV</strong> en
+              un fichier CSV unique, avec <strong>aperçu des données</strong>, informations de
+              structure et téléchargement direct du résultat.
+            </p>
+            <div class="project-pres__actions">
+              <a href="index.html" class="btn btn--primary">
+                <i class="fa-solid fa-file-csv"></i>
+                Ouvrir la démo
+              </a>
+              <a href="../../index.html#projets" class="btn btn--ghost">
+                <i class="fa-solid fa-arrow-left"></i>
+                Retour aux projets
+              </a>
+            </div>
+            <div class="project-chip-row" aria-label="Mots-clés">
+              <span class="project-chip">Extraction PDF</span>
+              <span class="project-chip">Lecture Excel</span>
+              <span class="project-chip">Export CSV</span>
+              <span class="project-chip">Aperçu tabulaire</span>
+            </div>
+          </div>
+          <div class="project-pres__hero-aside" data-reveal data-reveal-delay="120">
+            <div class="card">
+              <h3>Objectif</h3>
+              <p class="project-pres__card-text">
+                Réduire le temps de préparation des données en centralisant la conversion dans une
+                interface simple, utilisable en autonomie pendant une démo d’oral.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="project-pres__stats" data-reveal data-reveal-delay="40">
+        <div class="project-pres__stat">
+          <span class="project-pres__stat-num" data-count-to="4">0</span>
+          <span class="project-pres__stat-label">Formats d’entrée pris en charge</span>
+        </div>
+        <div class="project-pres__stat">
+          <span class="project-pres__stat-num" data-count-to="3">0</span>
+          <span class="project-pres__stat-label">Étapes principales (import, aperçu, export)</span>
+        </div>
+        <div class="project-pres__stat">
+          <span class="project-pres__stat-num" data-count-to="300">0</span>
+          <span class="project-pres__stat-label">Lignes max affichées dans l’aperçu</span>
+        </div>
+      </div>
+
+      <nav class="project-pres__toc-wrap" aria-label="Sous-navigation de la page">
+        <div class="project-pres__toc">
+          <span class="project-pres__toc-label">Parcourir :</span>
+          <a href="#vue"><i class="fa-solid fa-eye" aria-hidden="true"></i> Vue</a>
+          <a href="#technique"><i class="fa-solid fa-gears" aria-hidden="true"></i> Technique</a>
+          <a href="#demo"><i class="fa-solid fa-play" aria-hidden="true"></i> Démo</a>
+          <a href="#limites"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> Limites</a>
+        </div>
+      </nav>
+
+      <section id="vue" class="project-pres__section project-pres__section--alt project-pres__section--rich">
+        <div class="container" data-reveal>
+          <div class="project-pres__section-head">
+            <div class="project-pres__section-line" aria-hidden="true"></div>
+            <h2>Vue d’ensemble</h2>
+          </div>
+          <p>
+            Le projet répond à un besoin concret : convertir rapidement des documents hétérogènes en
+            <strong>CSV exploitable</strong> pour l’analyse, le tri ou l’import dans d’autres outils.
+          </p>
+          <div class="project-pres__grid2">
+            <article class="card project-pres__tilt-card">
+              <h3 class="project-pres__card-title">1. Import</h3>
+              <p class="project-pres__card-text">
+                L’utilisateur charge un fichier PDF, Excel, TXT, TSV ou CSV depuis son poste.
+              </p>
+            </article>
+            <article class="card project-pres__tilt-card">
+              <h3 class="project-pres__card-title">2. Conversion</h3>
+              <p class="project-pres__card-text">
+                Le script extrait les lignes, normalise les cellules et reconstruit un CSV propre.
+              </p>
+            </article>
+            <article class="card project-pres__tilt-card">
+              <h3 class="project-pres__card-title">3. Vérification</h3>
+              <p class="project-pres__card-text">
+                Un aperçu tabulaire permet de valider rapidement la structure avant export.
+              </p>
+            </article>
+            <article class="card project-pres__tilt-card">
+              <h3 class="project-pres__card-title">4. Export</h3>
+              <p class="project-pres__card-text">
+                Le bouton de téléchargement génère un fichier CSV prêt à être réutilisé.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="technique" class="project-pres__section project-pres__section--rich">
+        <div class="container" data-reveal data-reveal-delay="40">
+          <div class="project-pres__section-head">
+            <div class="project-pres__section-line" aria-hidden="true"></div>
+            <h2>Choix techniques</h2>
+          </div>
+          <div class="project-code" role="region" aria-label="Extrait technique" data-code-lang="javascript">
+            <span class="project-code__label">Chaîne de traitement simplifiée</span>
+            <pre>async function extraireLignes(fichier) {
+  const ext = getExtension(fichier.name);
+  if (estExcel(ext)) return lireExcel(fichier);
+  if (ext === "pdf") return lirePdf(fichier);
+  return lireTexteDelimite(fichier);
+}
+
+const lignes = await extraireLignes(fichier);
+const csv = convertirVersCsv(lignes);
+afficherApercu(lignes);
+telecharger(csv);</pre>
+          </div>
+          <p class="project-note">
+            La stratégie de conversion est modulaire : chaque type de fichier a son extracteur dédié,
+            puis tout passe par une étape de normalisation avant l’export CSV.
+          </p>
+        </div>
+      </section>
+
+      <section id="demo" class="project-pres__section project-pres__section--alt project-pres__section--rich">
+        <div class="container" data-reveal data-reveal-delay="40">
+          <div class="project-pres__section-head">
+            <div class="project-pres__section-line" aria-hidden="true"></div>
+            <h2>Démonstration intégrée</h2>
+          </div>
+          <div class="project-demo-frame">
+            <div class="project-demo-frame__bar">
+              <div class="project-demo-frame__dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <span>index.html — convertisseur CSV</span>
+            </div>
+            <iframe src="index.html" title="Démonstration du convertisseur CSV"></iframe>
+          </div>
+        </div>
+      </section>
+
+      <section id="limites" class="project-pres__section project-pres__section--rich">
+        <div class="container" data-reveal data-reveal-delay="40">
+          <div class="project-pres__section-head">
+            <div class="project-pres__section-line" aria-hidden="true"></div>
+            <h2>Limites et améliorations prévues</h2>
+          </div>
+          <ul class="project-pres__list">
+            <li>PDF scannés (images) : OCR nécessaire pour extraire un vrai tableau.</li>
+            <li>Fichiers Excel multi-feuilles : actuellement la première feuille est utilisée.</li>
+            <li>Séparateurs ambigus : l’option manuelle reste importante pour les cas complexes.</li>
+          </ul>
+          <div class="project-pres__actions project-pres__actions--center">
+            <a href="index.html" class="btn btn--primary" target="_blank" rel="noopener">
+              <i class="fa-solid fa-rocket"></i>
+              Ouvrir en plein onglet
+            </a>
+            <a href="../../index.html#projets" class="btn btn--ghost">
+              <i class="fa-solid fa-table-cells-large"></i>
+              Autres projets
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <button
+      class="scroll-top"
+      type="button"
+      aria-label="Revenir en haut de la page"
+    >
+      <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <footer class="site-footer" role="contentinfo">
+      <div class="site-footer__band" aria-hidden="true"></div>
+      <div class="container site-footer__wrap">
+        <div class="site-footer__main">
+          <div class="site-footer__mark-block">
+            <span class="site-footer__initials" aria-hidden="true">SI</span>
+            <div class="site-footer__titles">
+              <p class="site-footer__name">Samuel Ikenge</p>
+              <p class="site-footer__tagline">Conception &amp; développement d’applications</p>
+            </div>
+          </div>
+          <nav class="site-footer__quick" aria-label="Liens utiles — pied de page">
+            <a href="../../index.html#accueil">Accueil</a>
+            <span class="site-footer__sep" aria-hidden="true">·</span>
+            <a href="../../index.html#parcours">Parcours</a>
+            <span class="site-footer__sep" aria-hidden="true">·</span>
+            <a href="../../index.html#projets">Projets</a>
+            <span class="site-footer__sep" aria-hidden="true">·</span>
+            <a href="../../index.html#contact">Contact</a>
+          </nav>
+        </div>
+        <p class="site-footer__meta">
+          BTS SIO option SLAM — Lycée Édouard Gand, Amiens — session 2026
+        </p>
+        <p class="site-footer__context">
+          Fiche projet — conversion multi-format vers CSV (usage pédagogique).
+        </p>
+      </div>
+    </footer>
+
+    <script src="../../js/main.js" defer></script>
+    <script src="../../js/project-presentation.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Rapport de stage au CHU de Saint-Quentin (mai–juin 2025) : annuaire du personnel, interventions terrain, bilan et téléchargement du PDF officiel."
+    />
+    <title>Stage CHU Saint-Quentin — Samuel Ikenge</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+      integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="stylesheet" href="css/styles.css" media="screen" />
+    <link rel="stylesheet" href="css/print.css" media="print" />
+  </head>
+  <body>
+    <header class="site-header" id="top">
+      <nav class="navbar" aria-label="Navigation principale">
+        <a href="index.html#accueil" class="navbar__brand">
+          <span class="navbar__logo navbar__logo--photo" aria-hidden="true">
+            <img
+              class="navbar__avatar-img"
+              src="assets/navbar-portrait.jpg"
+              alt=""
+              width="36"
+              height="36"
+              decoding="async"
+            />
+          </span>
+          <span class="navbar__title">
+            Samuel Ikenge
+            <span class="navbar__subtitle">BTS SIO SLAM</span>
+          </span>
+        </a>
+        <button
+          class="navbar__toggle"
+          aria-label="Ouvrir le menu"
+          aria-expanded="false"
+          aria-controls="navbar-menu"
+        >
+          <span></span><span></span><span></span>
+        </button>
+        <ul class="navbar__menu" id="navbar-menu">
+          <li><a href="index.html#accueil">Accueil</a></li>
+          <li><a href="bts-sio-premiere-annee.html#stage-sio1">SIO 1re année</a></li>
+          <li><a href="index.html#parcours">Parcours</a></li>
+          <li><a href="index.html#projets">Projets</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <section class="section hero" id="stage-hero">
+        <div class="container hero__grid">
+          <div class="hero__content" data-animate="fade-up">
+            <p class="hero__badge">
+              <span class="hero__badge-dot"></span>
+              Stage de 1ère année BTS SIO SLAM — 2024-2025
+            </p>
+            <h1 class="hero__title">CHU de<br />Saint-Quentin</h1>
+            <p class="hero__subtitle">
+              Du 26 mai au 20 juin 2025 (4 semaines) au sein du service informatique, sous la
+              responsabilité de Joël Louisy (tuteur de stage).
+            </p>
+            <div class="hero__actions">
+              <a href="assets/RAPPORT_STAGE_CHU_Saint_Quentin_2025.pdf" class="btn btn--primary" target="_blank" rel="noopener">
+                <i class="fa-solid fa-file-pdf"></i>
+                Télécharger le rapport (PDF)
+              </a>
+              <a href="bts-sio-premiere-annee.html#stage-sio1" class="btn btn--ghost">
+                <i class="fa-solid fa-arrow-left"></i>
+                Retour à SIO 1re année
+              </a>
+            </div>
+            <nav class="chu-quicknav" aria-label="Navigation rapide de la page">
+              <a href="#contexte">Contexte</a>
+              <span aria-hidden="true">•</span>
+              <a href="#projet-annuaire">Projet annuaire</a>
+              <span aria-hidden="true">•</span>
+              <a href="#terrain">Terrain & bilan</a>
+              <span aria-hidden="true">•</span>
+              <a href="#documentation-stage">Documents</a>
+            </nav>
+          </div>
+          <aside class="hero__visual" data-animate="fade-left" aria-label="Infos clés">
+            <article class="card">
+              <h3>En résumé</h3>
+              <ul class="icon-list">
+                <li><i class="fa-solid fa-hospital"></i><span>CHU · 02321 Saint-Quentin</span></li>
+                <li><i class="fa-solid fa-calendar-days"></i><span>4 semaines · mai–juin 2025</span></li>
+                <li><i class="fa-solid fa-code"></i><span>Annuaire du personnel (PHP · MySQL · JS)</span></li>
+                <li><i class="fa-solid fa-headset"></i><span>Support technique en services</span></li>
+              </ul>
+            </article>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section section--alt" id="contexte">
+        <div class="container section__header" data-animate="fade-up">
+          <h2>Contexte et objectifs</h2>
+          <p>
+            Stage au Centre Hospitalier Universitaire de Saint-Quentin : immersion dans un service
+            informatique (environ 15 personnes), entre enjeux métier, continuité de service et sécurité
+            des données médicales.
+          </p>
+        </div>
+        <div class="container" data-animate="fade-up">
+          <article class="card chu-overview">
+            <div class="chu-overview__intro">
+              <p class="hero__badge chu-overview__badge">
+                <span class="hero__badge-dot"></span>
+                Stage orienté terrain + développement
+              </p>
+              <h3>Une immersion utile et concrète</h3>
+              <p>
+                L’objectif du stage était de relier le BTS SIO SLAM à une situation professionnelle
+                réelle : développer un outil métier (annuaire interne) tout en comprenant les
+                contraintes opérationnelles d’un SI hospitalier (RGPD, secret médical, disponibilité des
+                postes, urgences terrain).
+              </p>
+              <div class="chu-overview__pills" aria-label="Enjeux clés">
+                <span class="chu-pill">RGPD</span>
+                <span class="chu-pill">Secret médical</span>
+                <span class="chu-pill">Continuité de service</span>
+                <span class="chu-pill">Ergonomie métier</span>
+              </div>
+            </div>
+            <div class="chu-overview__side">
+              <h3>Objectifs visés</h3>
+              <ul class="timeline__list">
+                <li>Concevoir une base d’annuaire plus efficace pour la recherche des contacts.</li>
+                <li>Appliquer une démarche complète : analyse, modélisation, développement, tests.</li>
+                <li>Accompagner les techniciens sur des interventions en services de soins.</li>
+                <li>Produire des livrables réutilisables (structure SQL, code, documentation).</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+        <div class="container chu-metrics" data-animate="fade-up">
+          <article class="chu-metric">
+            <p class="chu-metric__value">4</p>
+            <p class="chu-metric__label">semaines de stage</p>
+          </article>
+          <article class="chu-metric">
+            <p class="chu-metric__value">~75%</p>
+            <p class="chu-metric__label">annuaire (projet principal)</p>
+          </article>
+          <article class="chu-metric">
+            <p class="chu-metric__value">~25%</p>
+            <p class="chu-metric__label">support terrain</p>
+          </article>
+          <article class="chu-metric">
+            <p class="chu-metric__value">500+</p>
+            <p class="chu-metric__label">contacts testés en charge</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="projet-annuaire">
+        <div class="container section__header" data-animate="fade-up">
+          <h2>Projet principal : annuaire du personnel</h2>
+          <p>
+            Conception et développement d’une application web en architecture MVC, avec base de données
+            relationnelle, recherche rapide et interface responsive.
+          </p>
+        </div>
+        <div class="container" data-animate="fade-up">
+          <article class="card chu-main-project">
+            <div>
+              <h3>Cycle de réalisation</h3>
+              <ol class="chu-steps">
+                <li>
+                  <strong>Analyse du besoin</strong> : entretiens utilisateurs, cadrage des usages et
+                  définition des exigences (multicritères, favoris, administration, performance).
+                </li>
+                <li>
+                  <strong>Modélisation</strong> : MCD sous Looping (utilisateur, service, fonction,
+                  affectation, poste) puis structure SQL.
+                </li>
+                <li>
+                  <strong>Développement</strong> : PHP 8 + MySQL, front HTML/CSS/JS, composants
+                  Bootstrap, logique MVC.
+                </li>
+                <li>
+                  <strong>Sécurisation</strong> : authentification, hash des mots de passe, requêtes
+                  préparées, sessions avec timeout, traçabilité.
+                </li>
+                <li>
+                  <strong>Tests et retours</strong> : validations techniques et fonctionnelles avec jeux
+                  de données volumineux (500+ contacts).
+                </li>
+              </ol>
+            </div>
+            <div class="chu-main-project__aside">
+              <h3>Livrables & stack</h3>
+              <ul class="timeline__list">
+                <li>Recherche et filtres (nom, prénom, service, fonction)</li>
+                <li>Affichage liste/cartes, pagination, export CSV</li>
+                <li>Espace d’administration (CRUD, stats, journaux)</li>
+              </ul>
+              <div class="chu-tech-grid" aria-label="Technologies utilisées">
+                <div><strong>Back-end</strong><span>PHP 8 · MySQL · MVC</span></div>
+                <div><strong>Front-end</strong><span>HTML5 · CSS3 · JavaScript · Bootstrap</span></div>
+                <div><strong>Outils</strong><span>VS Code · Git · Looping · Figma</span></div>
+                <div><strong>Support SI</strong><span>GLPI · TeamViewer · Wireshark</span></div>
+              </div>
+              <p class="chu-note">
+                Organisation de travail : point quotidien, cycles courts de réalisation, tests et
+                ajustements réguliers avec le tuteur.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section section--alt" id="terrain">
+        <div class="container section__header" data-animate="fade-up">
+          <h2>Terrain, difficultés et bilan</h2>
+          <p>
+            Une vision complète du stage : interventions en services, résolution de problèmes techniques
+            et consolidation du projet professionnel.
+          </p>
+        </div>
+        <div class="container" data-animate="fade-up">
+          <article class="card chu-field">
+            <div class="chu-field__col">
+              <h3>Interventions en services</h3>
+              <ul class="chu-field__timeline">
+                <li>
+                  <strong>Pédiatrie</strong>
+                  <span>Dépannage réseau, réinstallation logiciel de prescriptions, aide au DPI.</span>
+                </li>
+                <li>
+                  <strong>Urgences</strong>
+                  <span>Imprimante d’étiquettes, mise à jour radiologie, mise en place poste médecin.</span>
+                </li>
+                <li>
+                  <strong>Cardiologie</strong>
+                  <span>Maintenance postes d’échographie, correction lenteurs, sauvegarde post-incident.</span>
+                </li>
+                <li>
+                  <strong>Secrétariats</strong>
+                  <span>Impression, récupération de données, accompagnement sur modules SIH.</span>
+                </li>
+              </ul>
+            </div>
+            <div class="chu-field__col" id="difficultes-bilan">
+              <h3>Difficultés et solutions</h3>
+              <ul class="timeline__list">
+                <li>Montée en compétence JavaScript pour l’interface dynamique.</li>
+                <li>Stabilisation des sessions PHP (configuration et gestion d’erreurs).</li>
+                <li>Optimisation SQL (index) pour réduire les temps de recherche.</li>
+                <li>Recadrage des priorités via retours utilisateurs plus structurés.</li>
+              </ul>
+              <p class="chu-note">
+                Ce stage m’a permis de pratiquer le cycle complet de développement dans un contexte
+                exigeant. Toutes les fonctionnalités prévues n’ont pas été finalisées, mais la base
+                technique est solide et directement exploitable pour la suite.
+              </p>
+              <h4>Perspectives</h4>
+              <ul class="timeline__list">
+                <li>Évolutions possibles : synchronisation annuaire, API REST, Laravel/Symfony.</li>
+                <li>Poursuite : front moderne (Vue/React), DevOps, cybersécurité, méthodes agiles.</li>
+                <li>Orientation confirmée vers le développement d’applications, avec intérêt e-santé.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="documentation-stage">
+        <div class="container" data-animate="fade-up">
+          <article class="card chu-docs">
+            <h3>Documentation</h3>
+            <p>
+              Retrouvez le rapport officiel annoté avec sommaire, annexes CEJM / SLAM et conclusion
+              complète dans le fichier PDF.
+            </p>
+            <div class="hero__actions">
+              <a href="assets/RAPPORT_STAGE_CHU_Saint_Quentin_2025.pdf" class="btn btn--primary" target="_blank" rel="noopener">
+                <i class="fa-solid fa-file-pdf"></i>
+                Rapport PDF (format original)
+              </a>
+              <a href="assets/CV_Samuel_Ikenge.pdf" class="btn btn--ghost" target="_blank" rel="noopener">
+                <i class="fa-solid fa-file-arrow-down"></i>
+                CV au format PDF
+              </a>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer" role="contentinfo">
+      <div class="site-footer__band" aria-hidden="true"></div>
+      <div class="container site-footer__wrap">
+        <div class="site-footer__main">
+          <div class="site-footer__mark-block">
+            <span class="site-footer__initials" aria-hidden="true">SI</span>
+            <div class="site-footer__titles">
+              <p class="site-footer__name">Samuel Ikenge</p>
+              <p class="site-footer__tagline">Conception &amp; développement d’applications</p>
+            </div>
+          </div>
+          <nav class="site-footer__quick" aria-label="Liens utiles — pied de page">
+            <a href="index.html#accueil">Accueil</a>
+            <span class="site-footer__sep" aria-hidden="true">·</span>
+            <a href="index.html#parcours">Parcours</a>
+            <span class="site-footer__sep" aria-hidden="true">·</span>
+            <a href="index.html#projets">Projets</a>
+            <span class="site-footer__sep" aria-hidden="true">·</span>
+            <a href="index.html#contact">Contact</a>
+          </nav>
+        </div>
+        <p class="site-footer__meta">
+          BTS SIO option SLAM — Lycée Édouard Gand, Amiens — session 2026
+        </p>
+        <p class="site-footer__context">
+          Stage 1<sup>re</sup> année — CHU de Saint-Quentin (annexe rédigée pour le portfolio).
+        </p>
+      </div>
+    </footer>
+
+    <button class="scroll-top" type="button" aria-label="Revenir en haut de la page">
+      <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <script src="js/main.js" defer></script>
+  </body>
+</html>

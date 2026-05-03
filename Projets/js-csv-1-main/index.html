@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Convertisseur vers CSV (PDF, Excel, TXT)</title>
+    <style>
+      :root {
+        color-scheme: dark;
+      }
+      body {
+        margin: 0;
+        font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+        background: #020617;
+        color: #e2e8f0;
+      }
+      .wrap {
+        max-width: 980px;
+        margin: 0 auto;
+        padding: 2rem 1rem 3rem;
+      }
+      h1 {
+        margin: 0 0 0.5rem;
+      }
+      .subtitle {
+        color: #94a3b8;
+        margin-bottom: 1.5rem;
+      }
+      .card {
+        border: 1px solid #1e293b;
+        background: #0b1222;
+        border-radius: 14px;
+        padding: 1rem;
+        margin-bottom: 1rem;
+      }
+      .controls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.8rem;
+        align-items: center;
+      }
+      input[type="file"] {
+        color: #cbd5e1;
+      }
+      button,
+      select {
+        border: 1px solid #334155;
+        background: #0f172a;
+        color: #e2e8f0;
+        border-radius: 10px;
+        padding: 0.55rem 0.8rem;
+        font-size: 0.92rem;
+      }
+      button {
+        cursor: pointer;
+      }
+      button:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+      .primary {
+        border-color: #2563eb;
+        background: #1d4ed8;
+      }
+      .status {
+        margin-top: 0.8rem;
+        color: #93c5fd;
+        min-height: 1.2rem;
+      }
+      .meta {
+        margin-top: 0.4rem;
+        color: #94a3b8;
+        font-size: 0.88rem;
+      }
+      .table-wrap {
+        max-height: 420px;
+        overflow: auto;
+        border: 1px solid #1e293b;
+        border-radius: 12px;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 0.9rem;
+      }
+      th,
+      td {
+        border-bottom: 1px solid #172033;
+        border-right: 1px solid #172033;
+        text-align: left;
+        padding: 0.45rem 0.6rem;
+        white-space: nowrap;
+      }
+      th {
+        position: sticky;
+        top: 0;
+        background: #0f172a;
+        z-index: 1;
+      }
+      code {
+        background: #111827;
+        padding: 0.1rem 0.35rem;
+        border-radius: 6px;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <h1>Convertisseur de fichier vers CSV</h1>
+      <p class="subtitle">
+        Importez un fichier <code>PDF</code>, <code>Excel</code>, <code>TXT</code> ou <code>CSV</code>,
+        puis téléchargez le résultat en CSV.
+      </p>
+
+      <section class="card">
+        <div class="controls">
+          <input
+            id="fileInput"
+            type="file"
+            accept=".pdf,.txt,.csv,.xls,.xlsx,.ods,.tsv"
+          />
+          <label for="delimiterSelect">Séparateur TXT/CSV :</label>
+          <select id="delimiterSelect">
+            <option value="auto">Automatique</option>
+            <option value=",">Virgule (,)</option>
+            <option value=";">Point-virgule (;)</option>
+            <option value="\t">Tabulation</option>
+            <option value="|">Pipe (|)</option>
+          </select>
+          <button id="convertBtn" class="primary">Convertir</button>
+          <button id="downloadBtn" disabled>Télécharger le CSV</button>
+        </div>
+        <p id="status" class="status"></p>
+        <p id="meta" class="meta"></p>
+      </section>
+
+      <section class="card">
+        <h2>Aperçu des données</h2>
+        <div id="tableWrap" class="table-wrap"></div>
+      </section>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.5.136/pdf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <script src="index.js"></script>
+  </body>
+</html>

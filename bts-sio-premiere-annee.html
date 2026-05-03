@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Présentation du BTS SIO, 1ère année option SLAM : diplôme, options SLAM/SISR, matières, horaires et stage."
+    />
+    <title>BTS SIO SLAM 1ère année - Samuel Ikenge</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+      integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="stylesheet" href="css/styles.css" media="screen" />
+    <link rel="stylesheet" href="css/print.css" media="print" />
+  </head>
+  <body>
+    <header class="site-header" id="top">
+      <nav class="navbar" aria-label="Navigation principale">
+        <a href="index.html#parcours" class="navbar__brand">
+          <span class="navbar__logo navbar__logo--photo" aria-hidden="true">
+            <img
+              class="navbar__avatar-img"
+              src="assets/navbar-portrait.jpg"
+              alt=""
+              width="36"
+              height="36"
+              decoding="async"
+            />
+          </span>
+          <span class="navbar__title">
+            Samuel Ikenge
+            <span class="navbar__subtitle">BTS SIO SLAM</span>
+          </span>
+        </a>
+        <button
+          class="navbar__toggle"
+          aria-label="Ouvrir le menu"
+          aria-expanded="false"
+          aria-controls="navbar-menu"
+        >
+          <span></span><span></span><span></span>
+        </button>
+        <ul class="navbar__menu" id="navbar-menu">
+          <li><a href="index.html#accueil">Accueil</a></li>
+          <li><a href="index.html#parcours">Parcours</a></li>
+          <li><a href="index.html#projets">Projets</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <section class="section hero" id="bts-sio-1ere-annee">
+        <div class="container hero__grid">
+          <div class="hero__content" data-animate="fade-up">
+            <p class="hero__badge">
+              <span class="hero__badge-dot"></span>
+              Formation BTS SIO option SLAM
+            </p>
+            <h1 class="hero__title">1ere annee<br />BTS SIO SLAM</h1>
+            <p class="hero__subtitle">
+              Présentation du diplôme BTS SIO, enseignements de première année, volume horaire et
+              retour sur mon stage en milieu professionnel.
+            </p>
+            <div class="hero__actions">
+              <a href="#bts-sio-presentation" class="btn btn--primary">
+                <i class="fa-solid fa-graduation-cap"></i>
+                Qu’est-ce que le BTS SIO&nbsp;?
+              </a>
+              <a href="#stage-sio1" class="btn btn--ghost">
+                <i class="fa-solid fa-hospital"></i>
+                Rapport de stage (CHU)
+              </a>
+              <a href="index.html#parcours" class="btn btn--ghost">
+                <i class="fa-solid fa-arrow-left"></i>
+                Retour au parcours
+              </a>
+              <a href="#sources" class="btn btn--ghost">
+                <i class="fa-solid fa-link"></i>
+                Sources référentiel
+              </a>
+            </div>
+          </div>
+
+          <aside class="hero__visual" data-animate="fade-left" aria-label="Résumé rapide">
+            <article class="card">
+              <h3>Points clés</h3>
+              <ul class="icon-list" data-bts-stagger>
+                <li><i class="fa-solid fa-clock"></i><span>32h par semaine en 1ere annee</span></li>
+                <li><i class="fa-solid fa-book"></i><span>Enseignements generaux + techniques</span></li>
+                <li>
+                  <i class="fa-solid fa-circle-info"></i>
+                  <span><a href="#bts-sio-presentation">Présentation du diplôme national</a></span>
+                </li>
+                <li><i class="fa-solid fa-briefcase"></i><span><a href="#stage-sio1">Stage obligatoire (CHU)</a></span></li>
+              </ul>
+            </article>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section bts-sio-premiere__presentation" id="bts-sio-presentation" aria-labelledby="bts-sio-presentation-title">
+        <div class="container" data-animate="fade-up">
+          <div class="bts-sio-premiere__intro-card">
+            <h2 id="bts-sio-presentation-title" class="bts-sio-premiere__title">
+              BTS SIO — Services informatiques aux organisations
+            </h2>
+            <p class="bts-sio-premiere__intro-lead">
+              Diplôme national en deux ans (Bac+2) qui prépare aux métiers de l’informatique en entreprise ou
+              en administration, avec stages et projets pour lier théorie et pratique.
+            </p>
+            <details class="bts-sio-premiere__details">
+            <summary class="btn btn--ghost bts-sio-premiere__summary">
+              <i class="fa-solid fa-chevron-right bts-sio-premiere__summary-icon" aria-hidden="true"></i>
+              <span>Lire la suite</span>
+            </summary>
+            <div class="bts-sio-premiere__synth">
+              <p class="bts-sio-premiere__synth-lead">
+                Le BTS SIO forme des techniciens supérieurs capables de concevoir, déployer, sécuriser et
+                maintenir des solutions adaptées aux organisations (applications, données, réseaux,
+                services numériques). La formation développe aussi la communication, le travail en équipe,
+                la gestion de projet, la culture économique et juridique, et une culture solide de la
+                <strong>cybersécurité</strong>.
+              </p>
+              <p>
+                Après un tronc commun, on se spécialise en <strong>SLAM</strong> (développement
+                d’applications) ou en <strong>SISR</strong> (infrastructures, systèmes et réseaux). Les
+                encadrés ci-dessous détaillent ces trois piliers du diplôme.
+              </p>
+              <p>
+                Pour ma part, ce diplôme correspond à mon objectif de devenir
+                <strong>développeur d’applications</strong> tout en comprenant les contraintes du SI réel
+                (sécurité, utilisateurs, organisation). Les projets et le stage permettent d’en donner des
+                preuves concrètes dans ce portfolio.
+              </p>
+              <div class="bts-sio-premiere__synth-links" role="group" aria-label="Liens officiels">
+                <a
+                  class="bts-sio-premiere__doc-link"
+                  href="https://www.onisep.fr/ressources/univers-formation/formations/Post-bac/bts-services-informatiques-aux-organisations"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                  Fiche Onisep — BTS SIO
+                </a>
+                <a
+                  class="bts-sio-premiere__doc-link"
+                  href="https://enqdip.sup.adc.education.fr/bts/referentiel/BTS_ServicesInformatiquesOrganisations.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <i class="fa-solid fa-file-pdf" aria-hidden="true"></i>
+                  Référentiel officiel (PDF)
+                </a>
+              </div>
+              <div class="hero__actions bts-sio-premiere__synth-actions">
+                <a href="index.html#projets" class="btn btn--primary">
+                  <i class="fa-solid fa-code"></i>
+                  Voir mes projets
+                </a>
+                <a href="bts-sio-deuxieme-annee.html" class="btn btn--ghost">
+                  <i class="fa-solid fa-arrow-right"></i>
+                  2<sup>e</sup> année BTS SIO
+                </a>
+              </div>
+            </div>
+          </details>
+          </div>
+        </div>
+
+        <div class="container grid-3 bts-sio-premiere__options-grid" data-bts-stagger>
+          <article class="card bts-sio-premiere__option-card bts-sio-premiere__option-card--slam">
+            <p class="hero__badge">
+              <span class="hero__badge-dot"></span>
+              Mon option — SLAM
+            </p>
+            <h3>SLAM — applications métiers</h3>
+            <p class="timeline__subtitle">
+              Solutions logicielles et applications métiers&nbsp;: conception, développement et maintenance
+              d’applications (web, bases de données, intégration au SI).
+            </p>
+            <p><strong>Compétences visées (exemples)</strong></p>
+            <ul class="timeline__list">
+              <li>Développement web et logique applicative</li>
+              <li>Modélisation et données (SQL)</li>
+              <li>Programmation orientée objet</li>
+              <li>Qualité, tests et documentation</li>
+            </ul>
+            <p><strong>Débouchés</strong></p>
+            <ul class="tag-list">
+              <li>Développeur web / full-stack</li>
+              <li>Développeur d’applications</li>
+              <li>Intégrateur web</li>
+            </ul>
+          </article>
+          <article class="card bts-sio-premiere__option-card bts-sio-premiere__option-card--sisr">
+            <h3>SISR — infrastructure</h3>
+            <p class="timeline__subtitle">
+              Solutions d’infrastructure, systèmes et réseaux&nbsp;: mise en œuvre, administration et
+              sécurisation des infrastructures (serveurs, réseaux, cloud, supervision).
+            </p>
+            <p><strong>Compétences visées (exemples)</strong></p>
+            <ul class="timeline__list">
+              <li>Administration de systèmes et services</li>
+              <li>Réseaux IP, supervision et maintenance</li>
+              <li>Virtualisation et environnements cloud</li>
+              <li>Sauvegardes et continuité de service</li>
+            </ul>
+            <p><strong>Débouchés</strong></p>
+            <ul class="tag-list">
+              <li>Administrateur systèmes &amp; réseaux</li>
+              <li>Technicien support avancé</li>
+              <li>Exploitant / intégrateur infrastructure</li>
+            </ul>
+          </article>
+          <article class="card bts-sio-premiere__option-card bts-sio-premiere__option-card--core">
+            <h3>Tronc commun</h3>
+            <p class="timeline__subtitle">
+              Enseignements et compétences partagés par les deux options du BTS SIO.
+            </p>
+            <ul class="tag-list">
+              <li>Cybersécurité des services informatiques</li>
+              <li>Support et mise à disposition de services SI</li>
+              <li>Gestion de projet &amp; travail en équipe</li>
+              <li>Droit, économie et culture d’entreprise</li>
+              <li>Anglais technique</li>
+              <li>Ateliers de professionnalisation</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="section section--alt" id="stage-sio1" aria-labelledby="stage-sio1-title">
+        <div class="container section__header" data-animate="fade-up">
+          <h2 id="stage-sio1-title">Stage en milieu professionnel — 1<sup>re</sup> année</h2>
+          <p>
+            Accès centralisé au compte rendu du stage obligatoire en fin de première année (4 semaines,
+            mai–juin 2025) au CHU de Saint-Quentin.
+          </p>
+        </div>
+        <div class="container" data-animate="fade-up">
+          <article class="card">
+            <h3>CHU de Saint-Quentin · service informatique</h3>
+            <p>
+              Missions principales&nbsp;: développement d’un annuaire du personnel (PHP, MVC, MySQL,
+              JavaScript, Bootstrap), participation au support technique dans les services
+              (pédiatrie, urgences, cardiologie, secrétariats, etc.). Le détail des livrables, outils,
+              difficultés et bilan figure dans la page dédiée et dans le PDF joint au rapport de stage.
+            </p>
+            <div class="hero__actions">
+              <a href="rapport-stage-chu.html" class="btn btn--primary">
+                <i class="fa-solid fa-file-lines"></i>
+                Page détaillée du stage
+              </a>
+              <a
+                href="assets/RAPPORT_STAGE_CHU_Saint_Quentin_2025.pdf"
+                class="btn btn--ghost"
+                target="_blank"
+                rel="noopener"
+              >
+                <i class="fa-solid fa-file-pdf"></i>
+                Télécharger le PDF du rapport
+              </a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container section__header" data-animate="fade-up">
+          <h2>Matieres et horaires en 1ere annee</h2>
+          <p>
+            Repartition issue de l'annexe "Grille horaire de formation sous statut scolaire"
+            du referentiel BTS SIO.
+          </p>
+        </div>
+        <div class="container table-wrapper" data-animate="fade-up">
+          <table class="synthesis-table">
+            <thead>
+              <tr>
+                <th>Matiere / Bloc</th>
+                <th>Heures hebdo (S1)</th>
+                <th>Heures hebdo (S2)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Culture generale et expression</td>
+                <td>3h</td>
+                <td>3h</td>
+              </tr>
+              <tr>
+                <td>Expression et communication en langue anglaise</td>
+                <td>3h</td>
+                <td>3h</td>
+              </tr>
+              <tr>
+                <td>Mathematiques pour l'informatique</td>
+                <td>3h</td>
+                <td>3h</td>
+              </tr>
+              <tr>
+                <td>Culture economique, juridique et manageriale</td>
+                <td>4h</td>
+                <td>4h</td>
+              </tr>
+              <tr>
+                <td>Culture economique, juridique et manageriale appliquee</td>
+                <td>1h</td>
+                <td>1h</td>
+              </tr>
+              <tr>
+                <td>Bloc 1 : Support et mise a disposition de services informatiques</td>
+                <td>10h</td>
+                <td>4h</td>
+              </tr>
+              <tr>
+                <td>Bloc 2 (option SLAM) : Conception et developpement d'applications</td>
+                <td>0h (choix option en S2)</td>
+                <td>6h</td>
+              </tr>
+              <tr>
+                <td>Bloc 3 : Cybersécurité des services informatiques</td>
+                <td>4h</td>
+                <td>4h</td>
+              </tr>
+              <tr>
+                <td>Ateliers de professionnalisation</td>
+                <td>4h</td>
+                <td>4h</td>
+              </tr>
+              <tr>
+                <td><strong>Total</strong></td>
+                <td><strong>32h</strong></td>
+                <td><strong>32h</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container grid-3" data-bts-stagger>
+          <article class="card">
+            <h3>Ce qui est travaille en 1ere annee</h3>
+            <ul class="timeline__list">
+              <li>Base solide en dev web, algorithmique et bases de donnees.</li>
+              <li>Support aux utilisateurs et gestion de services informatiques.</li>
+              <li>Initiation continue a la cybersécurité appliquee au contexte SI.</li>
+              <li>Communication pro (francais / anglais) et culture techno-economique.</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Stage en premiere annee</h3>
+            <p>
+              Le stage est <strong>obligatoire</strong> sur les 2 annees du BTS SIO (10 semaines au total).
+              D'apres le referentiel, il y a necessairement :
+            </p>
+            <ul class="timeline__list">
+              <li><strong>4 a 5 semaines consecutives</strong> en fin de 1ere annee</li>
+              <li><strong>5 a 6 semaines consecutives</strong> en 2eme annee</li>
+            </ul>
+            <p>
+              En première année, le stage sert surtout à découvrir l’organisation, observer les pratiques
+              professionnelles et commencer des missions techniques encadrées. Le compte rendu détaillé de mon
+              expérience (CHU Saint-Quentin, mai–juin 2025) est disponible dans la rubrique&nbsp;
+              <a href="#stage-sio1">Stage · 1<sup>re</sup> année</a>.
+            </p>
+          </article>
+          <article class="card" id="sources">
+            <h3>Sources</h3>
+            <ul class="timeline__list">
+              <li>
+                Referentiel officiel BTS SIO (Annexe III.A horaires, Annexe III.B stages) :
+                <a
+                  href="https://enqdip.sup.adc.education.fr/bts/referentiel/BTS_ServicesInformatiquesOrganisations.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  PDF officiel
+                </a>
+              </li>
+              <li>
+                Fiche Onisep (rappel des 10 semaines de stage sur les 2 ans) :
+                <a
+                  href="https://www.onisep.fr/ressources/univers-formation/formations/Post-bac/bts-services-informatiques-aux-organisations-option-b-solutions-logicielles-et-applications-metiers"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Onisep - BTS SIO option SLAM
+                </a>
+              </li>
+            </ul>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer" role="contentinfo">
+      <div class="site-footer__band" aria-hidden="true"></div>
+      <div class="container site-footer__wrap">
+        <div class="site-footer__main">
+          <div class="site-footer__mark-block">
+            <span class="site-footer__initials" aria-hidden="true">SI</span>
+            <div class="site-footer__titles">
+              <p class="site-footer__name">Samuel Ikenge</p>
+              <p class="site-footer__tagline">Conception &amp; développement d’applications</p>
+            </div>
+          </div>
+          <nav class="site-footer__quick" aria-label="Liens utiles — pied de page">
+            <a href="index.html#accueil">Accueil</a>
+            <span class="site-footer__sep" aria-hidden="true">·</span>
+            <a href="index.html#parcours">Parcours</a>
+            <span class="site-footer__sep" aria-hidden="true">·</span>
+            <a href="index.html#projets">Projets</a>
+            <span class="site-footer__sep" aria-hidden="true">·</span>
+            <a href="index.html#contact">Contact</a>
+          </nav>
+        </div>
+        <p class="site-footer__meta">
+          BTS SIO option SLAM — Lycée Édouard Gand, Amiens — session 2026
+        </p>
+        <p class="site-footer__context">
+          1<sup>re</sup> année — présentation du diplôme, horaires et retour de stage CHU.
+        </p>
+      </div>
+    </footer>
+
+    <script src="js/main.js" defer></script>
+    <script src="js/bts-pages-animate.js" defer></script>
+  </body>
+</html>

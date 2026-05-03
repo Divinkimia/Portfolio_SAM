@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Documentation Kim-Shoes</title>
+    <style>
+        @page { margin: 2cm; }
+        body { font-family: Arial, Helvetica, sans-serif; font-size: 11pt; line-height: 1.4; color: #333; margin: 0; padding: 20px; }
+        .header { border-bottom: 3px solid #0066cc; padding-bottom: 15px; margin-bottom: 25px; }
+        .header h1 { margin: 0; font-size: 22pt; color: #0066cc; }
+        .header .subtitle { margin: 5px 0 0 0; font-size: 10pt; color: #666; }
+        h2 { font-size: 14pt; color: #0066cc; margin-top: 25px; margin-bottom: 10px; border-bottom: 1px solid #ddd; padding-bottom: 5px; }
+        h3 { font-size: 12pt; margin-top: 15px; margin-bottom: 8px; }
+        p { margin: 0 0 10px 0; text-align: justify; }
+        table { width: 100%; border-collapse: collapse; margin: 15px 0; font-size: 10pt; }
+        th, td { border: 1px solid #999; padding: 8px; text-align: left; }
+        th { background-color: #e8e8e8; font-weight: bold; }
+        tr:nth-child(even) { background-color: #f9f9f9; }
+        code, pre { font-family: 'Courier New', monospace; font-size: 9pt; background: #f4f4f4; padding: 2px 6px; }
+        pre { padding: 10px; white-space: pre-wrap; }
+        ul, ol { margin: 10px 0; padding-left: 25px; }
+        li { margin-bottom: 5px; }
+        .toc { background: #f5f5f5; padding: 15px; margin: 20px 0; border-left: 4px solid #0066cc; }
+        .toc h3 { margin-top: 0; }
+        .page-break { page-break-before: always; }
+        hr { border: none; border-top: 1px solid #ddd; margin: 20px 0; }
+        .footer-note { font-size: 9pt; color: #666; margin-top: 30px; text-align: center; }
+        .tree { font-family: 'Courier New', monospace; font-size: 9pt; background: #f8f8f8; padding: 15px; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Documentation du projet Kim-Shoes</h1>
+        <p class="subtitle">Boutique en ligne de chaussures — Symfony 7 — PHP 8.2</p>
+    </div>
+
+    <div class="toc">
+        <h3>Table des matières</h3>
+        <ol>
+            <li>Présentation du projet</li>
+            <li>Architecture technique</li>
+            <li>Fonctionnalités</li>
+            <li>Structure du projet</li>
+            <li>Base de données</li>
+            <li>Rôles et permissions</li>
+            <li>Installation et configuration</li>
+            <li>Utilisation</li>
+            <li>Routes et URLs</li>
+        </ol>
+    </div>
+
+    <h2>1. Présentation du projet</h2>
+    <p><strong>Kim-Shoes</strong> est une boutique en ligne de chaussures développée avec <strong>Symfony 7</strong> et <strong>PHP 8.2</strong>. Le projet permet aux clients de parcourir un catalogue de produits, d'ajouter des articles au panier, de passer des commandes et aux administrateurs de gérer l'ensemble du contenu (catégories, produits, commandes).</p>
+    <p>Le projet a été conçu dans le cadre de travaux pratiques (TP) Symfony, couvrant les fonctionnalités essentielles d'une e-boutique : authentification, gestion de catalogue, panier, commandes, facturation et recherche.</p>
+
+    <h2>2. Architecture technique</h2>
+    <h3>Stack technique</h3>
+    <table>
+        <tr><th>Composant</th><th>Technologie</th></tr>
+        <tr><td>Framework</td><td>Symfony 7.3</td></tr>
+        <tr><td>Langage</td><td>PHP 8.2+</td></tr>
+        <tr><td>Base de données</td><td>MySQL / MariaDB</td></tr>
+        <tr><td>ORM</td><td>Doctrine</td></tr>
+        <tr><td>Frontend</td><td>Twig, Bootstrap 5</td></tr>
+        <tr><td>Pagination</td><td>KnpPaginatorBundle</td></tr>
+        <tr><td>Assets</td><td>Symfony Asset Mapper</td></tr>
+    </table>
+    <h3>Architecture MVC</h3>
+    <pre class="tree">src/
+├── Controller/     # Contrôleurs (logique HTTP)
+├── Entity/         # Entités Doctrine (modèle de données)
+├── Repository/     # Repositories (accès aux données)
+├── Form/           # Formulaires Symfony
+├── Service/        # Services métier (ex: CartService)
+├── Twig/           # Extensions Twig (ex: catégories globales)
+└── Command/        # Commandes console (ex: création admin)
+
+templates/          # Vues Twig
+public/             # Assets publics (CSS, JS, images)
+config/             # Configuration
+migrations/         # Migrations Doctrine</pre>
+
+    <h2>3. Fonctionnalités</h2>
+    <h3>Côté client</h3>
+    <ul>
+        <li><strong>Catalogue produits</strong> : Affichage paginé des chaussures (12 par page)</li>
+        <li><strong>Filtrage par catégorie</strong> : Navigation par catégories (Femme, Homme) et sous-catégories</li>
+        <li><strong>Fiche produit</strong> : Détails, prix, stock, description</li>
+        <li><strong>Moteur de recherche</strong> : Recherche par nom de produit</li>
+        <li><strong>Panier</strong> : Ajout, modification de quantité, suppression d'articles</li>
+        <li><strong>Commande</strong> : Récapitulatif, frais de port (gratuits à partir de 100 €), total à payer</li>
+        <li><strong>Inscription / Connexion</strong> : Création de compte et authentification</li>
+    </ul>
+    <h3>Côté administrateur (ROLE_ADMIN)</h3>
+    <ul>
+        <li>Gestion des catégories, sous-catégories et produits</li>
+        <li>Historique des stocks</li>
+        <li>Gestion des commandes et facture PDF</li>
+        <li>Gestion des utilisateurs et attribution du rôle éditeur</li>
+    </ul>
+    <h3>Côté éditeur (ROLE_EDITOR)</h3>
+    <ul>
+        <li>Gestion des produits : ajout, modification, suppression, gestion du stock</li>
+    </ul>
+
+    <h2>4. Structure du projet</h2>
+    <pre class="tree">Kim-shoesPF/
+├── config/                 # Configuration Symfony
+├── migrations/             # Migrations Doctrine
+├── public/
+│   ├── index.php
+│   └── uploads/images/     # Images des produits
+├── src/
+│   ├── Command/            # CreateAdminUserCommand
+│   ├── Controller/         # Tous les contrôleurs
+│   ├── Entity/             # Category, Product, User, Order, etc.
+│   ├── Form/               # Formulaires
+│   ├── Repository/         # Repositories Doctrine
+│   ├── Service/            # CartService
+│   └── Twig/               # AppExtension (catégories globales)
+├── templates/              # Vues Twig
+├── 4 - Symfony/BDD/        # Fichiers SQL
+├── .env
+├── composer.json
+└── DOCUMENTATION.md</pre>
+
+    <h2>5. Base de données</h2>
+    <h3>Tables principales</h3>
+    <table>
+        <tr><th>Table</th><th>Description</th></tr>
+        <tr><td>user</td><td>Utilisateurs (email, mot de passe hashé, rôles)</td></tr>
+        <tr><td>category</td><td>Catégories principales (Femme, Homme)</td></tr>
+        <tr><td>sub_category</td><td>Sous-catégories</td></tr>
+        <tr><td>product</td><td>Produits (nom, description, prix, image, stock)</td></tr>
+        <tr><td>product_sub_category</td><td>Liaison produit ↔ sous-catégorie (N:M)</td></tr>
+        <tr><td>order</td><td>Commandes (utilisateur, statut, total)</td></tr>
+        <tr><td>order_item</td><td>Lignes de commande</td></tr>
+        <tr><td>add_product_history</td><td>Historique des ajouts de stock</td></tr>
+    </table>
+    <h3>Statuts des commandes</h3>
+    <p>pending (En attente), paid (Payée), shipped (Expédiée), delivered (Livrée), cancelled (Annulée)</p>
+
+    <h2>6. Rôles et permissions</h2>
+    <table>
+        <tr><th>Rôle</th><th>Accès</th></tr>
+        <tr><td>ROLE_USER</td><td>Panier, commande, profil</td></tr>
+        <tr><td>ROLE_EDITOR</td><td>Gestion des produits (/editor/product/*)</td></tr>
+        <tr><td>ROLE_ADMIN</td><td>Accès complet (/admin/*)</td></tr>
+    </table>
+    <h3>Créer un administrateur</h3>
+    <pre>php bin/console app:create-admin</pre>
+    <p>Identifiants créés : <strong>admin@kimshop.com</strong> / <strong>Admin123!</strong></p>
+
+    <h2>7. Installation et configuration</h2>
+    <ol>
+        <li>composer install</li>
+        <li>Configurer DATABASE_URL dans .env</li>
+        <li>php bin/console doctrine:database:create</li>
+        <li>php bin/console doctrine:migrations:migrate --no-interaction</li>
+        <li>Importer les données BDD (optionnel)</li>
+        <li>Extraire images.zip dans public/uploads/images/</li>
+        <li>php bin/console app:create-admin</li>
+        <li>symfony server:start ou php -S localhost:8000 -t public</li>
+    </ol>
+
+    <h2>8. Utilisation</h2>
+    <h3>Parcours client</h3>
+    <p>Accueil → Catégories → Sous-catégorie → Produits → Ajouter au panier → Panier → Passer la commande → Confirmation</p>
+    <h3>Frais de port</h3>
+    <p>Gratuits si commande ≥ 100 €, sinon 5,90 €</p>
+
+    <h2>9. Routes et URLs</h2>
+    <table>
+        <tr><th>Route</th><th>URL</th></tr>
+        <tr><td>app_home</td><td>/</td></tr>
+        <tr><td>app_home_product_show</td><td>/home/product/{id}/show</td></tr>
+        <tr><td>app_home_product_filter</td><td>/home/product/subcategory/{id}/filter</td></tr>
+        <tr><td>app_home_search</td><td>/search?q=</td></tr>
+        <tr><td>app_cart</td><td>/cart</td></tr>
+        <tr><td>app_checkout</td><td>/checkout</td></tr>
+        <tr><td>app_order_show</td><td>/order/{id}</td></tr>
+        <tr><td>app_category</td><td>/admin/category</td></tr>
+        <tr><td>app_product_index</td><td>/editor/product</td></tr>
+        <tr><td>app_order_index</td><td>/admin/order</td></tr>
+    </table>
+
+    <hr>
+    <p class="footer-note">Documentation générée pour le projet Kim-Shoes — Symfony 7</p>
+</body>
+</html>
